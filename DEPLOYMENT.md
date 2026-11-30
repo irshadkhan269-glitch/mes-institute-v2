@@ -116,8 +116,8 @@ GitHub repo `irshadkhan269-glitch/mes-institute-v2`:
 
 | Push to | Vercel builds | Who can open it |
 |---|---|---|
-| `main` or any other branch | a **preview** | team members signed in to Vercel (Vercel Authentication) |
-| `production` | **production**, assigned to the project's domains | the public, once `mesinstitute.com` DNS points to Vercel |
+| `main` or any other branch | a **preview** | anyone with the link (Vercel Authentication turned off 30 Nov 2026; previews send `X-Robots-Tag: noindex`) |
+| `production` | **production**, assigned to the project's domains | anyone; `mesinstitute.com` shows it once its DNS points to Vercel |
 
 The production branch was moved from `main` to `production` on purpose, so day-to-day pushes never go live.
 To launch, merge `main` into `production` (or change Settings → Environments → Production → Branch Tracking).

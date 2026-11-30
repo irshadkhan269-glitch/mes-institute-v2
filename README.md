@@ -7,7 +7,7 @@ student academy and an administration system on Next.js 16 + Supabase.
 > is blocked on credentials. **Not yet deployed to production.**
 
 **Preview:** https://mes-institute-git-main-ai-1509.vercel.app — the latest build of `main` on Vercel.
-It opens for members of the Vercel team `ai-1509` (Vercel Authentication). Every push to `main` updates it;
+Public since 30 Nov 2026 (Vercel Authentication off; search engines are told not to index it). Every push to `main` updates it;
 only the `production` branch deploys to production (see [DEPLOYMENT.md](DEPLOYMENT.md#5-deploy)).
 
 ## What's inside
