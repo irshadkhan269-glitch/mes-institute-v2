@@ -55,9 +55,18 @@ export function useStackedScrollAnimation(cardCount: number) {
         };
         layout();
 
-        // Initial state (a = 0)
+        // Initial state (a = 0): Card 0 is docked at top; subsequent cards wait at the bottom
         cards.forEach((card, i) => {
-          gsap.set(card, { y: yFor(i, 0), scale: 1, transformOrigin: "50% 0%", zIndex: i + 1, force3D: true });
+          gsap.set(card, {
+            y: i === 0 ? 0 : stageH() - (n - i) * strip(),
+            xPercent: 0,
+            rotation: 0,
+            autoAlpha: 1,
+            scale: 1,
+            transformOrigin: "50% 50%",
+            zIndex: i + 1,
+            force3D: true,
+          });
           if (i > 0) gsap.set(bodies[i], { autoAlpha: 0, y: 16 });
           gsap.set(shades[i], { autoAlpha: 0 });
         });
@@ -66,17 +75,28 @@ export function useStackedScrollAnimation(cardCount: number) {
         tl.addLabel("card-0");
         for (let a = 1; a < n; a++) {
           const at = a - 1;
-          // Entrance from below: card `a` rises smoothly into the expanded slot
-          tl.to(cards[a], { y: () => yFor(a, a), duration: 1, ease: "power1.inOut", force3D: true }, at);
-          tl.to(bodies[a], { autoAlpha: 1, y: 0, duration: 0.75, ease: "power1.out" }, at + 0.15);
+          const prevIndex = a - 1;
+          // Alternate exit direction: even cards swipe left, odd cards swipe right
+          const dir = prevIndex % 2 === 0 ? -1 : 1;
 
-          // Previous cards compress into the stack with perspective depth
-          for (let p = 0; p < a; p++) {
-            const depth = a - p;
-            tl.to(cards[p], { scale: 1 - Math.min(depth, 4) * 0.016, duration: 1, ease: "power1.inOut", force3D: true }, at);
-            tl.to(shades[p], { autoAlpha: Math.min(0.22 + depth * 0.1, 0.55), duration: 1 }, at);
-          }
-          tl.to(bodies[a - 1], { autoAlpha: 0, y: -12, duration: 0.65, ease: "power1.inOut" }, at + 0.1);
+          // Incoming card `a` rises smoothly into full view at y: 0
+          tl.to(cards[a], { y: 0, duration: 1, ease: "power2.inOut", force3D: true }, at);
+          tl.to(bodies[a], { autoAlpha: 1, y: 0, duration: 0.75, ease: "power2.out" }, at + 0.15);
+
+          // Previous card glides to either left or right with a subtle tilt and disappears
+          tl.to(
+            cards[prevIndex],
+            {
+              xPercent: dir * 115,
+              rotation: dir * -4,
+              autoAlpha: 0,
+              duration: 0.85,
+              ease: "power2.inOut",
+              force3D: true,
+            },
+            at + 0.05,
+          );
+
           tl.addLabel(`card-${a}`, a);
         }
 
@@ -106,7 +126,10 @@ export function useStackedScrollAnimation(cardCount: number) {
           setActive(0);
           stage.style.height = "";
           stage.style.removeProperty("--strip");
-          cards.forEach((card) => (card.style.height = ""));
+          cards.forEach((card) => {
+            card.style.height = "";
+            gsap.set(card, { clearProps: "all" });
+          });
         };
       });
       return () => mm.revert();
