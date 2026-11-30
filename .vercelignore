@@ -1,0 +1,10 @@
+# Never upload secrets or local tooling
+.env
+.env.*
+!.env.example
+.tools
+.claude
+.next
+node_modules
+tsconfig.tsbuildinfo
+.DS_Store

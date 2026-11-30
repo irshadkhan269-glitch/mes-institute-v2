@@ -1,0 +1,44 @@
+{
+  "head-and-shoulders": {
+    "provider": "gemini",
+    "voice": "gemini-3.8-flash-tts · Ludo · style 74d3b5",
+    "generatedAt": "2026-11-28T08:17:19.424Z",
+    "clips": {
+      "s1": {
+        "src": "/media/patterns/head-and-shoulders/hinglish/s1.m4a",
+        "duration": 9.35
+      },
+      "s2": {
+        "src": "/media/patterns/head-and-shoulders/hinglish/s2.m4a",
+        "duration": 10.32
+      }
+    }
+  },
+  "bull-flag": {
+    "provider": "gemini",
+    "voice": "gemini-3.8-flash-tts · Ludo · style 74d3b5",
+    "generatedAt": "2026-11-28T08:11:15.605Z",
+    "clips": {
+      "s1": {
+        "src": "/media/patterns/bull-flag/hinglish/s1.m4a",
+        "duration": 7.61
+      },
+      "s2": {
+        "src": "/media/patterns/bull-flag/hinglish/s2.m4a",
+        "duration": 10
+      },
+      "s3": {
+        "src": "/media/patterns/bull-flag/hinglish/s3.m4a",
+        "duration": 7.9
+      },
+      "s4": {
+        "src": "/media/patterns/bull-flag/hinglish/s4.m4a",
+        "duration": 8.79
+      },
+      "s5": {
+        "src": "/media/patterns/bull-flag/hinglish/s5.m4a",
+        "duration": 8.85
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+export type NavLink = { label: string; href: string; description?: string };
+export type NavItem = NavLink & { children?: NavLink[] };
+
+/** Main navigation: Home · Courses · Trading Lab · Resources · About · Student Login */
+export const MAIN_NAV: NavItem[] = [
+  { label: "Home", href: "/" },
+  {
+    label: "Courses",
+    href: "/courses",
+    children: [
+      { label: "Courses & Bootcamps", href: "/courses", description: "The catalogue, with delivery mode and eligibility up front" },
+      { label: "Live Classes & Events", href: "/live-classes", description: "Batches, schedules and live sessions" },
+      { label: "Student Academy", href: "/student-academy", description: "Your learning dashboard, lessons and certificates" },
+    ],
+  },
+  {
+    label: "Trading Lab",
+    href: "/trading-lab",
+    children: [
+      { label: "Trading Practice Lab", href: "/trading-lab", description: "Interactive chart, indicators and exercises on simulated data" },
+      { label: "Practice Simulator", href: "/trading-lab/simulator", description: "Virtual orders, stops, position sizing and a trade journal" },
+      { label: "Chart Pattern Library", href: "/chart-patterns", description: "Animated, narrated pattern lessons" },
+    ],
+  },
+  {
+    label: "Resources",
+    href: "/resources",
+    children: [
+      { label: "Learning Resources & Blog", href: "/resources", description: "Plain-language explainers on market concepts" },
+      { label: "Student Stories & Reviews", href: "/stories", description: "Verified experiences from MES learners" },
+      { label: "FAQs & Help Center", href: "/help", description: "Answers about courses, access and support" },
+    ],
+  },
+  {
+    label: "About",
+    href: "/about",
+    children: [
+      { label: "About MES Institute", href: "/about", description: "How and why we teach" },
+      { label: "Contact & Enquiry", href: "/contact", description: "Talk to our admissions team" },
+      { label: "Legal & Policies", href: "/legal", description: "Terms, privacy, refunds and disclaimers" },
+    ],
+  },
+];
+
+export const FOOTER_NAV: { title: string; links: NavLink[] }[] = [
+  {
+    title: "Learn",
+    links: [
+      { label: "Courses & Bootcamps", href: "/courses" },
+      { label: "30-Day Bootcamp", href: "/courses/30-day-bootcamp" },
+      { label: "Live Classes & Events", href: "/live-classes" },
+      { label: "Trading Practice Lab", href: "/trading-lab" },
+      { label: "Practice Simulator", href: "/trading-lab/simulator" },
+      { label: "Chart Pattern Library", href: "/chart-patterns" },
+    ],
+  },
+  {
+    title: "Academy",
+    links: [
+      { label: "Student Academy", href: "/student-academy" },
+      { label: "Student Login", href: "/login" },
+      { label: "Create an account", href: "/register" },
+      { label: "Verify a certificate", href: "/verify-certificate" },
+    ],
+  },
+  {
+    title: "Institute",
+    links: [
+      { label: "About MES Institute", href: "/about" },
+      { label: "Learning Resources", href: "/resources" },
+      { label: "Student Stories", href: "/stories" },
+      { label: "FAQs & Help Center", href: "/help" },
+      { label: "Contact & Enquiry", href: "/contact" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Terms of Use", href: "/legal#terms" },
+      { label: "Privacy Policy", href: "/legal#privacy" },
+      { label: "Refund Policy", href: "/legal#refunds" },
+      { label: "Education Disclaimer", href: "/legal#disclaimer" },
+    ],
+  },
+];

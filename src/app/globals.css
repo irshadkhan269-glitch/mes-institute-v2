@@ -1,0 +1,602 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Dark mode follows the device unless the visitor picks one (html[data-theme]); any element can force a mode. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* First rule: page background, so there is never a flash of the wrong colour. */
+html,
+body {
+  background: var(--bg-deep);
+  color: var(--fg);
+}
+
+/* ─── MES Institute design tokens (MES palette, Nov 2026) ─────────────────────
+   Light is the default; the dark set applies when the device prefers dark (unless the visitor chose light) or
+   inside any element with data-theme="dark" (the 3D hero and the lesson "video" stage always stay dark).
+   A few in-between shades the palette doesn't name are marked "derived". */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  color: var(--fg); /* inherited text colour resolves here, so themed areas re-declare it */
+  --bg-deep: #eef0f3; /* page background */
+  --bg: #f7f8fa; /* alternate sections (halka panel) */
+  --card: #ffffff; /* cards */
+  --card-2: #f7f8fa; /* halka panel */
+  --fg: #15181c; /* main text */
+  --muted: #69717d; /* halka (grey) text */
+  --faint: #9aa1ab; /* aur halka text */
+  --line: #e2e5ea; /* lines / borders */
+  --line-strong: #d3d8df; /* derived: stronger border */
+  --ink: #15181c; /* base for subtle overlays (tints, hairlines) */
+
+  --accent: #39e27a; /* logo green: buttons, fills */
+  --accent-ink: #08110d; /* text on green (logo dark box) */
+  --brand: #0a7a45; /* derived: green text/links on light — profit green #0d8a4f deepened to pass 4.5:1 on the page */
+
+  --buy: #2659e6;
+  --sell: #e8590c;
+  --profit: #0d8a4f;
+  --loss: #d1323c;
+  --xp: #7a4ff0;
+  --gold: #f0b100;
+  --gold-text: #8a6300; /* derived: gold dark enough to read on light (4.5:1+) */
+  --buy-soft: #e8eefd;
+  --sell-soft: #fdeee6;
+  --profit-soft: #e3f4ea;
+  --loss-soft: #fbe6e7;
+  --xp-soft: #efe9fe;
+  --gold-soft: #fff7e0;
+
+  --danger: var(--loss);
+  --warn: var(--gold-text);
+  --grid-line: rgba(13, 138, 79, 0.07);
+  --shadow-color: 220 20% 20%;
+  --shadow-k: 0.4; /* light shadows are softer */
+
+  --radius: 14px;
+  --nav-h: 72px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg-deep: #0e1014;
+    --bg: #121419; /* derived: between page and cards */
+    --card: #171a20;
+    --card-2: #1c1f26;
+    --fg: #e7e9ec;
+    --muted: #9aa3ae;
+    --faint: #6f7883;
+    --line: #2a2f37;
+    --line-strong: #353b45; /* derived */
+    --ink: #ffffff;
+    --accent: #39e27a;
+    --accent-ink: #08110d;
+    --brand: #39e27a;
+    --buy: #4b7bff;
+    --sell: #ff7a33;
+    --profit: #2fbf78;
+    --loss: #f0565f;
+    --xp: #9b7bff;
+    --gold: #f5c33b;
+    --gold-text: #f5c33b;
+    --buy-soft: #18233f;
+    --sell-soft: #33200f;
+    --profit-soft: #10291c;
+    --loss-soft: #33161a;
+    --xp-soft: #251d42;
+    --gold-soft: #2e2610;
+    --grid-line: rgba(57, 226, 122, 0.06);
+    --shadow-color: 0 0% 0%;
+    --shadow-k: 1;
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  color: var(--fg);
+  --bg-deep: #0e1014;
+  --bg: #121419; /* derived: between page and cards */
+  --card: #171a20;
+  --card-2: #1c1f26;
+  --fg: #e7e9ec;
+  --muted: #9aa3ae;
+  --faint: #6f7883;
+  --line: #2a2f37;
+  --line-strong: #353b45; /* derived */
+  --ink: #ffffff;
+  --accent: #39e27a;
+  --accent-ink: #08110d;
+  --brand: #39e27a;
+  --buy: #4b7bff;
+  --sell: #ff7a33;
+  --profit: #2fbf78;
+  --loss: #f0565f;
+  --xp: #9b7bff;
+  --gold: #f5c33b;
+  --gold-text: #f5c33b;
+  --buy-soft: #18233f;
+  --sell-soft: #33200f;
+  --profit-soft: #10291c;
+  --loss-soft: #33161a;
+  --xp-soft: #251d42;
+  --gold-soft: #2e2610;
+  --grid-line: rgba(57, 226, 122, 0.06);
+  --shadow-color: 0 0% 0%;
+  --shadow-k: 1;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --color-faint: var(--faint);
+  --color-ink: var(--ink);
+  --color-brand: var(--brand);
+  --color-buy: var(--buy);
+  --color-sell: var(--sell);
+  --color-profit: var(--profit);
+  --color-loss: var(--loss);
+  --color-xp: var(--xp);
+  --color-gold: var(--gold);
+  --color-gold-text: var(--gold-text);
+  --color-buy-soft: var(--buy-soft);
+  --color-sell-soft: var(--sell-soft);
+  --color-profit-soft: var(--profit-soft);
+  --color-loss-soft: var(--loss-soft);
+  --color-xp-soft: var(--xp-soft);
+  --color-gold-soft: var(--gold-soft);
+
+  /* shadcn/ui semantic aliases */
+  --color-background: var(--bg-deep);
+  --color-foreground: var(--fg);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-ink);
+  --color-secondary: var(--card);
+  --color-secondary-foreground: var(--fg);
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--line-strong);
+  --color-input: var(--line-strong);
+  --color-ring: var(--accent);
+  --color-destructive: var(--danger);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--fg);
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  html {
+    scroll-behavior: auto;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
+    color: var(--fg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+  /* Native date/time pickers follow the page's colour scheme (set on :root / [data-theme]). */
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 40px;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container-x {
+      padding-inline: 56px;
+    }
+  }
+
+  /* The one reusable material: frosted glass in the page's colours */
+  .glass {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--card) 80%, transparent),
+      color-mix(in srgb, var(--card-2) 70%, transparent)
+    );
+    border: 1px solid var(--line-strong);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Display type scale */
+  .display-1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(42px, 5.7vw, 96px);
+    line-height: 0.94;
+    letter-spacing: -0.048em;
+  }
+  @media (max-height: 820px) and (min-width: 768px) {
+    .display-1 {
+      font-size: clamp(40px, 4.7vw, 76px);
+    }
+  }
+  .display-2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(36px, 5.2vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+  .display-3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(28px, 3.4vw, 48px);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+  .lede {
+    font-size: clamp(16px, 1.25vw, 18px);
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* Subtle film grain to unify 3D, gradients and UI */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Hairline grid used behind sections */
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .link-underline:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Prose for articles, legal pages and lessons */
+  .prose-mes {
+    color: color-mix(in srgb, var(--fg) 82%, var(--muted));
+    font-size: 17px;
+    line-height: 1.75;
+  }
+  .prose-mes h2 {
+    color: var(--fg);
+    font-size: clamp(24px, 2.4vw, 32px);
+    margin: 2.2em 0 0.6em;
+  }
+  .prose-mes h3 {
+    color: var(--fg);
+    font-size: 21px;
+    margin: 1.8em 0 0.5em;
+  }
+  .prose-mes p,
+  .prose-mes ul,
+  .prose-mes ol {
+    margin: 0 0 1.1em;
+  }
+  .prose-mes ul {
+    list-style: disc;
+    padding-left: 1.3em;
+  }
+  .prose-mes ol {
+    list-style: decimal;
+    padding-left: 1.3em;
+  }
+  .prose-mes li {
+    margin: 0.35em 0;
+  }
+  .prose-mes a {
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-mes strong {
+    color: var(--fg);
+    font-weight: 600;
+  }
+  .prose-mes blockquote {
+    border-left: 2px solid var(--accent);
+    padding-left: 1em;
+    color: var(--fg);
+  }
+}
+
+/* Entrance helper: elements are visible by default; JS adds motion only when allowed. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hero headline accent: one emerald word, lit like the chart behind it */
+.hero-accent {
+  /* Light: deep profit greens that read on the light page. Dark: bright logo greens with a soft glow. */
+  background: linear-gradient(100deg, #1fae5a 0%, #0d8a4f 50%, #0a7a45 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="dark"] .hero-accent {
+  background: linear-gradient(100deg, #a6f7c4 0%, #39e27a 48%, #1fae5a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 28px rgba(57, 226, 122, 0.32));
+}
+
+/* Hero: three short words, set large and tight */
+.display-hero {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(60px, 8.2vw, 132px);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+}
+@media (max-height: 860px) and (min-width: 1024px) {
+  .display-hero {
+    font-size: clamp(56px, 6.6vw, 104px);
+  }
+}
+@media (max-width: 1023px) {
+  .display-hero {
+    font-size: clamp(54px, 15vw, 96px);
+  }
+}
+/* "Repeat." is drawn as an outline: the same plan, again */
+.hero-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--fg) 55%, transparent);
+}
+/* Headline lines rise out of a soft mask, one after another */
+.hero-line {
+  display: block;
+  animation: hero-line 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes hero-line {
+  from {
+    opacity: 0;
+    transform: translateY(0.42em);
+    clip-path: inset(0 -20% 100% -20%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(-40% -20% -40% -20%);
+  }
+}
+/* Copy settles in quickly; it is readable from the first frame and never waits for the 3D scene */
+.hero-rise {
+  animation: hero-rise 1s var(--ease-out) both;
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-line {
+    animation: none;
+  }
+}
+
+/* ─── Homepage hero: the example trade plan ─────────────────────────────── */
+.plan-hero-title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  /* "Develop Discipline." is ~8.2em wide: sized so each line stays on one line in its column */
+  font-size: clamp(32px, 10.4vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+@media (min-width: 1024px) {
+  .plan-hero-title {
+    font-size: clamp(40px, 4.2vw, 62px);
+  }
+}
+.plan-zone {
+  transform-box: fill-box;
+  animation: plan-zone 0.9s var(--ease-out) 0.35s both;
+}
+.plan-zone-up {
+  transform-origin: bottom;
+}
+.plan-zone-down {
+  transform-origin: top;
+}
+@keyframes plan-zone {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
+.plan-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: plan-line 0.9s var(--ease-out) 0.25s forwards;
+}
+@keyframes plan-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* phones: the chart is scaled down, so its labels and outcome tags are drawn a little larger */
+@media (max-width: 639px) {
+  .plan-label,
+  .plan-tag {
+    transform-box: fill-box;
+    transform: scale(1.2);
+  }
+  .plan-label,
+  .plan-tag-up {
+    transform-origin: 100% 100%;
+  }
+  .plan-tag-down {
+    transform-origin: 100% 0;
+  }
+}
+.hero-range {
+  appearance: none;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+.hero-range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--accent) var(--fill, 33%), var(--line) var(--fill, 33%));
+}
+.hero-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 2px solid var(--accent);
+  box-shadow: 0 1px 4px hsl(var(--shadow-color) / 0.3);
+  transition: transform 0.15s;
+}
+.hero-range:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+.hero-range::-moz-range-track {
+  height: 5px;
+  border-radius: 9px;
+  background: var(--line);
+}
+.hero-range::-moz-range-progress {
+  height: 5px;
+  border-radius: 9px;
+  background: var(--accent);
+}
+.hero-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 2px solid var(--accent);
+}
+.hero-range:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan-zone,
+  .plan-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

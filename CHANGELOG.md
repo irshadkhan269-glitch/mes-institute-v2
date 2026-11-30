@@ -1,0 +1,123 @@
+# Changelog
+
+## Unreleased
+
+### Added
+- **New homepage hero and tagline: "Build Skills. Develop Discipline. Master Trading."** The tagline is the hero
+  headline (last line in brand green) and the link-preview title and image, replacing "Understand the Market. Master the
+  Logic."; "Know your exit before you enter." leads the intro text. Replaces the 3D chart scene. Next to the headline, an
+  example trade plan (₹1,00,000 capital, entry ₹412.50, stop ₹408.30) with a risk-per-trade slider (0.5–2%) that
+  shows the position size and the result at the stop (−1R) and at the target (2R). Behind it, a simulated chart draws
+  the plan's zones and plays three runs: target reached, stopped out as planned, target reached. Labelled as an
+  example and an illustration with simulated prices. Plain SVG and HTML (no WebGL), follows light/dark mode, pauses
+  off-screen, honours reduced motion; headline first on phones. The old 3D hero files stay in the codebase, unused.
+- **New colours: MES palette with light and dark mode.** The site follows the device setting, with a sun/moon
+  switch in the header and mobile menu (remembered, no flash on load). Logo green `#39E27A` for buttons, profit/loss
+  greens and reds for candles, blue/orange for buy/sell in the simulator, palette soft shades for badges, a new logo
+  mark (green candles on the `#08110D` box). The hero and the chart-lesson player follow the theme too; only the
+  closing banner stays dark. Every public page passes an automatic contrast check in both modes (except the palette grey on the light
+  page, 4.3:1). See DESIGN_SYSTEM.md.
+- **Google AI Studio voice-over option** for the Chart Pattern Library: `gemini` provider in
+  `npm run narration:generate` (Gemini 3.8 TTS; prebuilt, library or AI Studio-designed voices; teaching-style
+  delivery instructions) and `npm run narration:voices -- --provider gemini`. Needs `GEMINI_API_KEY`; the current
+  Kokoro clips stay until it is run. Admin → Settings now shows which voice the clips use.
+- **Hinglish narration** for the Chart Pattern Library: Hinglish lines for all 41 chapters (draft for review), a
+  `--lang hinglish` track in the narration script, and an English / Hinglish switch in the lesson player (start screen
+  and control bar; remembered per browser; captions and transcript tagged `hi-Latn`). Bull Flag is voiced in both
+  languages with Google AI Studio's Ludo voice; the other lessons keep the Kokoro English voice for now.
+- Narration script: waits out per-minute rate limits and stops cleanly on daily ones; a lesson changes voice only once
+  every chapter of the new voice is ready (staged in `.tools/narration-staging/`, resumable); `narration:import`
+  brings in clips made in AI Studio's web app. English Ludo voice now also on Head and Shoulders, Inverse Head and
+  Shoulders, Double Top and Double Bottom.
+
+## 0.3.0 — 2026-11-21
+
+### Added
+- **Practice Simulator** (`/trading-lab/simulator`): five seeded practice scenarios replayed one session at a
+  time; virtual long/short orders that fill at the next open, stop-loss and target (gap-aware, stop first on ties),
+  risk-based position sizing, virtual account, stats, equity curve and a trade journal with CSV download.
+  Linked from the Trading Lab and the navigation.
+- **Promo codes**: admin Promotions page (`promotions.manage`), "Have a promo code?" on the enrol page, server-side
+  re-quote in the order API, discount on Magic Checkout line items, redemption recorded on payment, discount shown
+  in Admin → Payments. Migration `20261121090139_web_promo_codes`.
+- **Shared rate limiting** in Postgres (service role only, hashed keys) with an in-memory fallback.
+  Migration `20261121085313_web_shared_rate_limit`.
+
+### Changed
+- Instructors can reorder lessons (and anyone with `courses.manage` can reorder modules).
+  Migration `20261121085310_web_reorder_permissions`.
+- Offer labels on the enrol page show their end date; "promo codes coming soon" removed.
+
+### Fixed
+- Duplicate SVG gradient id when the logo appears in both header and footer.
+- Password-reset and sign-up confirmation links only worked in the browser that requested them; they now work in
+  any browser on the device (new `/auth/confirm` page), with clear messages for expired or mismatched links.
+- The dev server logged Server Function arguments, including passwords; that logging is now off.
+
+## 0.2.0 — 2026-11-21
+
+### Added
+- **Chart Pattern Library** (`/chart-patterns`, `/chart-patterns/[slug]`): eight animated, chaptered lessons drawn
+  candle by candle on simulated data, with synced captions, a transcript, keyboard shortcuts, fullscreen, and a
+  checklist (identify, confirm, target, invalidation, mistakes) per pattern. Homepage section, Trading Lab link,
+  "Trading Lab" nav dropdown, footer and sitemap entries.
+- **AI voice-over** for every chapter, generated locally with the open-source **Kokoro-82M** model
+  (`scripts/kokoro_tts.py`, Apache-2.0, no account; voice `af_heart`): 41 clips the player plays in sync with the
+  chart and captions. Pipeline: `scripts/narration.mts` (`npm run narration:*`) with Kokoro, ElevenLabs and
+  Sarvam AI adapters, a manifest, and admin integration status (`x of 41 clips`).
+- **Background music** for every lesson: an original 62.6 s loop composed in code (`scripts/music_bed.py`,
+  `npm run music:generate`), played on Web Audio, ducked under the narrator, with a music toggle (key B).
+- Unit tests for pattern content, candle generation, the lesson timeline and the audio assets.
+
+## 0.1.1 — 2026-11-20
+
+### Added
+- Razorpay **Magic Checkout (1-click)**: orders carry course line items, checkout opens with
+  `one_click_checkout`, and `/api/payments/magic/shipping-info` answers with free digital delivery (no COD).
+  Flag `payments.magic_checkout` (migration 11) switches back to Standard Checkout.
+
+### Changed
+- **Hero redesign.** The first screen now shows the headline, a next-batch badge (from the database) and a
+  finished 3D composition: reflective floor, glowing emerald grid, horizon light, bloom, and a part-lit chart.
+  Scrolling (hero pinned) lights the chart candle by candle, traces the moving average and support level, and
+  glides the camera in. "Logic." gets an emerald gradient accent. The "Scroll to enter the market" cue and
+  the Skip button are gone. Added `@react-three/postprocessing` 3.2.2 (bloom, vignette, tone mapping).
+- The stacked learning deck is scroll-driven on every screen size (was desktop-only; smaller screens
+  used tap-to-open). Compact card layout on small/short screens; card visuals use container queries.
+
+### Removed
+- Google One Tap sign-in (added by mistake for "One Tap"; removed at the owner's request, migration 10).
+
+### Changed
+- Payments stay switched off (`module.payments`) until keys are added and Razorpay activates Magic Checkout.
+
+## 0.1.0 — 2026-11-20 · Phase 1 MVP (not deployed)
+
+### Added
+- Next.js 16 + React 19 + TypeScript + Tailwind v4 application with the MES Institute design system.
+- Cinematic React Three Fiber homepage hero with a 4-second skippable intro, scroll and pointer camera,
+  performance tiers and a no-WebGL fallback.
+- Stacked learning deck (GSAP ScrollTrigger) with five typed cards and interactive visuals; accessible
+  accordion on mobile and with reduced motion.
+- Public pages: About, Courses & Bootcamps, course detail, Student Academy, Trading Practice Lab, Live
+  Classes & Events, Resources & Blog (4 articles), Student Stories, FAQs & Help, Contact & Enquiry,
+  Legal & Policies (draft), certificate verification; sitemap, robots, OG image.
+- Auth (email/password, flag-gated mobile OTP, password reset) and the protected Student Academy:
+  dashboard, courses, lesson player, live classes + ICS, assessments, certificates, orders, profile, settings.
+- Enrolment hub (free, eligibility, one-time payment, batch seat request) and Razorpay order/verify/webhook
+  routes with idempotent fulfilment.
+- Admin panel with 13 modules, permission matrix, feature flags, integration status and audit log.
+- Provider adapters: Razorpay, Bunny Stream, live-class links, CRM webhook, Resend, MSG91, ICS, analytics,
+  market data (simulated).
+- Supabase migrations 1–8 (additive): RBAC, pricing, eligibility, assessments, certificates, orders/payments/
+  refunds/events, notifications, audit logs, feature flags, RLS, RPCs, compatibility views, FK indexes.
+- Vitest unit tests (34) and project documentation.
+
+### Fixed during QA
+- Admin edit forms reverting to stale values after save.
+- Accessible names for the login password field, quiz options and admin sign-out.
+- Mobile stacked cards hiding content; hero copy/chart collision on short laptops.
+- Enquiry API now forwards to the optional CRM webhook.
+
+### Known gaps
+See IMPLEMENTATION_PLAN.md: payments and deployment blocked on credentials; SMTP/SMS configuration required.

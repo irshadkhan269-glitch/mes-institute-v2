@@ -1,0 +1,222 @@
+{
+  "head-and-shoulders": {
+    "provider": "aistudio",
+    "voice": "gemini-3.8-flash-tts · Ludo · AI Studio",
+    "generatedAt": "2026-11-28T08:33:40.256Z",
+    "clips": {
+      "s1": {
+        "src": "/media/patterns/head-and-shoulders/s1.m4a",
+        "duration": 10.41
+      },
+      "s2": {
+        "src": "/media/patterns/head-and-shoulders/s2.m4a",
+        "duration": 8.52
+      },
+      "s3": {
+        "src": "/media/patterns/head-and-shoulders/s3.m4a",
+        "duration": 7.61
+      },
+      "s4": {
+        "src": "/media/patterns/head-and-shoulders/s4.m4a",
+        "duration": 8.53
+      },
+      "s5": {
+        "src": "/media/patterns/head-and-shoulders/s5.m4a",
+        "duration": 10.01
+      },
+      "s6": {
+        "src": "/media/patterns/head-and-shoulders/s6.m4a",
+        "duration": 12.97
+      }
+    }
+  },
+  "inverse-head-and-shoulders": {
+    "provider": "aistudio",
+    "voice": "gemini-3.8-flash-tts · Ludo · AI Studio",
+    "generatedAt": "2026-11-28T08:33:40.533Z",
+    "clips": {
+      "s1": {
+        "src": "/media/patterns/inverse-head-and-shoulders/s1.m4a",
+        "duration": 10.82
+      },
+      "s2": {
+        "src": "/media/patterns/inverse-head-and-shoulders/s2.m4a",
+        "duration": 7.87
+      },
+      "s3": {
+        "src": "/media/patterns/inverse-head-and-shoulders/s3.m4a",
+        "duration": 6.48
+      },
+      "s4": {
+        "src": "/media/patterns/inverse-head-and-shoulders/s4.m4a",
+        "duration": 5.93
+      },
+      "s5": {
+        "src": "/media/patterns/inverse-head-and-shoulders/s5.m4a",
+        "duration": 9.6
+      },
+      "s6": {
+        "src": "/media/patterns/inverse-head-and-shoulders/s6.m4a",
+        "duration": 10.01
+      }
+    }
+  },
+  "double-top": {
+    "provider": "aistudio",
+    "voice": "gemini-3.8-flash-tts · Ludo · AI Studio",
+    "generatedAt": "2026-11-28T08:33:40.884Z",
+    "clips": {
+      "s1": {
+        "src": "/media/patterns/double-top/s1.m4a",
+        "duration": 8.03
+      },
+      "s2": {
+        "src": "/media/patterns/double-top/s2.m4a",
+        "duration": 6.54
+      },
+      "s3": {
+        "src": "/media/patterns/double-top/s3.m4a",
+        "duration": 8.67
+      },
+      "s4": {
+        "src": "/media/patterns/double-top/s4.m4a",
+        "duration": 7.81
+      },
+      "s5": {
+        "src": "/media/patterns/double-top/s5.m4a",
+        "duration": 8.82
+      }
+    }
+  },
+  "double-bottom": {
+    "provider": "aistudio",
+    "voice": "gemini-3.8-flash-tts · Ludo · AI Studio",
+    "generatedAt": "2026-11-28T08:33:41.132Z",
+    "clips": {
+      "s1": {
+        "src": "/media/patterns/double-bottom/s1.m4a",
+        "duration": 7.48
+      },
+      "s2": {
+        "src": "/media/patterns/double-bottom/s2.m4a",
+        "duration": 6.68
+      },
+      "s3": {
+        "src": "/media/patterns/double-bottom/s3.m4a",
+        "duration": 6.64
+      },
+      "s4": {
+        "src": "/media/patterns/double-bottom/s4.m4a",
+        "duration": 7.26
+      },
+      "s5": {
+        "src": "/media/patterns/double-bottom/s5.m4a",
+        "duration": 8.6
+      }
+    }
+  },
+  "ascending-triangle": {
+    "provider": "kokoro",
+    "voice": "kokoro-82m · af_heart",
+    "generatedAt": "2026-11-21T08:16:44.835Z",
+    "clips": {
+      "s1": {
+        "src": "/media/patterns/ascending-triangle/s1.m4a",
+        "duration": 7.829
+      },
+      "s2": {
+        "src": "/media/patterns/ascending-triangle/s2.m4a",
+        "duration": 5.717
+      },
+      "s3": {
+        "src": "/media/patterns/ascending-triangle/s3.m4a",
+        "duration": 7.787
+      },
+      "s4": {
+        "src": "/media/patterns/ascending-triangle/s4.m4a",
+        "duration": 7.083
+      },
+      "s5": {
+        "src": "/media/patterns/ascending-triangle/s5.m4a",
+        "duration": 9.749
+      }
+    }
+  },
+  "descending-triangle": {
+    "provider": "kokoro",
+    "voice": "kokoro-82m · af_heart",
+    "generatedAt": "2026-11-21T08:16:54.748Z",
+    "clips": {
+      "s1": {
+        "src": "/media/patterns/descending-triangle/s1.m4a",
+        "duration": 6.741
+      },
+      "s2": {
+        "src": "/media/patterns/descending-triangle/s2.m4a",
+        "duration": 5.504
+      },
+      "s3": {
+        "src": "/media/patterns/descending-triangle/s3.m4a",
+        "duration": 6.037
+      },
+      "s4": {
+        "src": "/media/patterns/descending-triangle/s4.m4a",
+        "duration": 7.808
+      }
+    }
+  },
+  "bull-flag": {
+    "provider": "gemini",
+    "voice": "gemini-3.8-flash-tts · Ludo · style d61822",
+    "generatedAt": "2026-11-28T08:13:19.464Z",
+    "clips": {
+      "s1": {
+        "src": "/media/patterns/bull-flag/s1.m4a",
+        "duration": 6.31
+      },
+      "s2": {
+        "src": "/media/patterns/bull-flag/s2.m4a",
+        "duration": 10.28
+      },
+      "s3": {
+        "src": "/media/patterns/bull-flag/s3.m4a",
+        "duration": 7.97
+      },
+      "s4": {
+        "src": "/media/patterns/bull-flag/s4.m4a",
+        "duration": 7.86
+      },
+      "s5": {
+        "src": "/media/patterns/bull-flag/s5.m4a",
+        "duration": 9.86
+      }
+    }
+  },
+  "cup-and-handle": {
+    "provider": "kokoro",
+    "voice": "kokoro-82m · af_heart",
+    "generatedAt": "2026-11-21T08:17:14.220Z",
+    "clips": {
+      "s1": {
+        "src": "/media/patterns/cup-and-handle/s1.m4a",
+        "duration": 6.101
+      },
+      "s2": {
+        "src": "/media/patterns/cup-and-handle/s2.m4a",
+        "duration": 8.085
+      },
+      "s3": {
+        "src": "/media/patterns/cup-and-handle/s3.m4a",
+        "duration": 7.125
+      },
+      "s4": {
+        "src": "/media/patterns/cup-and-handle/s4.m4a",
+        "duration": 4.48
+      },
+      "s5": {
+        "src": "/media/patterns/cup-and-handle/s5.m4a",
+        "duration": 7.019
+      }
+    }
+  }
+}

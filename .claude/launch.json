@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mes-dev",
+      "runtimeExecutable": "/Users/sohel/Library/Application Support/Claude/scratch-workspaces/0bbade99-12f9-4dec-b3db-a161a9800b62/60c2df72-d6c4-4ccc-b1b3-a06e35fd2bc1/scratch-2026-11-20-c93cbf/.tools/node/bin/npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 3000,
+      "env": {
+        "PATH": "/Users/sohel/Library/Application Support/Claude/scratch-workspaces/0bbade99-12f9-4dec-b3db-a161a9800b62/60c2df72-d6c4-4ccc-b1b3-a06e35fd2bc1/scratch-2026-11-20-c93cbf/.tools/node/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+      }
+    },
+    {
+      "name": "mes-prod",
+      "runtimeExecutable": "/Users/sohel/Library/Application Support/Claude/scratch-workspaces/0bbade99-12f9-4dec-b3db-a161a9800b62/60c2df72-d6c4-4ccc-b1b3-a06e35fd2bc1/scratch-2026-11-20-c93cbf/.tools/node/bin/npm",
+      "runtimeArgs": [
+        "run",
+        "start"
+      ],
+      "port": 3000,
+      "env": {
+        "PATH": "/Users/sohel/Library/Application Support/Claude/scratch-workspaces/0bbade99-12f9-4dec-b3db-a161a9800b62/60c2df72-d6c4-4ccc-b1b3-a06e35fd2bc1/scratch-2026-11-20-c93cbf/.tools/node/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+      }
+    }
+  ]
+}
