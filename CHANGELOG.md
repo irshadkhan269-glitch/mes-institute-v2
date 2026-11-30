@@ -3,7 +3,8 @@
 ## Unreleased
 
 ### Added
-- **First production deployment** (30 Nov 2026) at mes-institute-bice.vercel.app, from the `production` branch.
+- **Live on mesinstitute.com** (30 Nov 2026): first production deployment from the `production` branch, and the
+  domain's DNS moved from Netlify/Bolt to Vercel (email and other subdomains unchanged).
   Pages are indexable only on mesinstitute.com (`isPrimarySite()`); the vercel.app address asks search engines not
   to index it. Vercel functions run in Mumbai (`bom1`), next to the database.
 - **New homepage hero and tagline: "Build Skills. Develop Discipline. Master Trading."** The tagline is the hero

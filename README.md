@@ -4,7 +4,7 @@ Premium stock market education platform for **mesinstitute.com** — a cinematic
 student academy and an administration system on Next.js 16 + Supabase.
 
 > Phase 1 MVP. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the feature status table and what
-> is blocked on credentials. **Not yet deployed to production.**
+> is blocked on credentials. **Live at https://mesinstitute.com** (production branch `production`).
 
 **Preview:** https://mes-institute-git-main-ai-1509.vercel.app — the latest build of `main` on Vercel.
 Public since 30 Nov 2026 (Vercel Authentication off; search engines are told not to index it). Every push to `main` updates it;

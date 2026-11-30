@@ -117,23 +117,17 @@ GitHub repo `irshadkhan269-glitch/mes-institute-v2`:
 | Push to | Vercel builds | Who can open it |
 |---|---|---|
 | `main` or any other branch | a **preview** | anyone with the link (Vercel Authentication turned off 30 Nov 2026; previews send `X-Robots-Tag: noindex`) |
-| `production` | **production**, assigned to the project's domains | anyone; `mesinstitute.com` shows it once its DNS points to Vercel |
+| `production` | **production**, served at `mesinstitute.com` | anyone (the public website) |
 
 The production branch was moved from `main` to `production` on purpose, so day-to-day pushes never go live.
 To launch, merge `main` into `production` (or change Settings → Environments → Production → Branch Tracking).
-Note: `mesinstitute.com` and `www` are attached to this Vercel project, but their DNS still points to Netlify
-(checked 30 Nov 2026), so a production deployment is not visible at the domain until DNS is switched.
-
-**First production deployment: 30 Nov 2026**, at https://mes-institute-bice.vercel.app (public). Until the domain
-moves to Vercel:
-- Production `NEXT_PUBLIC_SITE_URL` is `https://mes-institute-bice.vercel.app` (it was `https://mesinstitute.com`), so
-  sign-up and reset emails link back to the vercel.app address. Supabase → Auth → URL configuration must allow
-  `https://mes-institute-bice.vercel.app/**`.
-- Pages ask search engines not to index them (`isPrimarySite()` in `src/lib/env.ts`): only mesinstitute.com is
-  indexable, and only there does `robots.txt` list the sitemap.
-
-When `mesinstitute.com` DNS is switched to Vercel: set production `NEXT_PUBLIC_SITE_URL` back to
-`https://mesinstitute.com` and redeploy production; indexing then turns on by itself.
+**Live on mesinstitute.com since 30 Nov 2026.** First production deployment that day (from `production`); the same
+day the Hostinger DNS was switched from Netlify/Bolt to Vercel: `A @` → `216.198.79.1` and `64.29.17.1` (was
+`75.2.60.5`, Netlify), `CNAME www` → `2b5e12e52af6448a.vercel-dns-017.com` (was `site-dns.bolt.host`). Email (Google MX,
+Resend `send`/`resend._domainkey`/`_dmarc`) and every other subdomain were left unchanged. `www` redirects to the apex.
+Production `NEXT_PUBLIC_SITE_URL` is `https://mesinstitute.com`; pages are indexable only there (`isPrimarySite()` in
+`src/lib/env.ts`), and `https://mes-institute-bice.vercel.app` stays reachable but asks search engines not to index it.
+Supabase → Auth → URL configuration: Site URL `https://mesinstitute.com`.
 
 Without Git, deploy from the CLI. Always pass the target explicitly: a project's first CLI deployment
 otherwise defaults to production.
