@@ -57,7 +57,7 @@ export function StackedExperienceCard({
         "relative",
         !enhanced && "z-[var(--z)] [&:not(:first-child)]:-mt-3",
         // Enhanced mode (desktop): absolutely stacked, driven by GSAP
-        "group-data-[enhanced=true]/stack:absolute group-data-[enhanced=true]/stack:inset-x-0 group-data-[enhanced=true]/stack:top-0 group-data-[enhanced=true]/stack:mb-0 group-data-[enhanced=true]/stack:will-change-transform",
+        "group-data-[enhanced=true]/stack:absolute group-data-[enhanced=true]/stack:inset-x-0 group-data-[enhanced=true]/stack:top-0 group-data-[enhanced=true]/stack:mb-0 group-data-[enhanced=true]/stack:will-change-transform group-data-[enhanced=true]/stack:transform-gpu group-data-[enhanced=true]/stack:backface-hidden",
       )}
     >
       {/* depth shade for compressed cards */}

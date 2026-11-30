@@ -67,7 +67,7 @@ export function useStackedScrollAnimation(cardCount: number) {
             zIndex: i + 1,
             force3D: true,
           });
-          if (i > 0) gsap.set(bodies[i], { autoAlpha: 0, y: 16 });
+          if (i > 0) gsap.set(bodies[i], { autoAlpha: 0, y: 10 });
           gsap.set(shades[i], { autoAlpha: 0 });
         });
 
@@ -79,19 +79,20 @@ export function useStackedScrollAnimation(cardCount: number) {
           // Alternate exit direction: even cards swipe left, odd cards swipe right
           const dir = prevIndex % 2 === 0 ? -1 : 1;
 
-          // Incoming card `a` rises smoothly into full view at y: 0
-          tl.to(cards[a], { y: 0, duration: 1, ease: "power2.inOut", force3D: true }, at);
-          tl.to(bodies[a], { autoAlpha: 1, y: 0, duration: 0.75, ease: "power2.out" }, at + 0.15);
+          // Incoming card `a` rises with silky sine curve into full view
+          tl.to(cards[a], { y: 0, duration: 1, ease: "sine.inOut", force3D: true }, at);
+          tl.to(bodies[a], { autoAlpha: 1, y: 0, duration: 0.85, ease: "sine.out" }, at + 0.08);
 
-          // Previous card glides to either left or right with a subtle tilt and disappears
+          // Previous card glides away to left/right with gentle scale & tilt, dissolving softly
           tl.to(
             cards[prevIndex],
             {
-              xPercent: dir * 115,
-              rotation: dir * -4,
+              xPercent: dir * 85,
+              scale: 0.94,
+              rotation: dir * -3,
               autoAlpha: 0,
-              duration: 0.85,
-              ease: "power2.inOut",
+              duration: 0.9,
+              ease: "sine.inOut",
               force3D: true,
             },
             at + 0.05,
@@ -103,10 +104,10 @@ export function useStackedScrollAnimation(cardCount: number) {
         const st = ScrollTrigger.create({
           trigger: section,
           start: "top top",
-          end: () => `+=${(n - 1) * window.innerHeight * 1.1}`,
+          end: () => `+=${(n - 1) * window.innerHeight * 1.25}`,
           pin: true,
           pinSpacing: true,
-          scrub: 0.8,
+          scrub: 1.1,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           animation: tl,
