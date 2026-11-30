@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -17,7 +18,7 @@ const SURFACES = [0, 1, 2, 3, 4].map(
     `linear-gradient(180deg, color-mix(in srgb, var(--card) ${100 - 2.5 * i}%, var(--ink)) 0%, color-mix(in srgb, var(--card-2) ${100 - 2.5 * i}%, var(--ink)) 100%)`,
 );
 
-export function StackedExperienceCard({
+export const StackedExperienceCard = memo(function StackedExperienceCard({
   card,
   index,
   total,
@@ -100,7 +101,7 @@ export function StackedExperienceCard({
       <div
         id={`stack-card-${index}-body`}
         data-stack-body
-        className="grid h-full gap-8 px-5 pb-6 pt-2 md:px-8 md:pb-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12 group-data-[enhanced=true]/stack:gap-4 group-data-[enhanced=true]/stack:pb-4 max-md:group-data-[enhanced=true]/stack:grid-rows-[auto_minmax(0,1fr)] md:group-data-[enhanced=true]/stack:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:group-data-[enhanced=true]/stack:gap-8 md:group-data-[enhanced=true]/stack:pb-6 lg:group-data-[enhanced=true]/stack:gap-12"
+        className="grid h-full gap-8 px-5 pb-6 pt-2 md:px-8 md:pb-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12 group-data-[enhanced=true]/stack:gap-4 group-data-[enhanced=true]/stack:pb-4 group-data-[enhanced=true]/stack:transform-gpu group-data-[enhanced=true]/stack:will-change-[transform,opacity] max-md:group-data-[enhanced=true]/stack:grid-rows-[auto_minmax(0,1fr)] md:group-data-[enhanced=true]/stack:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:group-data-[enhanced=true]/stack:gap-8 md:group-data-[enhanced=true]/stack:pb-6 lg:group-data-[enhanced=true]/stack:gap-12"
       >
         <div className="flex min-w-0 flex-col justify-center lg:py-4 group-data-[compact=true]/stack:lg:py-0">
           <h3 className="display-3 max-w-[16ch] text-[clamp(28px,3vw,46px)] max-md:group-data-[compact=true]/stack:text-[25px] group-data-[compact=true]/stack:lg:text-[clamp(28px,2.6vw,38px)]">{card.headline}</h3>
@@ -133,7 +134,7 @@ export function StackedExperienceCard({
       </div>
     </article>
   );
-}
+});
 
 function CardVisual({ visual, active, bootcamp }: { visual: StackedCardConfig["visual"]; active: boolean; bootcamp: BootcampPreview | null }) {
   switch (visual) {
