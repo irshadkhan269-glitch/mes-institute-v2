@@ -134,7 +134,9 @@ vercel deploy --environment preview      # preview (protected by Vercel Authenti
 
 `.vercelignore` keeps `.env*` (except `.env.example`), `.tools`, `.claude` and build output out of the upload.
 `vercel.json` pins `"framework": "nextjs"`: a project created from the CLI has no framework preset, and
-without it Vercel serves only `public/`, so every page returns 404.
+without it Vercel serves only `public/`, so every page returns 404. It also pins `"regions": ["bom1"]` (Mumbai,
+since 30 Nov 2026; the project default matches) so server code runs next to the Supabase database in ap-south-1
+— previously `iad1` (Washington), which sent every database call across the world.
 
 ## 6. Post-deploy verification
 
