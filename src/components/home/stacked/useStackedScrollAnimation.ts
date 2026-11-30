@@ -57,8 +57,8 @@ export function useStackedScrollAnimation(cardCount: number) {
 
         // Initial state (a = 0)
         cards.forEach((card, i) => {
-          gsap.set(card, { y: yFor(i, 0), scale: 1, transformOrigin: "50% 0%", zIndex: i + 1 });
-          if (i > 0) gsap.set(bodies[i], { autoAlpha: 0, y: 40 });
+          gsap.set(card, { y: yFor(i, 0), scale: 1, transformOrigin: "50% 0%", zIndex: i + 1, force3D: true });
+          if (i > 0) gsap.set(bodies[i], { autoAlpha: 0, y: 16 });
           gsap.set(shades[i], { autoAlpha: 0 });
         });
 
@@ -66,35 +66,30 @@ export function useStackedScrollAnimation(cardCount: number) {
         tl.addLabel("card-0");
         for (let a = 1; a < n; a++) {
           const at = a - 1;
-          // Entrance from below: card `a` rises into the expanded slot
-          tl.to(cards[a], { y: () => yFor(a, a), duration: 1, ease: "power2.inOut" }, at);
-          tl.to(bodies[a], { autoAlpha: 1, y: 0, duration: 0.55, ease: "power2.out" }, at + 0.4);
+          // Entrance from below: card `a` rises smoothly into the expanded slot
+          tl.to(cards[a], { y: () => yFor(a, a), duration: 1, ease: "power1.inOut", force3D: true }, at);
+          tl.to(bodies[a], { autoAlpha: 1, y: 0, duration: 0.75, ease: "power1.out" }, at + 0.15);
+
           // Previous cards compress into the stack with perspective depth
           for (let p = 0; p < a; p++) {
             const depth = a - p;
-            tl.to(cards[p], { scale: 1 - Math.min(depth, 4) * 0.018, duration: 1, ease: "power2.inOut" }, at);
-            tl.to(shades[p], { autoAlpha: Math.min(0.25 + depth * 0.12, 0.6), duration: 1 }, at);
+            tl.to(cards[p], { scale: 1 - Math.min(depth, 4) * 0.016, duration: 1, ease: "power1.inOut", force3D: true }, at);
+            tl.to(shades[p], { autoAlpha: Math.min(0.22 + depth * 0.1, 0.55), duration: 1 }, at);
           }
-          tl.to(bodies[a - 1], { autoAlpha: 0, y: -24, duration: 0.5, ease: "power2.in" }, at);
+          tl.to(bodies[a - 1], { autoAlpha: 0, y: -12, duration: 0.65, ease: "power1.inOut" }, at + 0.1);
           tl.addLabel(`card-${a}`, a);
         }
 
         const st = ScrollTrigger.create({
           trigger: section,
           start: "top top",
-          end: () => `+=${(n - 1) * window.innerHeight * 0.95}`,
+          end: () => `+=${(n - 1) * window.innerHeight * 1.1}`,
           pin: true,
           pinSpacing: true,
-          scrub: 0.7,
+          scrub: 0.8,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           animation: tl,
-          snap: {
-            snapTo: "labelsDirectional",
-            duration: { min: 0.2, max: 0.6 },
-            delay: 0.08,
-            ease: "power1.inOut",
-          },
           onRefreshInit: layout,
           onUpdate: (self) => {
             const idx = Math.round(self.progress * (n - 1));
