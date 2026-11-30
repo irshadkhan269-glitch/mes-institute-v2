@@ -111,7 +111,18 @@ npm test
 npm run build
 ```
 
-Then push to the connected branch (Vercel builds previews per branch and production from `main`).
+Then push. Since 30 Nov 2026 the Vercel project `mes-institute` (team `ai-1509`) is connected to the private
+GitHub repo `irshadkhan269-glitch/mes-institute-v2`:
+
+| Push to | Vercel builds | Who can open it |
+|---|---|---|
+| `main` or any other branch | a **preview** | team members signed in to Vercel (Vercel Authentication) |
+| `production` | **production**, assigned to the project's domains | the public, once `mesinstitute.com` DNS points to Vercel |
+
+The production branch was moved from `main` to `production` on purpose, so day-to-day pushes never go live.
+To launch, merge `main` into `production` (or change Settings → Environments → Production → Branch Tracking).
+Note: `mesinstitute.com` and `www` are attached to this Vercel project, but their DNS still points to Netlify
+(checked 30 Nov 2026), so a production deployment is not visible at the domain until DNS is switched.
 
 Without Git, deploy from the CLI. Always pass the target explicitly: a project's first CLI deployment
 otherwise defaults to production.
