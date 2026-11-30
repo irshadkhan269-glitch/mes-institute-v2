@@ -129,7 +129,7 @@ otherwise defaults to production.
 
 ```bash
 vercel link --project mes-institute --scope ai-1509
-vercel deploy --environment preview      # preview (protected by Vercel Authentication)
+vercel deploy --environment preview      # preview (public since 30 Nov 2026; noindex)
 ```
 
 `.vercelignore` keeps `.env*` (except `.env.example`), `.tools`, `.claude` and build output out of the upload.
