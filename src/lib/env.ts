@@ -25,3 +25,8 @@ export const publicEnv = publicSchema.parse({
   NEXT_PUBLIC_META_PIXEL_ID: process.env.NEXT_PUBLIC_META_PIXEL_ID,
   NEXT_PUBLIC_CONTACT_EMAIL: process.env.NEXT_PUBLIC_CONTACT_EMAIL,
 });
+
+/** The site's real domain. Only there may search engines index pages; vercel.app and local copies ask not to. */
+export const PRIMARY_HOSTS = ["mesinstitute.com", "www.mesinstitute.com"] as const;
+export const isPrimarySite = (siteUrl: string = publicEnv.NEXT_PUBLIC_SITE_URL) =>
+  (PRIMARY_HOSTS as readonly string[]).includes(new URL(siteUrl).hostname);

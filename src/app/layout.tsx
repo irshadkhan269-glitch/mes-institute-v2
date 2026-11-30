@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@/components/site/Analytics";
 import { ThemeScript } from "@/components/site/ThemeScript";
-import { publicEnv } from "@/lib/env";
+import { isPrimarySite, publicEnv } from "@/lib/env";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -40,7 +40,8 @@ export const metadata: Metadata = {
       "A new standard in stock market education through practical learning, market analysis and technology.",
   },
   twitter: { card: "summary_large_image" },
-  robots: { index: true, follow: true },
+  // Indexable only on mesinstitute.com, so the vercel.app address never competes with the real domain.
+  robots: isPrimarySite() ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

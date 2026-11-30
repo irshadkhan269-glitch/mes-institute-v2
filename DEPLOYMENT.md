@@ -124,6 +124,17 @@ To launch, merge `main` into `production` (or change Settings → Environments �
 Note: `mesinstitute.com` and `www` are attached to this Vercel project, but their DNS still points to Netlify
 (checked 30 Nov 2026), so a production deployment is not visible at the domain until DNS is switched.
 
+**First production deployment: 30 Nov 2026**, at https://mes-institute-bice.vercel.app (public). Until the domain
+moves to Vercel:
+- Production `NEXT_PUBLIC_SITE_URL` is `https://mes-institute-bice.vercel.app` (it was `https://mesinstitute.com`), so
+  sign-up and reset emails link back to the vercel.app address. Supabase → Auth → URL configuration must allow
+  `https://mes-institute-bice.vercel.app/**`.
+- Pages ask search engines not to index them (`isPrimarySite()` in `src/lib/env.ts`): only mesinstitute.com is
+  indexable, and only there does `robots.txt` list the sitemap.
+
+When `mesinstitute.com` DNS is switched to Vercel: set production `NEXT_PUBLIC_SITE_URL` back to
+`https://mesinstitute.com` and redeploy production; indexing then turns on by itself.
+
 Without Git, deploy from the CLI. Always pass the target explicitly: a project's first CLI deployment
 otherwise defaults to production.
 

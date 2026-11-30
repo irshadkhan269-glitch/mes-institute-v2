@@ -3,6 +3,9 @@
 ## Unreleased
 
 ### Added
+- **First production deployment** (30 Nov 2026) at mes-institute-bice.vercel.app, from the `production` branch.
+  Pages are indexable only on mesinstitute.com (`isPrimarySite()`); the vercel.app address asks search engines not
+  to index it. Vercel functions run in Mumbai (`bom1`), next to the database.
 - **New homepage hero and tagline: "Build Skills. Develop Discipline. Master Trading."** The tagline is the hero
   headline (last line in brand green) and the link-preview title and image, replacing "Understand the Market. Master the
   Logic."; "Know your exit before you enter." leads the intro text. Replaces the 3D chart scene. Next to the headline, an
