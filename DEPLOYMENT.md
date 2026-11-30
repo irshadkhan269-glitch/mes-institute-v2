@@ -125,8 +125,11 @@ To launch, merge `main` into `production` (or change Settings → Environments �
 day the Hostinger DNS was switched from Netlify/Bolt to Vercel: `A @` → `216.198.79.1` and `64.29.17.1` (was
 `75.2.60.5`, Netlify), `CNAME www` → `2b5e12e52af6448a.vercel-dns-017.com` (was `site-dns.bolt.host`). Email (Google MX,
 Resend `send`/`resend._domainkey`/`_dmarc`) and every other subdomain were left unchanged. `www` redirects to the apex.
-Production `NEXT_PUBLIC_SITE_URL` is `https://mesinstitute.com`; pages are indexable only there (`isPrimarySite()` in
-`src/lib/env.ts`), and `https://mes-institute-bice.vercel.app` stays reachable but asks search engines not to index it.
+Production `NEXT_PUBLIC_SITE_URL` is `https://mesinstitute.com`. Search engines may index only mesinstitute.com: builds
+whose site URL is another host mark every page noindex (`isPrimarySite()` in `src/lib/env.ts`), and `vercel.json` adds
+`X-Robots-Tag: noindex` to every `*.vercel.app` request, so `https://mes-institute-bice.vercel.app` (same production build)
+stays reachable but unindexed. Domain redirect: `www.mesinstitute.com` → `mesinstitute.com` (308); keep the apex as the
+primary domain, because Supabase Auth's Site URL and redirect list use it.
 Supabase → Auth → URL configuration: Site URL `https://mesinstitute.com`.
 
 Without Git, deploy from the CLI. Always pass the target explicitly: a project's first CLI deployment
