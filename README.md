@@ -6,9 +6,13 @@ student academy and an administration system on Next.js 16 + Supabase.
 > Phase 1 MVP. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the feature status table and what
 > is blocked on credentials. **Not yet deployed to production.**
 
+**Preview:** https://mes-institute-git-main-ai-1509.vercel.app — the latest build of `main` on Vercel.
+It opens for members of the Vercel team `ai-1509` (Vercel Authentication). Every push to `main` updates it;
+only the `production` branch deploys to production (see [DEPLOYMENT.md](DEPLOYMENT.md#5-deploy)).
+
 ## What's inside
 
-- **Cinematic homepage** — real-time React Three Fiber "financial world" (instanced 3D candlesticks on a reflective floor under an emerald grid, bloom, horizon light, floating concept panels). The headline and a live "next batch" badge are there from the first screen; scrolling lights the chart from past to present, traces the analysis lines and glides the camera in. Adaptive quality and a no-WebGL fallback.
+- **Trade-plan homepage hero** — "Build Skills. Develop Discipline. Master Trading." beside an example trade plan: a risk-per-trade slider sizes the position, and a simulated chart draws the plan and plays target-reached and stopped-out runs. SVG and HTML only, follows light/dark mode, honours reduced motion. (The earlier 3D hero is still in the codebase, unused.)
 - **Stacked learning deck** — five pinned, scroll-scrubbed cards (GSAP ScrollTrigger) that expand,
   compress into title strips and reverse cleanly — on desktop, tablet and phone; an accessible accordion with reduced motion.
 - **Chart Pattern Library** (`/chart-patterns`) — eight animated pattern lessons (Head and Shoulders, inverse,
