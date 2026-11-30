@@ -42,9 +42,9 @@ export function ApproachSection() {
               lede="MES Institute is built for learners who want to understand markets, not chase them. The method is the same from your first candle to your last assessment."
             />
           </div>
-          <Reveal className="grid gap-4 sm:grid-cols-1" stagger={0.1}>
+          <Reveal className="grid gap-4 sm:grid-cols-1" x={80} y={0} stagger={0.15} duration={1.0} ease="power3.out">
             {PILLARS.map(({ n, icon: Icon, title, body }) => (
-              <div key={n} className="panel group relative flex gap-6 overflow-hidden p-7 md:p-9">
+              <div key={n} className="panel group relative flex gap-6 overflow-hidden p-7 md:p-9 will-change-[transform,opacity]">
                 <span className="mono text-[12px] text-brand">{n}</span>
                 <div>
                   <h3 className="flex items-center gap-3 text-[24px] tracking-[-0.03em] md:text-[28px]">

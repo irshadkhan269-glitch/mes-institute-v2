@@ -13,12 +13,18 @@ export function Reveal({
   className,
   stagger = 0.08,
   y = 28,
+  x = 0,
+  duration = 0.9,
+  ease = "power3.out",
   as: Tag = "div",
 }: {
   children: React.ReactNode;
   className?: string;
   stagger?: number;
   y?: number;
+  x?: number;
+  duration?: number;
+  ease?: string;
   as?: "div" | "section" | "ul" | "ol";
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -30,10 +36,12 @@ export function Reveal({
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.from(el.children, {
           y,
+          x,
           opacity: 0,
-          duration: 0.9,
-          ease: "power3.out",
+          duration,
+          ease,
           stagger,
+          force3D: true,
           scrollTrigger: { trigger: el, start: "top 85%", once: true },
         });
       });
