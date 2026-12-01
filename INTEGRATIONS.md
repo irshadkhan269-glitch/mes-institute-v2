@@ -22,6 +22,8 @@ integration below is **implemented but not activated**.
 | SMS notifications — MSG91 | `sms/msg91.ts` | `MSG91_AUTH_KEY`, `MSG91_SENDER_ID`, `MSG91_TEMPLATE_ID` | Notification sends | Implemented; not configured |
 | Calendar scheduling | `calendar/ics.ts` | (`GOOGLE_CALENDAR_CREDENTIALS_JSON` optional) | `/api/calendar/[cohortId]` ICS download | ICS export works without credentials; unit-tested |
 | AI voice-over (Chart Pattern Library) — **Kokoro-82M (local, in use)**, Google AI Studio (Gemini TTS), ElevenLabs or Sarvam AI | `scripts/narration.mts` + `scripts/kokoro_tts.py` (build-time; nothing runs in the website) | Kokoro: none (`KOKORO_VOICE`, `KOKORO_SPEED` optional). Gemini: `GEMINI_API_KEY` [`GEMINI_VOICE`, `GEMINI_TTS_MODEL`, `GEMINI_TTS_STYLE`]. ElevenLabs: `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE` [`ELEVENLABS_MODEL`]. Sarvam AI: `SARVAM_API_KEY` [`SARVAM_MODEL`, `SARVAM_SPEAKER`]. `NARRATION_PROVIDER` picks one | `/chart-patterns` lesson player | **Live** — 41 clips (one per chapter) generated with Kokoro (`af_heart`), 2.5 MB AAC. Switching to Google's Ludo voice (28 Nov 2026): English done for Bull Flag, Head and Shoulders, Inverse H&S, Double Top, Double Bottom (27 chapters; the other 3 lessons still Kokoro); Hinglish done for Bull Flag. Remaining clips are made in AI Studio's web app (free daily quota) and imported. ElevenLabs (voice `NOpBlnGInO9m6vDvFkFC`, `eleven_v4`) is configured in `.env.local` except the key |
+| IPO data (Upstox) | `ipo/upstox.ts` | `UPSTOX_ANALYTICS_TOKEN` | IPO Alerts page (`/ipo`), alert emails | Read-only Analytics Token; the page shows “unavailable” until it is set |
+| IPO alert emails | `src/lib/ipo/run-alerts.ts` | `UPSTOX_ANALYTICS_TOKEN`, `RESEND_API_KEY`, `EMAIL_FROM`, `SUPABASE_SERVICE_ROLE_KEY`, `CRON_SECRET` | Daily job (Vercel Cron) | Off until all are set; flag `ipo.email_alerts` |
 | Market data API | `market-data.ts` | `MARKET_DATA_PROVIDER`, `MARKET_DATA_API_KEY` | Trading Lab | `simulated` provider active; external provider returns `not_configured` |
 
 ## Onetapay (chosen 24 Nov 2026, not built yet)
@@ -149,6 +151,41 @@ encoded to AAC with `afconvert`.
 4. Clips made elsewhere can be dropped in with the same names (`.mp3/.m4a/.ogg/.wav/.webm`) and registered with
    `npm run narration:index`.
 5. Listen to every clip before publishing. Admin → Settings → Integrations shows coverage (`x of 41 clips`).
+
+## IPO Alerts (Upstox IPO API)
+
+The IPO Alerts page (`/ipo`, in the main navigation) lists open, upcoming, recently closed and recently listed IPOs
+from the Upstox IPO API (`GET /v2/ipos` and `GET /v2/ipos/{id}`, launched by Upstox on 23 May 2026). Signed-in
+visitors can turn on a daily email ("an IPO opens today": mainboard, optionally SME) and set reminders on single IPOs
+(an email on the opening day and on the last bidding day).
+
+1. **Token.** Upstox → Developer Apps → **Analytics** tab → Generate Token. The Analytics Token is free and read-only
+   (GET requests only; it cannot place orders or IPO applications). It is valid for **1 year**, and IPO data needs no
+   static IP. Only one token is active per Upstox account: generating a new one revokes the old one. Add it in Vercel
+   as `UPSTOX_ANALYTICS_TOKEN` (Sensitive; Production and Preview) and, for local work, in `.env.local`. Set a
+   calendar reminder to renew it before it expires; Admin → IPO Alerts shows Upstox's error if it stops working.
+2. **Emails.** These need:
+   - `RESEND_API_KEY` and `EMAIL_FROM` (already set);
+   - `SUPABASE_SERVICE_ROLE_KEY` (reads who signed up);
+   - `CRON_SECRET` (any long random string, Production only).
+
+   `vercel.json` schedules `/api/cron/ipo-alerts` daily at 02:30 UTC (about 08:00 IST; on the Hobby plan Vercel
+   may run it up to an hour later). Cron jobs run on production deployments only.
+3. **Check.** Admin → IPO Alerts shows:
+   - the connection status and sign-up counts;
+   - every IPO, with a **hide** switch;
+   - recent runs.
+
+   "Send today's alerts now" runs the job by hand. It never sends the same alert twice.
+4. **Before going live, confirm with Upstox that showing its IPO data on a public website is allowed.** Their API
+   terms don't clearly cover public display to people who aren't Upstox customers.
+
+How the data is handled:
+- **Caching.** Data is cached for 10 minutes (Next.js data cache, tag `upstox-ipos`), so visitor traffic never
+  reaches Upstox directly. Only IPOs on the current lists get a page, so made-up addresses never reach Upstox either.
+- **Storage.** The database stores sign-ups, reminders, hidden IPOs and a delivery log, not the IPO data itself
+  (migrations `20261201072219` and `20261201072307`).
+- **Local testing.** Outside production builds, `UPSTOX_API_BASE` points the app at a local stand-in server.
 
 ## Activation checklist
 

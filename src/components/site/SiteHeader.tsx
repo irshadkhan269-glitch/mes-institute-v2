@@ -64,7 +64,7 @@ export function SiteHeader() {
             <ThemeToggle className="hidden sm:inline-flex" />
             <Link
               href={signedIn ? "/academy" : "/login"}
-              className="hidden h-10 items-center gap-2 rounded-full bg-fg px-5 text-[13.5px] font-medium text-bg-deep transition-colors hover:bg-accent sm:inline-flex"
+              className="hidden h-10 items-center gap-2 whitespace-nowrap rounded-full bg-fg px-4 text-[13.5px] font-medium text-bg-deep transition-colors hover:bg-accent sm:inline-flex xl:px-5"
             >
               {signedIn ? "My Academy" : "Student Login"}
               <ArrowUpRight className="size-4" aria-hidden />
@@ -113,7 +113,7 @@ function DesktopNavItem({ item, pathname }: { item: NavItem; pathname: string })
   }, [open, close]);
 
   const linkCls = cn(
-    "relative inline-flex h-10 items-center gap-1 rounded-full px-3.5 text-[13.5px] transition-colors",
+    "relative inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[13.5px] transition-colors xl:px-3.5",
     active ? "text-fg" : "text-fg/65 hover:text-fg",
   );
 

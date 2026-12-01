@@ -3,6 +3,17 @@
 ## Unreleased
 
 ### Added
+- **IPO Alerts tab** (1 Dec 2026): a new `/ipo` page in the main navigation and footer.
+  - It lists open, upcoming, recently closed and recently listed IPOs from the Upstox IPO API, with mainboard and SME
+    filters. Each IPO has a details page: price band, lot size, minimum amount, bidding window, subscription, timeline,
+    offer documents and registrar.
+  - Email alerts for signed-in accounts: a daily "opens today" email (SME optional) and per-IPO reminders on the
+    opening and last bidding days. A daily job sends them (Vercel Cron, about 08:00 IST) and never sends the same
+    alert twice.
+  - New admin module **IPO Alerts** (permission `ipo.manage`): connection status, sign-up counts, hiding an IPO, run
+    history and sending alerts by hand. Feature flag: `ipo.email_alerts`.
+  - It needs `UPSTOX_ANALYTICS_TOKEN` (read-only); the emails also need `SUPABASE_SERVICE_ROLE_KEY` and
+    `CRON_SECRET`. Information only: no recommendations and no IPO applications. See INTEGRATIONS.md.
 - **Live on mesinstitute.com** (30 Nov 2026): first production deployment from the `production` branch, and the
   domain's DNS moved from Netlify/Bolt to Vercel (email and other subdomains unchanged).
   Pages are indexable only on mesinstitute.com (`isPrimarySite()`); the vercel.app address asks search engines not

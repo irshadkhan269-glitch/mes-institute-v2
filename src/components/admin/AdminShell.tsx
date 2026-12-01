@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
+  BellRing,
   Award,
   BookOpen,
   CalendarClock,
@@ -43,6 +44,7 @@ const ICONS: Record<AdminModuleKey, React.ComponentType<{ className?: string }>>
   enrolments: ClipboardCheck,
   payments: CreditCard,
   promotions: TicketPercent,
+  ipos: BellRing,
   certificates: Award,
   settings: Settings,
   audit: ScrollText,

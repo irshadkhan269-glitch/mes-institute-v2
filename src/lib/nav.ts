@@ -1,7 +1,7 @@
 export type NavLink = { label: string; href: string; description?: string };
 export type NavItem = NavLink & { children?: NavLink[] };
 
-/** Main navigation: Home · Courses · Trading Lab · Resources · About · Student Login */
+/** Main navigation: Home · Courses · Trading Lab · IPO Alerts · Resources · About · Student Login */
 export const MAIN_NAV: NavItem[] = [
   { label: "Home", href: "/" },
   {
@@ -22,6 +22,7 @@ export const MAIN_NAV: NavItem[] = [
       { label: "Chart Pattern Library", href: "/chart-patterns", description: "Animated, narrated pattern lessons" },
     ],
   },
+  { label: "IPO Alerts", href: "/ipo" },
   {
     label: "Resources",
     href: "/resources",
@@ -52,6 +53,7 @@ export const FOOTER_NAV: { title: string; links: NavLink[] }[] = [
       { label: "Trading Practice Lab", href: "/trading-lab" },
       { label: "Practice Simulator", href: "/trading-lab/simulator" },
       { label: "Chart Pattern Library", href: "/chart-patterns" },
+      { label: "IPO Alerts", href: "/ipo" },
     ],
   },
   {

@@ -66,6 +66,7 @@ export const LEGAL_SECTIONS: LegalSection[] = [
       "MES Institute is an education provider. We do not provide investment advice, research recommendations, buy or sell calls, tips, portfolio management, or trade execution. Nothing on this website or in our courses is an offer or solicitation to buy or sell any security.",
       "Unless registration documentation is published on this website, MES Institute is not registered with the Securities and Exchange Board of India (SEBI) as an investment adviser or research analyst.",
       "Market examples, charts and Trading Practice Lab data are illustrative or simulated and do not represent real securities or live prices. Past patterns do not guarantee future outcomes.",
+      "The IPO Alerts page and IPO alert emails show publicly announced IPO details (dates, price band, lot size, subscription) as supplied by Upstox, for information only. They are not a recommendation to apply for, or avoid, any IPO, and MES Institute does not take IPO applications. Details can change or differ from the exchange: check the offer document and your broker before you decide.",
       "Investments in securities markets are subject to market risks. Read all related documents carefully before investing, and consider consulting a SEBI-registered adviser for advice specific to your circumstances. You remain solely responsible for your own financial decisions.",
     ],
   },

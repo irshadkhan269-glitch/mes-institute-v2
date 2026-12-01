@@ -6,6 +6,7 @@ import * as crm from "./crm/webhook";
 import * as resend from "./email/resend";
 import * as msg91 from "./sms/msg91";
 import { externalProvider } from "./market-data";
+import * as upstoxIpo from "./ipo/upstox";
 import { isGaConfigured, isMetaPixelConfigured } from "./analytics";
 import { narrationCoverage, narrationVoices } from "@/content/pattern-narration";
 import { isSharedRateLimit } from "@/lib/rate-limit";
@@ -50,6 +51,20 @@ export function integrationStatus(): IntegrationStatus[] {
       configured: voice.total > 0 && voice.done === voice.total,
       requiredEnv: ["build-time only: none for Kokoro · GEMINI_API_KEY (Google AI Studio), ELEVENLABS_API_KEY or SARVAM_API_KEY to switch"],
       note: `English: ${voice.done} of ${voice.total} clips${voices.length ? ` (${voices.join("; ")})` : ""}. Hinglish: ${hinglish.done} of ${hinglish.total} clips${hinglishVoices.length ? ` (${hinglishVoices.join("; ")})` : ""}. Run npm run narration:generate [-- --lang hinglish]; lessons play with captions until then.`,
+    },
+    {
+      key: "ipo_data",
+      label: "IPO data (Upstox IPO API)",
+      configured: upstoxIpo.isConfigured(),
+      requiredEnv: ["UPSTOX_ANALYTICS_TOKEN"],
+      note: "Read-only Analytics Token from Upstox → Developer Apps → Analytics; valid for 1 year. The IPO Alerts page shows “unavailable” until it is set.",
+    },
+    {
+      key: "ipo_alerts",
+      label: "IPO email alerts (daily job)",
+      configured: upstoxIpo.isConfigured() && resend.isConfigured() && Boolean(serverEnv.SUPABASE_SERVICE_ROLE_KEY) && Boolean(serverEnv.CRON_SECRET),
+      requiredEnv: ["UPSTOX_ANALYTICS_TOKEN", "RESEND_API_KEY", "EMAIL_FROM", "SUPABASE_SERVICE_ROLE_KEY", "CRON_SECRET"],
+      note: "Vercel Cron runs it daily at about 08:00 IST (production only). Switch off with the ipo.email_alerts flag.",
     },
     { key: "market_data", label: "Market data API", configured: externalProvider.isConfigured(), requiredEnv: ["MARKET_DATA_PROVIDER", "MARKET_DATA_API_KEY"], note: "Trading Lab uses simulated data until configured" },
   ];

@@ -14,6 +14,63 @@ export type Database = {
   }
   public: {
     Tables: {
+      ads_leads: {
+        Row: {
+          attribution: Json
+          campaign: string | null
+          click_id: string | null
+          consent: boolean
+          consent_at: string | null
+          created_at: string
+          email: string | null
+          experience: string | null
+          full_name: string
+          id: string
+          keyword: string | null
+          landing_page: string | null
+          mobile: string | null
+          platform: string
+          profession: string | null
+          reference: string
+        }
+        Insert: {
+          attribution?: Json
+          campaign?: string | null
+          click_id?: string | null
+          consent?: boolean
+          consent_at?: string | null
+          created_at?: string
+          email?: string | null
+          experience?: string | null
+          full_name: string
+          id?: string
+          keyword?: string | null
+          landing_page?: string | null
+          mobile?: string | null
+          platform?: string
+          profession?: string | null
+          reference?: string
+        }
+        Update: {
+          attribution?: Json
+          campaign?: string | null
+          click_id?: string | null
+          consent?: boolean
+          consent_at?: string | null
+          created_at?: string
+          email?: string | null
+          experience?: string | null
+          full_name?: string
+          id?: string
+          keyword?: string | null
+          landing_page?: string | null
+          mobile?: string | null
+          platform?: string
+          profession?: string | null
+          reference?: string
+        }
+        Relationships: []
+      }
       announcements: {
         Row: {
           body: string
@@ -309,6 +366,69 @@ export type Database = {
         }
         Relationships: []
       }
+      bb_candle_cache: {
+        Row: {
+          at: number | null
+          bars: Json
+          k: string
+          updated_at: string
+        }
+        Insert: {
+          at?: number | null
+          bars: Json
+          k: string
+          updated_at?: string
+        }
+        Update: {
+          at?: number | null
+          bars?: Json
+          k?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      bb_client_log: {
+        Row: {
+          body: Json | null
+          done: boolean | null
+          hdr: Json | null
+          id: number
+          method: string | null
+          req_id: number | null
+          sent: boolean | null
+          text: string | null
+          tries: number | null
+          ts: string | null
+          url: string | null
+        }
+        Insert: {
+          body?: Json | null
+          done?: boolean | null
+          hdr?: Json | null
+          id?: number
+          method?: string | null
+          req_id?: number | null
+          sent?: boolean | null
+          text?: string | null
+          tries?: number | null
+          ts?: string | null
+          url?: string | null
+        }
+        Update: {
+          body?: Json | null
+          done?: boolean | null
+          hdr?: Json | null
+          id?: number
+          method?: string | null
+          req_id?: number | null
+          sent?: boolean | null
+          text?: string | null
+          tries?: number | null
+          ts?: string | null
+          url?: string | null
+        }
+        Relationships: []
+      }
       bb_config: {
         Row: {
           k: string
@@ -327,8 +447,291 @@ export type Database = {
         }
         Relationships: []
       }
+      bb_day_ohlc: {
+        Row: {
+          c: number | null
+          day: string
+          h: number | null
+          l: number | null
+          name: string
+          o: number | null
+        }
+        Insert: {
+          c?: number | null
+          day: string
+          h?: number | null
+          l?: number | null
+          name: string
+          o?: number | null
+        }
+        Update: {
+          c?: number | null
+          day?: string
+          h?: number | null
+          l?: number | null
+          name?: string
+          o?: number | null
+        }
+        Relationships: []
+      }
+      bb_fast_alerts: {
+        Row: {
+          kind: string
+          ltp: number | null
+          trade_id: string
+          ts: string
+        }
+        Insert: {
+          kind: string
+          ltp?: number | null
+          trade_id: string
+          ts?: string
+        }
+        Update: {
+          kind?: string
+          ltp?: number | null
+          trade_id?: string
+          ts?: string
+        }
+        Relationships: []
+      }
+      bb_funnel_events: {
+        Row: {
+          id: number
+          kind: string | null
+          meta: Json | null
+          source: string | null
+          tg_id: string | null
+          ts: string | null
+        }
+        Insert: {
+          id?: number
+          kind?: string | null
+          meta?: Json | null
+          source?: string | null
+          tg_id?: string | null
+          ts?: string | null
+        }
+        Update: {
+          id?: number
+          kind?: string | null
+          meta?: Json | null
+          source?: string | null
+          tg_id?: string | null
+          ts?: string | null
+        }
+        Relationships: []
+      }
+      bb_gate_log: {
+        Row: {
+          blocked: boolean
+          id: number
+          name: string
+          side: string
+          spot: number | null
+          ts: string
+          why: string | null
+        }
+        Insert: {
+          blocked: boolean
+          id?: number
+          name: string
+          side: string
+          spot?: number | null
+          ts?: string
+          why?: string | null
+        }
+        Update: {
+          blocked?: boolean
+          id?: number
+          name?: string
+          side?: string
+          spot?: number | null
+          ts?: string
+          why?: string | null
+        }
+        Relationships: []
+      }
+      bb_hni_ctx: {
+        Row: {
+          avg5_close: number | null
+          ce_chg: number | null
+          factors: Json | null
+          log_id: number
+          mins_from_open: number | null
+          name: string | null
+          oi_dots: number | null
+          oi_strength: number | null
+          oi_strength_30m_ago: number | null
+          pcr: number | null
+          pe_chg: number | null
+          prev_close: number | null
+          prev_high: number | null
+          prev_low: number | null
+          risk_pct: number | null
+          score: number | null
+          side: string | null
+          t0: number | null
+          ts: string
+        }
+        Insert: {
+          avg5_close?: number | null
+          ce_chg?: number | null
+          factors?: Json | null
+          log_id: number
+          mins_from_open?: number | null
+          name?: string | null
+          oi_dots?: number | null
+          oi_strength?: number | null
+          oi_strength_30m_ago?: number | null
+          pcr?: number | null
+          pe_chg?: number | null
+          prev_close?: number | null
+          prev_high?: number | null
+          prev_low?: number | null
+          risk_pct?: number | null
+          score?: number | null
+          side?: string | null
+          t0?: number | null
+          ts?: string
+        }
+        Update: {
+          avg5_close?: number | null
+          ce_chg?: number | null
+          factors?: Json | null
+          log_id?: number
+          mins_from_open?: number | null
+          name?: string | null
+          oi_dots?: number | null
+          oi_strength?: number | null
+          oi_strength_30m_ago?: number | null
+          pcr?: number | null
+          pe_chg?: number | null
+          prev_close?: number | null
+          prev_high?: number | null
+          prev_low?: number | null
+          risk_pct?: number | null
+          score?: number | null
+          side?: string | null
+          t0?: number | null
+          ts?: string
+        }
+        Relationships: []
+      }
+      bb_hni_log: {
+        Row: {
+          d: number | null
+          hits: number | null
+          id: number
+          idx: number | null
+          kind: string | null
+          label: string | null
+          live: boolean | null
+          lot: number | null
+          n: number | null
+          name: string | null
+          oi_ok: boolean | null
+          opt: number | null
+          opt_in: number | null
+          r: number | null
+          res_r: number | null
+          sl: number | null
+          t0: number | null
+          tgt: Json | null
+          ts: string
+          why: string | null
+        }
+        Insert: {
+          d?: number | null
+          hits?: number | null
+          id?: number
+          idx?: number | null
+          kind?: string | null
+          label?: string | null
+          live?: boolean | null
+          lot?: number | null
+          n?: number | null
+          name?: string | null
+          oi_ok?: boolean | null
+          opt?: number | null
+          opt_in?: number | null
+          r?: number | null
+          res_r?: number | null
+          sl?: number | null
+          t0?: number | null
+          tgt?: Json | null
+          ts?: string
+          why?: string | null
+        }
+        Update: {
+          d?: number | null
+          hits?: number | null
+          id?: number
+          idx?: number | null
+          kind?: string | null
+          label?: string | null
+          live?: boolean | null
+          lot?: number | null
+          n?: number | null
+          name?: string | null
+          oi_ok?: boolean | null
+          opt?: number | null
+          opt_in?: number | null
+          r?: number | null
+          res_r?: number | null
+          sl?: number | null
+          t0?: number | null
+          tgt?: Json | null
+          ts?: string
+          why?: string | null
+        }
+        Relationships: []
+      }
+      bb_holidays: {
+        Row: {
+          day: string
+          name: string | null
+        }
+        Insert: {
+          day: string
+          name?: string | null
+        }
+        Update: {
+          day?: string
+          name?: string | null
+        }
+        Relationships: []
+      }
+      bb_index_daily: {
+        Row: {
+          c: number | null
+          day: string
+          h: number | null
+          l: number | null
+          name: string
+          o: number | null
+        }
+        Insert: {
+          c?: number | null
+          day: string
+          h?: number | null
+          l?: number | null
+          name: string
+          o?: number | null
+        }
+        Update: {
+          c?: number | null
+          day?: string
+          h?: number | null
+          l?: number | null
+          name?: string
+          o?: number | null
+        }
+        Relationships: []
+      }
       bb_instruments: {
         Row: {
+          exch: string | null
           expiry: string | null
           kind: string | null
           lot: number | null
@@ -338,6 +741,7 @@ export type Database = {
           token: string
         }
         Insert: {
+          exch?: string | null
           expiry?: string | null
           kind?: string | null
           lot?: number | null
@@ -347,6 +751,7 @@ export type Database = {
           token: string
         }
         Update: {
+          exch?: string | null
           expiry?: string | null
           kind?: string | null
           lot?: number | null
@@ -354,6 +759,231 @@ export type Database = {
           strike?: number | null
           symbol?: string | null
           token?: string
+        }
+        Relationships: []
+      }
+      bb_invite_links: {
+        Row: {
+          created_at: string | null
+          link: string | null
+          name: string
+          source: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          link?: string | null
+          name: string
+          source?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          link?: string | null
+          name?: string
+          source?: string | null
+        }
+        Relationships: []
+      }
+      bb_kb: {
+        Row: {
+          answer: string | null
+          id: number
+          keywords: string[] | null
+          topic: string | null
+        }
+        Insert: {
+          answer?: string | null
+          id?: number
+          keywords?: string[] | null
+          topic?: string | null
+        }
+        Update: {
+          answer?: string | null
+          id?: number
+          keywords?: string[] | null
+          topic?: string | null
+        }
+        Relationships: []
+      }
+      bb_lab_bars: {
+        Row: {
+          at: string | null
+          bars: Json | null
+          expiry: string | null
+          iv: string | null
+          k: string
+          kind: string | null
+          name: string | null
+          strike: number | null
+        }
+        Insert: {
+          at?: string | null
+          bars?: Json | null
+          expiry?: string | null
+          iv?: string | null
+          k: string
+          kind?: string | null
+          name?: string | null
+          strike?: number | null
+        }
+        Update: {
+          at?: string | null
+          bars?: Json | null
+          expiry?: string | null
+          iv?: string | null
+          k?: string
+          kind?: string | null
+          name?: string | null
+          strike?: number | null
+        }
+        Relationships: []
+      }
+      bb_leads: {
+        Row: {
+          calc_cap: number | null
+          calc_wait: boolean | null
+          call_alert_at: string | null
+          checkout_plan: string | null
+          created_at: string | null
+          first_msg: string | null
+          followup_note: string | null
+          gate_reminded: boolean | null
+          in_public: boolean | null
+          join_pending: boolean | null
+          join_req_at: string | null
+          kit_sent: boolean | null
+          last_seen: string | null
+          lead_no: number | null
+          ltv: number | null
+          name: string | null
+          next_follow_up: string | null
+          nurture_next: string | null
+          nurture_step: number | null
+          owner: string | null
+          paid_until: string | null
+          pass_until: string | null
+          pay_wait: string | null
+          phone: string | null
+          phone_ask_at: string | null
+          phone_asks: number
+          phone_at: string | null
+          plan: string | null
+          ref_by: string | null
+          ref_link: string | null
+          ref_rewarded: number | null
+          renew_stage: string | null
+          source: string | null
+          status: string | null
+          status_at: string | null
+          tg_id: string
+          username: string | null
+        }
+        Insert: {
+          calc_cap?: number | null
+          calc_wait?: boolean | null
+          call_alert_at?: string | null
+          checkout_plan?: string | null
+          created_at?: string | null
+          first_msg?: string | null
+          followup_note?: string | null
+          gate_reminded?: boolean | null
+          in_public?: boolean | null
+          join_pending?: boolean | null
+          join_req_at?: string | null
+          kit_sent?: boolean | null
+          last_seen?: string | null
+          lead_no?: number | null
+          ltv?: number | null
+          name?: string | null
+          next_follow_up?: string | null
+          nurture_next?: string | null
+          nurture_step?: number | null
+          owner?: string | null
+          paid_until?: string | null
+          pass_until?: string | null
+          pay_wait?: string | null
+          phone?: string | null
+          phone_ask_at?: string | null
+          phone_asks?: number
+          phone_at?: string | null
+          plan?: string | null
+          ref_by?: string | null
+          ref_link?: string | null
+          ref_rewarded?: number | null
+          renew_stage?: string | null
+          source?: string | null
+          status?: string | null
+          status_at?: string | null
+          tg_id: string
+          username?: string | null
+        }
+        Update: {
+          calc_cap?: number | null
+          calc_wait?: boolean | null
+          call_alert_at?: string | null
+          checkout_plan?: string | null
+          created_at?: string | null
+          first_msg?: string | null
+          followup_note?: string | null
+          gate_reminded?: boolean | null
+          in_public?: boolean | null
+          join_pending?: boolean | null
+          join_req_at?: string | null
+          kit_sent?: boolean | null
+          last_seen?: string | null
+          lead_no?: number | null
+          ltv?: number | null
+          name?: string | null
+          next_follow_up?: string | null
+          nurture_next?: string | null
+          nurture_step?: number | null
+          owner?: string | null
+          paid_until?: string | null
+          pass_until?: string | null
+          pay_wait?: string | null
+          phone?: string | null
+          phone_ask_at?: string | null
+          phone_asks?: number
+          phone_at?: string | null
+          plan?: string | null
+          ref_by?: string | null
+          ref_link?: string | null
+          ref_rewarded?: number | null
+          renew_stage?: string | null
+          source?: string | null
+          status?: string | null
+          status_at?: string | null
+          tg_id?: string
+          username?: string | null
+        }
+        Relationships: []
+      }
+      bb_level_map: {
+        Row: {
+          day: string
+          hi: number
+          labels: string | null
+          lo: number
+          name: string
+          ref: number | null
+          strength: number | null
+        }
+        Insert: {
+          day: string
+          hi: number
+          labels?: string | null
+          lo: number
+          name: string
+          ref?: number | null
+          strength?: number | null
+        }
+        Update: {
+          day?: string
+          hi?: number
+          labels?: string | null
+          lo?: number
+          name?: string
+          ref?: number | null
+          strength?: number | null
         }
         Relationships: []
       }
@@ -375,16 +1005,19 @@ export type Database = {
       bb_oi_base: {
         Row: {
           day: string
+          ltp: number | null
           oi: number | null
           token: string
         }
         Insert: {
           day: string
+          ltp?: number | null
           oi?: number | null
           token: string
         }
         Update: {
           day?: string
+          ltp?: number | null
           oi?: number | null
           token?: string
         }
@@ -392,34 +1025,361 @@ export type Database = {
       }
       bb_oi_log: {
         Row: {
+          cd_score: number | null
           ce_chg: number | null
           diff: number | null
           fut: number | null
           id: number
           name: string | null
+          pcr: number | null
           pe_chg: number | null
           strength: number | null
           ts: string | null
         }
         Insert: {
+          cd_score?: number | null
           ce_chg?: number | null
           diff?: number | null
           fut?: number | null
           id?: number
           name?: string | null
+          pcr?: number | null
           pe_chg?: number | null
           strength?: number | null
           ts?: string | null
         }
         Update: {
+          cd_score?: number | null
           ce_chg?: number | null
           diff?: number | null
           fut?: number | null
           id?: number
           name?: string | null
+          pcr?: number | null
           pe_chg?: number | null
           strength?: number | null
           ts?: string | null
+        }
+        Relationships: []
+      }
+      bb_oi_strikes: {
+        Row: {
+          expiry: string
+          id: number
+          kind: string
+          ltp: number | null
+          name: string
+          oi: number
+          strike: number
+          ts: string
+          vol: number | null
+        }
+        Insert: {
+          expiry: string
+          id?: number
+          kind: string
+          ltp?: number | null
+          name: string
+          oi?: number
+          strike: number
+          ts?: string
+          vol?: number | null
+        }
+        Update: {
+          expiry?: string
+          id?: number
+          kind?: string
+          ltp?: number | null
+          name?: string
+          oi?: number
+          strike?: number
+          ts?: string
+          vol?: number | null
+        }
+        Relationships: []
+      }
+      bb_oi_walls: {
+        Row: {
+          atm: number | null
+          call_wall: number | null
+          call_wall_oi: number | null
+          call_wall2: number | null
+          call_wall2_oi: number | null
+          expiry: string
+          max_pain: number | null
+          name: string
+          pcr: number | null
+          put_wall: number | null
+          put_wall_oi: number | null
+          put_wall2: number | null
+          put_wall2_oi: number | null
+          spot: number | null
+          ts: string
+        }
+        Insert: {
+          atm?: number | null
+          call_wall?: number | null
+          call_wall_oi?: number | null
+          call_wall2?: number | null
+          call_wall2_oi?: number | null
+          expiry: string
+          max_pain?: number | null
+          name: string
+          pcr?: number | null
+          put_wall?: number | null
+          put_wall_oi?: number | null
+          put_wall2?: number | null
+          put_wall2_oi?: number | null
+          spot?: number | null
+          ts?: string
+        }
+        Update: {
+          atm?: number | null
+          call_wall?: number | null
+          call_wall_oi?: number | null
+          call_wall2?: number | null
+          call_wall2_oi?: number | null
+          expiry?: string
+          max_pain?: number | null
+          name?: string
+          pcr?: number | null
+          put_wall?: number | null
+          put_wall_oi?: number | null
+          put_wall2?: number | null
+          put_wall2_oi?: number | null
+          spot?: number | null
+          ts?: string
+        }
+        Relationships: []
+      }
+      bb_payments: {
+        Row: {
+          amount: number | null
+          days: number | null
+          end_at: string | null
+          id: number
+          kind: string | null
+          matched: boolean | null
+          name: string | null
+          phone: string | null
+          plan: string | null
+          raw: Json | null
+          ref: string | null
+          source: string | null
+          start_at: string | null
+          tg_id: string | null
+          ts: string | null
+          username: string | null
+        }
+        Insert: {
+          amount?: number | null
+          days?: number | null
+          end_at?: string | null
+          id?: number
+          kind?: string | null
+          matched?: boolean | null
+          name?: string | null
+          phone?: string | null
+          plan?: string | null
+          raw?: Json | null
+          ref?: string | null
+          source?: string | null
+          start_at?: string | null
+          tg_id?: string | null
+          ts?: string | null
+          username?: string | null
+        }
+        Update: {
+          amount?: number | null
+          days?: number | null
+          end_at?: string | null
+          id?: number
+          kind?: string | null
+          matched?: boolean | null
+          name?: string | null
+          phone?: string | null
+          plan?: string | null
+          raw?: Json | null
+          ref?: string | null
+          source?: string | null
+          start_at?: string | null
+          tg_id?: string | null
+          ts?: string | null
+          username?: string | null
+        }
+        Relationships: []
+      }
+      bb_plans: {
+        Row: {
+          badge: string | null
+          code: string
+          days: number | null
+          name: string | null
+          pay_link: string | null
+          perks: Json | null
+          price: number | null
+          public: boolean | null
+          sort: number | null
+          tagline: string | null
+        }
+        Insert: {
+          badge?: string | null
+          code: string
+          days?: number | null
+          name?: string | null
+          pay_link?: string | null
+          perks?: Json | null
+          price?: number | null
+          public?: boolean | null
+          sort?: number | null
+          tagline?: string | null
+        }
+        Update: {
+          badge?: string | null
+          code?: string
+          days?: number | null
+          name?: string | null
+          pay_link?: string | null
+          perks?: Json | null
+          price?: number | null
+          public?: boolean | null
+          sort?: number | null
+          tagline?: string | null
+        }
+        Relationships: []
+      }
+      bb_pub_posts: {
+        Row: {
+          id: number
+          kind: string | null
+          trade_id: string | null
+          ts: string | null
+        }
+        Insert: {
+          id?: number
+          kind?: string | null
+          trade_id?: string | null
+          ts?: string | null
+        }
+        Update: {
+          id?: number
+          kind?: string | null
+          trade_id?: string | null
+          ts?: string | null
+        }
+        Relationships: []
+      }
+      bb_pub_queue: {
+        Row: {
+          created: string | null
+          done: boolean | null
+          id: number
+          trade_id: string | null
+        }
+        Insert: {
+          created?: string | null
+          done?: boolean | null
+          id?: number
+          trade_id?: string | null
+        }
+        Update: {
+          created?: string | null
+          done?: boolean | null
+          id?: number
+          trade_id?: string | null
+        }
+        Relationships: []
+      }
+      bb_pub_teasers: {
+        Row: {
+          followed: boolean | null
+          id: number
+          log_id: number | null
+          trade_id: string | null
+          ts: string | null
+        }
+        Insert: {
+          followed?: boolean | null
+          id?: number
+          log_id?: number | null
+          trade_id?: string | null
+          ts?: string | null
+        }
+        Update: {
+          followed?: boolean | null
+          id?: number
+          log_id?: number | null
+          trade_id?: string | null
+          ts?: string | null
+        }
+        Relationships: []
+      }
+      bb_quiz: {
+        Row: {
+          correct: number
+          explain: string | null
+          id: number
+          opts: Json
+          q: string
+        }
+        Insert: {
+          correct: number
+          explain?: string | null
+          id?: number
+          opts: Json
+          q: string
+        }
+        Update: {
+          correct?: number
+          explain?: string | null
+          id?: number
+          opts?: Json
+          q?: string
+        }
+        Relationships: []
+      }
+      bb_research: {
+        Row: {
+          day: string
+          evidence: Json | null
+          finding: string | null
+          id: number
+          method: string | null
+          question: string | null
+          sample_size: number | null
+          status: string
+          suggestion: string | null
+          topic: string
+          ts: string
+          verdict: string | null
+        }
+        Insert: {
+          day?: string
+          evidence?: Json | null
+          finding?: string | null
+          id?: number
+          method?: string | null
+          question?: string | null
+          sample_size?: number | null
+          status?: string
+          suggestion?: string | null
+          topic: string
+          ts?: string
+          verdict?: string | null
+        }
+        Update: {
+          day?: string
+          evidence?: Json | null
+          finding?: string | null
+          id?: number
+          method?: string | null
+          question?: string | null
+          sample_size?: number | null
+          status?: string
+          suggestion?: string | null
+          topic?: string
+          ts?: string
+          verdict?: string | null
         }
         Relationships: []
       }
@@ -480,6 +1440,228 @@ export type Database = {
           wa_ok?: boolean | null
           wa_resp?: string | null
           why?: string | null
+        }
+        Relationships: []
+      }
+      bb_slab_calls: {
+        Row: {
+          day: string | null
+          entry_at: string | null
+          entry_hi: number | null
+          entry_lo: number | null
+          entry_px: number | null
+          entry_type: string | null
+          exch: string | null
+          exit_at: string | null
+          exit_px: number | null
+          expiry: string | null
+          hi: number | null
+          id: number
+          kind: string | null
+          last: number | null
+          last_at: string | null
+          lo: number | null
+          lot: number | null
+          min_bkt: number | null
+          min_close: number | null
+          name: string | null
+          outcome: string | null
+          posted_at: string | null
+          pub: boolean
+          raw: string | null
+          result_pts: number | null
+          sl: number | null
+          sl_min: number
+          sl_mode: string
+          source: string | null
+          status: string
+          strike: number | null
+          t_hit: number
+          targets: number[] | null
+          token: string | null
+          ts: string
+        }
+        Insert: {
+          day?: string | null
+          entry_at?: string | null
+          entry_hi?: number | null
+          entry_lo?: number | null
+          entry_px?: number | null
+          entry_type?: string | null
+          exch?: string | null
+          exit_at?: string | null
+          exit_px?: number | null
+          expiry?: string | null
+          hi?: number | null
+          id?: number
+          kind?: string | null
+          last?: number | null
+          last_at?: string | null
+          lo?: number | null
+          lot?: number | null
+          min_bkt?: number | null
+          min_close?: number | null
+          name?: string | null
+          outcome?: string | null
+          posted_at?: string | null
+          pub?: boolean
+          raw?: string | null
+          result_pts?: number | null
+          sl?: number | null
+          sl_min?: number
+          sl_mode?: string
+          source?: string | null
+          status?: string
+          strike?: number | null
+          t_hit?: number
+          targets?: number[] | null
+          token?: string | null
+          ts?: string
+        }
+        Update: {
+          day?: string | null
+          entry_at?: string | null
+          entry_hi?: number | null
+          entry_lo?: number | null
+          entry_px?: number | null
+          entry_type?: string | null
+          exch?: string | null
+          exit_at?: string | null
+          exit_px?: number | null
+          expiry?: string | null
+          hi?: number | null
+          id?: number
+          kind?: string | null
+          last?: number | null
+          last_at?: string | null
+          lo?: number | null
+          lot?: number | null
+          min_bkt?: number | null
+          min_close?: number | null
+          name?: string | null
+          outcome?: string | null
+          posted_at?: string | null
+          pub?: boolean
+          raw?: string | null
+          result_pts?: number | null
+          sl?: number | null
+          sl_min?: number
+          sl_mode?: string
+          source?: string | null
+          status?: string
+          strike?: number | null
+          t_hit?: number
+          targets?: number[] | null
+          token?: string | null
+          ts?: string
+        }
+        Relationships: []
+      }
+      bb_slab_events: {
+        Row: {
+          call_id: number
+          id: number
+          kind: string
+          n: number | null
+          note: string | null
+          px: number | null
+          ts: string
+        }
+        Insert: {
+          call_id: number
+          id?: number
+          kind: string
+          n?: number | null
+          note?: string | null
+          px?: number | null
+          ts?: string
+        }
+        Update: {
+          call_id?: number
+          id?: number
+          kind?: string
+          n?: number | null
+          note?: string | null
+          px?: number | null
+          ts?: string
+        }
+        Relationships: []
+      }
+      bb_slab_invites: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          days: number
+          label: string | null
+          max_uses: number
+          uses: number
+        }
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          days: number
+          label?: string | null
+          max_uses?: number
+          uses?: number
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          days?: number
+          label?: string | null
+          max_uses?: number
+          uses?: number
+        }
+        Relationships: []
+      }
+      bb_slab_members: {
+        Row: {
+          days: number
+          emp: string | null
+          expires_at: string
+          id: number
+          invite_code: string | null
+          last_seen: string | null
+          name: string
+          opens: number
+          phone: string
+          plan: string
+          started_at: string
+          status: string
+          token: string
+        }
+        Insert: {
+          days: number
+          emp?: string | null
+          expires_at: string
+          id?: number
+          invite_code?: string | null
+          last_seen?: string | null
+          name: string
+          opens?: number
+          phone: string
+          plan?: string
+          started_at?: string
+          status?: string
+          token: string
+        }
+        Update: {
+          days?: number
+          emp?: string | null
+          expires_at?: string
+          id?: number
+          invite_code?: string | null
+          last_seen?: string | null
+          name?: string
+          opens?: number
+          phone?: string
+          plan?: string
+          started_at?: string
+          status?: string
+          token?: string
         }
         Relationships: []
       }
@@ -558,6 +1740,420 @@ export type Database = {
         }
         Relationships: []
       }
+      bb_swing: {
+        Row: {
+          created_day: string | null
+          days_held: number | null
+          entry: number | null
+          entry_day: string | null
+          exit_day: string | null
+          exit_price: number | null
+          id: number
+          note: string | null
+          pnl_pct: number | null
+          score: number | null
+          setup: string | null
+          sl: number | null
+          status: string | null
+          symbol: string | null
+          t1: number | null
+          t1_hit: boolean | null
+          t2: number | null
+          token: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_day?: string | null
+          days_held?: number | null
+          entry?: number | null
+          entry_day?: string | null
+          exit_day?: string | null
+          exit_price?: number | null
+          id?: number
+          note?: string | null
+          pnl_pct?: number | null
+          score?: number | null
+          setup?: string | null
+          sl?: number | null
+          status?: string | null
+          symbol?: string | null
+          t1?: number | null
+          t1_hit?: boolean | null
+          t2?: number | null
+          token?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_day?: string | null
+          days_held?: number | null
+          entry?: number | null
+          entry_day?: string | null
+          exit_day?: string | null
+          exit_price?: number | null
+          id?: number
+          note?: string | null
+          pnl_pct?: number | null
+          score?: number | null
+          setup?: string | null
+          sl?: number | null
+          status?: string | null
+          symbol?: string | null
+          t1?: number | null
+          t1_hit?: boolean | null
+          t2?: number | null
+          token?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      bb_swing_universe: {
+        Row: {
+          name: string | null
+          symbol: string
+          token: string | null
+        }
+        Insert: {
+          name?: string | null
+          symbol: string
+          token?: string | null
+        }
+        Update: {
+          name?: string | null
+          symbol?: string
+          token?: string | null
+        }
+        Relationships: []
+      }
+      bb_test_calls: {
+        Row: {
+          closed_at: string | null
+          day: string
+          entry: number | null
+          entry_bar: number | null
+          hit1: boolean
+          id: number
+          kind: string
+          label: string
+          last_bar: number
+          lo: number | null
+          lvl: number
+          made_bar: number
+          name: string
+          outcome: string | null
+          result_pts: number | null
+          sl: number
+          src_id: string | null
+          status: string
+          t1: number
+          t2: number
+          token: string
+          ts: string
+        }
+        Insert: {
+          closed_at?: string | null
+          day: string
+          entry?: number | null
+          entry_bar?: number | null
+          hit1?: boolean
+          id?: number
+          kind: string
+          label: string
+          last_bar: number
+          lo?: number | null
+          lvl: number
+          made_bar: number
+          name: string
+          outcome?: string | null
+          result_pts?: number | null
+          sl: number
+          src_id?: string | null
+          status?: string
+          t1: number
+          t2: number
+          token: string
+          ts?: string
+        }
+        Update: {
+          closed_at?: string | null
+          day?: string
+          entry?: number | null
+          entry_bar?: number | null
+          hit1?: boolean
+          id?: number
+          kind?: string
+          label?: string
+          last_bar?: number
+          lo?: number | null
+          lvl?: number
+          made_bar?: number
+          name?: string
+          outcome?: string | null
+          result_pts?: number | null
+          sl?: number
+          src_id?: string | null
+          status?: string
+          t1?: number
+          t2?: number
+          token?: string
+          ts?: string
+        }
+        Relationships: []
+      }
+      bb_tips: {
+        Row: {
+          body: string
+          id: number
+          title: string
+        }
+        Insert: {
+          body: string
+          id?: number
+          title: string
+        }
+        Update: {
+          body?: string
+          id?: number
+          title?: string
+        }
+        Relationships: []
+      }
+      bb_trades: {
+        Row: {
+          big: boolean | null
+          big_sl: number | null
+          big_t: Json | null
+          day: string | null
+          grade: string | null
+          id: string
+          is_public: boolean | null
+          label: string | null
+          long_pts: number | null
+          long_targets_hit: number | null
+          lot: number | null
+          name: string | null
+          peak: number | null
+          peak_lvl: number | null
+          peak_ts: string | null
+          quality: number | null
+          scalp_pts: number | null
+          side: string | null
+          sig_ts: string | null
+          sl15: number | null
+          status: string | null
+          t15: number | null
+          tf: number | null
+          token: string | null
+          trig: number | null
+          unsent: boolean
+          updated_at: string | null
+        }
+        Insert: {
+          big?: boolean | null
+          big_sl?: number | null
+          big_t?: Json | null
+          day?: string | null
+          grade?: string | null
+          id: string
+          is_public?: boolean | null
+          label?: string | null
+          long_pts?: number | null
+          long_targets_hit?: number | null
+          lot?: number | null
+          name?: string | null
+          peak?: number | null
+          peak_lvl?: number | null
+          peak_ts?: string | null
+          quality?: number | null
+          scalp_pts?: number | null
+          side?: string | null
+          sig_ts?: string | null
+          sl15?: number | null
+          status?: string | null
+          t15?: number | null
+          tf?: number | null
+          token?: string | null
+          trig?: number | null
+          unsent?: boolean
+          updated_at?: string | null
+        }
+        Update: {
+          big?: boolean | null
+          big_sl?: number | null
+          big_t?: Json | null
+          day?: string | null
+          grade?: string | null
+          id?: string
+          is_public?: boolean | null
+          label?: string | null
+          long_pts?: number | null
+          long_targets_hit?: number | null
+          lot?: number | null
+          name?: string | null
+          peak?: number | null
+          peak_lvl?: number | null
+          peak_ts?: string | null
+          quality?: number | null
+          scalp_pts?: number | null
+          side?: string | null
+          sig_ts?: string | null
+          sl15?: number | null
+          status?: string | null
+          t15?: number | null
+          tf?: number | null
+          token?: string | null
+          trig?: number | null
+          unsent?: boolean
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      bb_wall_ideas: {
+        Row: {
+          bar_t: number
+          closed_at: string | null
+          day: string
+          day_dir: number | null
+          dirn: number
+          entry: number
+          hit1: boolean
+          id: number
+          last_bar: number
+          name: string
+          oi_bias: number | null
+          oi_wall: boolean | null
+          opt_expiry: string | null
+          opt_hi: number | null
+          opt_kind: string | null
+          opt_label: string | null
+          opt_last: number | null
+          opt_lo: number | null
+          opt_ltp: number | null
+          opt_out: number | null
+          opt_sl: number | null
+          opt_strike: number | null
+          opt_t1: number | null
+          opt_tg1: number | null
+          opt_tg2: number | null
+          opt_tick_at: string | null
+          opt_token: string | null
+          outcome: string | null
+          result_pts: number | null
+          risk: number
+          sl: number
+          status: string
+          strength: number | null
+          t1: number
+          t2: number
+          ts: string
+          wall_chg: number | null
+          wall_strike: number | null
+          zone_hi: number
+          zone_lo: number
+        }
+        Insert: {
+          bar_t: number
+          closed_at?: string | null
+          day: string
+          day_dir?: number | null
+          dirn: number
+          entry: number
+          hit1?: boolean
+          id?: number
+          last_bar: number
+          name: string
+          oi_bias?: number | null
+          oi_wall?: boolean | null
+          opt_expiry?: string | null
+          opt_hi?: number | null
+          opt_kind?: string | null
+          opt_label?: string | null
+          opt_last?: number | null
+          opt_lo?: number | null
+          opt_ltp?: number | null
+          opt_out?: number | null
+          opt_sl?: number | null
+          opt_strike?: number | null
+          opt_t1?: number | null
+          opt_tg1?: number | null
+          opt_tg2?: number | null
+          opt_tick_at?: string | null
+          opt_token?: string | null
+          outcome?: string | null
+          result_pts?: number | null
+          risk: number
+          sl: number
+          status?: string
+          strength?: number | null
+          t1: number
+          t2: number
+          ts?: string
+          wall_chg?: number | null
+          wall_strike?: number | null
+          zone_hi: number
+          zone_lo: number
+        }
+        Update: {
+          bar_t?: number
+          closed_at?: string | null
+          day?: string
+          day_dir?: number | null
+          dirn?: number
+          entry?: number
+          hit1?: boolean
+          id?: number
+          last_bar?: number
+          name?: string
+          oi_bias?: number | null
+          oi_wall?: boolean | null
+          opt_expiry?: string | null
+          opt_hi?: number | null
+          opt_kind?: string | null
+          opt_label?: string | null
+          opt_last?: number | null
+          opt_lo?: number | null
+          opt_ltp?: number | null
+          opt_out?: number | null
+          opt_sl?: number | null
+          opt_strike?: number | null
+          opt_t1?: number | null
+          opt_tg1?: number | null
+          opt_tg2?: number | null
+          opt_tick_at?: string | null
+          opt_token?: string | null
+          outcome?: string | null
+          result_pts?: number | null
+          risk?: number
+          sl?: number
+          status?: string
+          strength?: number | null
+          t1?: number
+          t2?: number
+          ts?: string
+          wall_chg?: number | null
+          wall_strike?: number | null
+          zone_hi?: number
+          zone_lo?: number
+        }
+        Relationships: []
+      }
+      bb_web_pages: {
+        Row: {
+          html: string
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          html: string
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          html?: string
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       certificates: {
         Row: {
           certificate_no: string
@@ -612,6 +2208,90 @@ export type Database = {
           },
           {
             foreignKeyName: "certificates_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      challenge_entries: {
+        Row: {
+          challenge_id: string
+          created_at: string
+          day_no: number
+          entry_price: number | null
+          exit_price: number | null
+          followed_plan: boolean | null
+          id: string
+          instrument: string | null
+          kind: Database["public"]["Enums"]["challenge_entry_kind"]
+          outcome: Database["public"]["Enums"]["challenge_outcome"] | null
+          plan_note: string | null
+          quantity: number | null
+          review_note: string | null
+          reviewed_at: string | null
+          side: Database["public"]["Enums"]["trade_side"] | null
+          stop_loss: number | null
+          student_id: string
+          target_price: number | null
+          trade_date: string
+          updated_at: string
+        }
+        Insert: {
+          challenge_id: string
+          created_at?: string
+          day_no: number
+          entry_price?: number | null
+          exit_price?: number | null
+          followed_plan?: boolean | null
+          id?: string
+          instrument?: string | null
+          kind: Database["public"]["Enums"]["challenge_entry_kind"]
+          outcome?: Database["public"]["Enums"]["challenge_outcome"] | null
+          plan_note?: string | null
+          quantity?: number | null
+          review_note?: string | null
+          reviewed_at?: string | null
+          side?: Database["public"]["Enums"]["trade_side"] | null
+          stop_loss?: number | null
+          student_id: string
+          target_price?: number | null
+          trade_date: string
+          updated_at?: string
+        }
+        Update: {
+          challenge_id?: string
+          created_at?: string
+          day_no?: number
+          entry_price?: number | null
+          exit_price?: number | null
+          followed_plan?: boolean | null
+          id?: string
+          instrument?: string | null
+          kind?: Database["public"]["Enums"]["challenge_entry_kind"]
+          outcome?: Database["public"]["Enums"]["challenge_outcome"] | null
+          plan_note?: string | null
+          quantity?: number | null
+          review_note?: string | null
+          reviewed_at?: string | null
+          side?: Database["public"]["Enums"]["trade_side"] | null
+          stop_loss?: number | null
+          student_id?: string
+          target_price?: number | null
+          trade_date?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "challenge_entries_challenge_id_fkey"
+            columns: ["challenge_id"]
+            isOneToOne: false
+            referencedRelation: "trading_challenges"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "challenge_entries_student_id_fkey"
             columns: ["student_id"]
             isOneToOne: false
             referencedRelation: "students"
@@ -941,138 +2621,6 @@ export type Database = {
           },
         ]
       }
-      challenge_entries: {
-        Row: {
-          challenge_id: string
-          created_at: string
-          day_no: number
-          entry_price: number | null
-          exit_price: number | null
-          followed_plan: boolean | null
-          id: string
-          instrument: string | null
-          kind: Database["public"]["Enums"]["challenge_entry_kind"]
-          outcome: Database["public"]["Enums"]["challenge_outcome"] | null
-          plan_note: string | null
-          quantity: number | null
-          review_note: string | null
-          reviewed_at: string | null
-          side: Database["public"]["Enums"]["trade_side"] | null
-          stop_loss: number | null
-          student_id: string
-          target_price: number | null
-          trade_date: string
-          updated_at: string
-        }
-        Insert: {
-          challenge_id: string
-          created_at?: string
-          day_no: number
-          entry_price?: number | null
-          exit_price?: number | null
-          followed_plan?: boolean | null
-          id?: string
-          instrument?: string | null
-          kind: Database["public"]["Enums"]["challenge_entry_kind"]
-          outcome?: Database["public"]["Enums"]["challenge_outcome"] | null
-          plan_note?: string | null
-          quantity?: number | null
-          review_note?: string | null
-          reviewed_at?: string | null
-          side?: Database["public"]["Enums"]["trade_side"] | null
-          stop_loss?: number | null
-          student_id: string
-          target_price?: number | null
-          trade_date: string
-          updated_at?: string
-        }
-        Update: {
-          challenge_id?: string
-          created_at?: string
-          day_no?: number
-          entry_price?: number | null
-          exit_price?: number | null
-          followed_plan?: boolean | null
-          id?: string
-          instrument?: string | null
-          kind?: Database["public"]["Enums"]["challenge_entry_kind"]
-          outcome?: Database["public"]["Enums"]["challenge_outcome"] | null
-          plan_note?: string | null
-          quantity?: number | null
-          review_note?: string | null
-          reviewed_at?: string | null
-          side?: Database["public"]["Enums"]["trade_side"] | null
-          stop_loss?: number | null
-          student_id?: string
-          target_price?: number | null
-          trade_date?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "challenge_entries_challenge_id_fkey"
-            columns: ["challenge_id"]
-            isOneToOne: false
-            referencedRelation: "trading_challenges"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "challenge_entries_student_id_fkey"
-            columns: ["student_id"]
-            isOneToOne: false
-            referencedRelation: "students"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      trading_challenges: {
-        Row: {
-          capital_inr: number | null
-          completed_at: string | null
-          course_id: string
-          created_at: string
-          id: string
-          started_on: string
-          student_id: string
-          updated_at: string
-        }
-        Insert: {
-          capital_inr?: number | null
-          completed_at?: string | null
-          course_id: string
-          created_at?: string
-          id?: string
-          started_on?: string
-          student_id: string
-          updated_at?: string
-        }
-        Update: {
-          capital_inr?: number | null
-          completed_at?: string | null
-          course_id?: string
-          created_at?: string
-          id?: string
-          started_on?: string
-          student_id?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "trading_challenges_course_id_fkey"
-            columns: ["course_id"]
-            isOneToOne: false
-            referencedRelation: "courses"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "trading_challenges_student_id_fkey"
-            columns: ["student_id"]
-            isOneToOne: false
-            referencedRelation: "students"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       courses: {
         Row: {
           access_days: number | null
@@ -1344,6 +2892,170 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      ipo_alert_deliveries: {
+        Row: {
+          alert_date: string
+          claimed_at: string
+          created_at: string
+          error: string | null
+          id: string
+          ipo_id: string
+          kind: string
+          provider_message_id: string | null
+          run_id: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          alert_date: string
+          claimed_at?: string
+          created_at?: string
+          error?: string | null
+          id?: string
+          ipo_id: string
+          kind: string
+          provider_message_id?: string | null
+          run_id?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          alert_date?: string
+          claimed_at?: string
+          created_at?: string
+          error?: string | null
+          id?: string
+          ipo_id?: string
+          kind?: string
+          provider_message_id?: string | null
+          run_id?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ipo_alert_deliveries_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "ipo_alert_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ipo_alert_runs: {
+        Row: {
+          alert_date: string
+          emails_failed: number
+          emails_sent: number
+          finished_at: string | null
+          id: string
+          ipos_today: number
+          message: string | null
+          recipients: number
+          started_at: string
+          started_by: string | null
+          trigger: string
+        }
+        Insert: {
+          alert_date: string
+          emails_failed?: number
+          emails_sent?: number
+          finished_at?: string | null
+          id?: string
+          ipos_today?: number
+          message?: string | null
+          recipients?: number
+          started_at?: string
+          started_by?: string | null
+          trigger: string
+        }
+        Update: {
+          alert_date?: string
+          emails_failed?: number
+          emails_sent?: number
+          finished_at?: string | null
+          id?: string
+          ipos_today?: number
+          message?: string | null
+          recipients?: number
+          started_at?: string
+          started_by?: string | null
+          trigger?: string
+        }
+        Relationships: []
+      }
+      ipo_alert_subscriptions: {
+        Row: {
+          created_at: string
+          enabled: boolean
+          include_sme: boolean
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          enabled?: boolean
+          include_sme?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          enabled?: boolean
+          include_sme?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      ipo_overrides: {
+        Row: {
+          hidden: boolean
+          id: string
+          ipo_name: string | null
+          reason: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          hidden?: boolean
+          id: string
+          ipo_name?: string | null
+          reason?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          hidden?: boolean
+          id?: string
+          ipo_name?: string | null
+          reason?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      ipo_watchlist: {
+        Row: {
+          created_at: string
+          ipo_id: string
+          ipo_name: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          ipo_id: string
+          ipo_name: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          ipo_id?: string
+          ipo_name?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       lead_activities: {
         Row: {
@@ -2335,6 +4047,146 @@ export type Database = {
           },
         ]
       }
+      tq_portfolios: {
+        Row: {
+          cap: number
+          color: string | null
+          created_at: string
+          id: string
+          last_at: string
+          name: string
+          nw: number | null
+          user_id: string
+        }
+        Insert: {
+          cap?: number
+          color?: string | null
+          created_at?: string
+          id: string
+          last_at?: string
+          name: string
+          nw?: number | null
+          user_id?: string
+        }
+        Update: {
+          cap?: number
+          color?: string | null
+          created_at?: string
+          id?: string
+          last_at?: string
+          name?: string
+          nw?: number | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      tq_profiles: {
+        Row: {
+          created_at: string
+          current_portfolio: string | null
+          prefs: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          current_portfolio?: string | null
+          prefs?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          current_portfolio?: string | null
+          prefs?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      tq_state: {
+        Row: {
+          mode: string
+          portfolio_id: string
+          rev: number
+          state: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          mode: string
+          portfolio_id: string
+          rev?: number
+          state: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          mode?: string
+          portfolio_id?: string
+          rev?: number
+          state?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tq_state_user_id_portfolio_id_fkey"
+            columns: ["user_id", "portfolio_id"]
+            isOneToOne: false
+            referencedRelation: "tq_portfolios"
+            referencedColumns: ["user_id", "id"]
+          },
+        ]
+      }
+      trading_challenges: {
+        Row: {
+          capital_inr: number | null
+          completed_at: string | null
+          course_id: string
+          created_at: string
+          id: string
+          started_on: string
+          student_id: string
+          updated_at: string
+        }
+        Insert: {
+          capital_inr?: number | null
+          completed_at?: string | null
+          course_id: string
+          created_at?: string
+          id?: string
+          started_on?: string
+          student_id: string
+          updated_at?: string
+        }
+        Update: {
+          capital_inr?: number | null
+          completed_at?: string | null
+          course_id?: string
+          created_at?: string
+          id?: string
+          started_on?: string
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trading_challenges_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "trading_challenges_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -2520,6 +4372,47 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      bb_hni_trades: {
+        Row: {
+          day: string | null
+          entry_index: number | null
+          entry_opt: number | null
+          entry_ts: string | null
+          exit_index: number | null
+          exit_opt: number | null
+          exit_ts: string | null
+          exit_why: string | null
+          label: string | null
+          live: boolean | null
+          lot: number | null
+          name: string | null
+          oi_ok: boolean | null
+          res_r: number | null
+          risk_pts: number | null
+          side: string | null
+          sl_index: number | null
+          status: string | null
+          t0: number | null
+          targets_hit: number | null
+          targets_index: Json | null
+        }
+        Relationships: []
+      }
+      bb_slab_scores: {
+        Row: {
+          calls: number | null
+          entered: number | null
+          first_day: string | null
+          last_day: string | null
+          net_pts: number | null
+          net_rs: number | null
+          not_triggered: number | null
+          sl_hit: number | null
+          source: string | null
+          target_hit: number | null
+        }
+        Relationships: []
       }
       enquiries: {
         Row: {
@@ -2827,37 +4720,342 @@ export type Database = {
       }
     }
     Functions: {
-      delete_challenge_entry: { Args: { p_entry: string }; Returns: undefined }
-      log_challenge_day: {
-        Args: {
-          p_course: string
-          p_entry: number | null
-          p_instrument: string | null
-          p_kind: string
-          p_note: string | null
-          p_quantity: number | null
-          p_side: string | null
-          p_stop: number | null
-          p_target: number | null
-        }
-        Returns: Json
+      admin_overview: { Args: never; Returns: Json }
+      ads_leads_export: {
+        Args: { p_token: string }
+        Returns: {
+          campaign: string
+          date_ist: string
+          email: string
+          experience: string
+          full_name: string
+          keyword: string
+          landing_page: string
+          mobile: string
+          platform: string
+          profession: string
+          reference: string
+          time_ist: string
+        }[]
       }
-      record_challenge_review: {
-        Args: {
-          p_entry: string
-          p_exit: number | null
-          p_followed: boolean
-          p_outcome: string | null
-          p_review: string | null
-        }
+      assessment_for_attempt: { Args: { p_assessment: string }; Returns: Json }
+      bb_batch_open: { Args: never; Returns: undefined }
+      bb_batch_start: { Args: never; Returns: string }
+      bb_card: {
+        Args: { caption: string; data: Json; kind: string; target: string }
         Returns: undefined
       }
-      start_challenge: {
-        Args: { p_capital: number | null; p_course: string }
+      bb_channel_send: {
+        Args: { msg: string; target: string }
+        Returns: undefined
+      }
+      bb_chat: { Args: { target: string }; Returns: string }
+      bb_client_send: { Args: { msg: string }; Returns: undefined }
+      bb_content_kit: { Args: never; Returns: undefined }
+      bb_csv: { Args: { x: string }; Returns: string }
+      bb_daily_health: {
+        Args: { p_force?: boolean; p_send?: boolean }
         Returns: string
       }
-      admin_overview: { Args: never; Returns: Json }
-      assessment_for_attempt: { Args: { p_assessment: string }; Returns: Json }
+      bb_day_ohlc_sync: { Args: never; Returns: number }
+      bb_day_result_post: { Args: never; Returns: string }
+      bb_day_result_text: { Args: { p_day: string }; Returns: string }
+      bb_dt: { Args: never; Returns: string }
+      bb_engine_watch: { Args: never; Returns: string }
+      bb_engine_watch_at: { Args: { p_now: string }; Returns: string }
+      bb_esc: { Args: { x: string }; Returns: string }
+      bb_first_win_post: { Args: { p_id: string }; Returns: string }
+      bb_fn_test: { Args: { fn: string; q: string }; Returns: number }
+      bb_foot: { Args: never; Returns: string }
+      bb_gate_calc: {
+        Args: {
+          p_name: string
+          p_now?: string
+          p_side: string
+          p_skip_id?: string
+          p_spot: number
+        }
+        Returns: string
+      }
+      bb_gate_refresh: { Args: never; Returns: Json }
+      bb_help_tg: { Args: { body: Json; method: string }; Returns: number }
+      bb_hni_watch: { Args: never; Returns: string }
+      bb_inr: { Args: { x: number }; Returns: string }
+      bb_join: { Args: never; Returns: string }
+      bb_lab_cross: {
+        Args: { p_max_prem?: number; p_min_prem?: number; p_name: string }
+        Returns: {
+          o_day: string
+          o_entry: number
+          o_entry_t: string
+          o_kind: string
+          o_mins_t1: number
+          o_out: string
+          o_pct: number
+          o_res: number
+          o_strike: number
+          o_t1: boolean
+        }[]
+      }
+      bb_lab_daily: {
+        Args: { p_day?: string; p_send?: boolean }
+        Returns: string
+      }
+      bb_lab_dipbuy: {
+        Args: { p_min?: number; p_use_fn?: boolean }
+        Returns: {
+          a1: number
+          a2: number
+          b: number
+          best: number
+          c: number
+          d: string
+          dirn: string
+          entry: number
+          sig_time: string
+          spot: number
+          strength: number
+          strike: number
+          worst: number
+          zone_hi: number
+          zone_lo: number
+        }[]
+      }
+      bb_lab_oi: { Args: { days?: number }; Returns: string }
+      bb_lab_owncalls: {
+        Args: { p_iv?: string }
+        Returns: {
+          close_t: string
+          closerule: number
+          day: string
+          entry_t: string
+          id: string
+          label: string
+          live: number
+          pb_entry: number
+          pb_res: number
+          pb_t: string
+          pts: number
+          touch: number
+        }[]
+      }
+      bb_lab_report: { Args: { days?: number }; Returns: string }
+      bb_lab_rows: {
+        Args: { days?: number }
+        Returns: {
+          flag: string
+          k: string
+          l: number
+          n: number
+          o: number
+          rs: number
+          seg: string
+          w: number
+          winp: number
+        }[]
+      }
+      bb_lab_rules:
+        | {
+            Args: {
+              p_cut?: string
+              p_from?: string
+              p_gap: number
+              p_one: boolean
+              p_stop: number
+            }
+            Returns: {
+              o_blocked_sl: number
+              o_blocked_t: number
+              o_days: string
+              o_entered: number
+              o_max_sl_day: number
+              o_rs: number
+              o_scalp_pts: number
+              o_sent: number
+              o_sl: number
+              o_targets: number
+            }[]
+          }
+        | {
+            Args: {
+              p_cut?: string
+              p_from?: string
+              p_gap: number
+              p_min_q?: number
+              p_one: boolean
+              p_stop: number
+              p_twin?: number
+            }
+            Returns: {
+              o_blocked_sl: number
+              o_blocked_t: number
+              o_days: string
+              o_entered: number
+              o_max_sl_day: number
+              o_rs: number
+              o_scalp_pts: number
+              o_sent: number
+              o_sl: number
+              o_targets: number
+            }[]
+          }
+      bb_lab_send: { Args: never; Returns: undefined }
+      bb_lead_watch: { Args: never; Returns: string }
+      bb_leads_csv: { Args: never; Returns: string }
+      bb_level_map_post: { Args: never; Returns: string }
+      bb_level_map_text: { Args: { p_day?: string }; Returns: string }
+      bb_level_watch: { Args: never; Returns: number }
+      bb_level_zones: {
+        Args: { p_day: string; p_name: string }
+        Returns: {
+          hi: number
+          labels: string
+          lo: number
+          ref: number
+          strength: number
+        }[]
+      }
+      bb_live_post: { Args: { stage: string }; Returns: undefined }
+      bb_lots: { Args: never; Returns: number }
+      bb_lvl_block: {
+        Args: {
+          c: number
+          h: number
+          l: number
+          lbl?: string
+          nm: string
+          pc: number
+          trend: number
+        }
+        Returns: string
+      }
+      bb_market_day: { Args: { d?: string }; Returns: boolean }
+      bb_next_test: { Args: { q: string }; Returns: number }
+      bb_num: { Args: { x: number }; Returns: string }
+      bb_page: { Args: { p_name: string }; Returns: string }
+      bb_peak_update: {
+        Args: { p_id: string; p_peak: number; p_ts: string }
+        Returns: undefined
+      }
+      bb_prem_rs: {
+        Args: {
+          hero_pts?: number
+          t: Database["public"]["Tables"]["bb_trades"]["Row"]
+        }
+        Returns: number
+      }
+      bb_pub_count: { Args: { tag: string }; Returns: number }
+      bb_pub_engage: { Args: { slot: string }; Returns: undefined }
+      bb_pub_more: { Args: { slot: string }; Returns: undefined }
+      bb_pub_quiet: { Args: { mins: number }; Returns: boolean }
+      bb_pub_tick:
+        | { Args: never; Returns: undefined }
+        | { Args: { force: boolean }; Returns: undefined }
+      bb_public_content: { Args: { slot: string }; Returns: undefined }
+      bb_public_page: { Args: never; Returns: Json }
+      bb_public_perf: { Args: never; Returns: Json }
+      bb_public_promo: { Args: never; Returns: undefined }
+      bb_resend: { Args: never; Returns: number }
+      bb_seat_check: { Args: never; Returns: undefined }
+      bb_seats_left: { Args: never; Returns: number }
+      bb_seats_left_pub: { Args: never; Returns: number }
+      bb_setup_insight_text: {
+        Args: { t: Database["public"]["Tables"]["bb_trades"]["Row"] }
+        Returns: string
+      }
+      bb_short: { Args: { label: string }; Returns: string }
+      bb_slab_admin: {
+        Args: { p_action: string; p_args?: Json; p_key: string }
+        Returns: Json
+      }
+      bb_slab_callcard: {
+        Args: { p_caption: string; p_id: number }
+        Returns: undefined
+      }
+      bb_slab_card: {
+        Args: { c: Database["public"]["Tables"]["bb_slab_calls"]["Row"] }
+        Returns: string
+      }
+      bb_slab_card2: {
+        Args: { p_caption: string; p_data: Json; p_kind: string }
+        Returns: undefined
+      }
+      bb_slab_client: { Args: { p_token: string }; Returns: Json }
+      bb_slab_close: {
+        Args: { p_id: number; p_px: number; p_why: string }
+        Returns: number
+      }
+      bb_slab_entry_txt: {
+        Args: { c: Database["public"]["Tables"]["bb_slab_calls"]["Row"] }
+        Returns: string
+      }
+      bb_slab_eod: { Args: never; Returns: number }
+      bb_slab_expiry: {
+        Args: { p_days: number; p_from: string }
+        Returns: string
+      }
+      bb_slab_feed: { Args: { p_client: boolean }; Returns: Json }
+      bb_slab_img: {
+        Args: { p_caption: string; p_id: number; p_k: number }
+        Returns: undefined
+      }
+      bb_slab_intake: {
+        Args: { p_fwd?: string; p_text: string }
+        Returns: Json
+      }
+      bb_slab_invite_info: { Args: { p_code: string }; Returns: Json }
+      bb_slab_join: {
+        Args: { p_code: string; p_name: string; p_phone: string }
+        Returns: Json
+      }
+      bb_slab_join2: {
+        Args: { p_code: string; p_emp: string; p_name: string; p_phone: string }
+        Returns: Json
+      }
+      bb_slab_label: {
+        Args: { c: Database["public"]["Tables"]["bb_slab_calls"]["Row"] }
+        Returns: string
+      }
+      bb_slab_lbl2: {
+        Args: { c: Database["public"]["Tables"]["bb_slab_calls"]["Row"] }
+        Returns: string
+      }
+      bb_slab_login: { Args: { p_pass: string }; Returns: Json }
+      bb_slab_n: { Args: { x: number }; Returns: string }
+      bb_slab_nums: { Args: { p: string }; Returns: number[] }
+      bb_slab_outside: { Args: { p_source: string }; Returns: boolean }
+      bb_slab_parse: { Args: { p_text: string }; Returns: Json }
+      bb_slab_pts: { Args: { x: number }; Returns: string }
+      bb_slab_report: { Args: never; Returns: undefined }
+      bb_slab_report_card: { Args: { p_day?: string }; Returns: undefined }
+      bb_slab_report_pub: { Args: { p_day?: string }; Returns: string }
+      bb_slab_report_text: { Args: { p_day?: string }; Returns: string }
+      bb_slab_send: { Args: { p_msg: string }; Returns: undefined }
+      bb_slab_sheet_csv: { Args: { p_key: string }; Returns: string }
+      bb_slab_status_text: { Args: never; Returns: string }
+      bb_slab_tg_txt: {
+        Args: { c: Database["public"]["Tables"]["bb_slab_calls"]["Row"] }
+        Returns: string
+      }
+      bb_slab_tick: { Args: { p: Json }; Returns: number }
+      bb_slab_tokens: { Args: never; Returns: Json }
+      bb_slab_web: { Args: { p_key: string }; Returns: Json }
+      bb_tag: { Args: { target: string }; Returns: string }
+      bb_test_a_tick: { Args: { p: Json }; Returns: number }
+      bb_test_bc: { Args: never; Returns: Json }
+      bb_test_bc_at: {
+        Args: { p_now: string; p_replay?: boolean }
+        Returns: Json
+      }
+      bb_test_bc_text: { Args: never; Returns: string }
+      bb_test_board: { Args: { p_send?: boolean }; Returns: string }
+      bb_test_summary: { Args: never; Returns: string }
+      bb_tg: { Args: { body: Json; method: string }; Returns: number }
+      bb_wall_trial: { Args: never; Returns: Json }
+      bb_wall_trial_at: {
+        Args: { p_now: string; p_replay?: boolean }
+        Returns: Json
+      }
       cancel_enrolment_request: {
         Args: { p_enrolment_id: string }
         Returns: undefined
@@ -2877,6 +5075,7 @@ export type Database = {
         }[]
       }
       course_progress: { Args: { p_course: string }; Returns: Json }
+      delete_challenge_entry: { Args: { p_entry: string }; Returns: undefined }
       enrol_free_course: { Args: { p_course: string }; Returns: string }
       fulfil_order: {
         Args: {
@@ -2889,7 +5088,39 @@ export type Database = {
         }
         Returns: Json
       }
+      ipo_alert_recipients: {
+        Args: never
+        Returns: {
+          digest: boolean
+          email: string
+          include_sme: boolean
+          user_id: string
+          watched: string[]
+        }[]
+      }
+      ipo_claim_deliveries: {
+        Args: { p_items: Json; p_run_id: string }
+        Returns: {
+          ipo_id: string
+          kind: string
+          user_id: string
+        }[]
+      }
       lead_stats: { Args: never; Returns: Json }
+      log_challenge_day: {
+        Args: {
+          p_course: string
+          p_entry: number | null
+          p_instrument: string | null
+          p_kind: string
+          p_note: string | null
+          p_quantity: number | null
+          p_side: string | null
+          p_stop: number | null
+          p_target: number | null
+        }
+        Returns: Json
+      }
       move_lesson: {
         Args: { p_direction: number; p_lesson_id: string }
         Returns: undefined
@@ -2910,6 +5141,16 @@ export type Database = {
           remaining: number
           retry_after: number
         }[]
+      }
+      record_challenge_review: {
+        Args: {
+          p_entry: string
+          p_exit: number | null
+          p_followed: boolean
+          p_outcome: string | null
+          p_review: string | null
+        }
+        Returns: undefined
       }
       request_eligibility: {
         Args: { p_course: string; p_note: string }
@@ -2932,6 +5173,23 @@ export type Database = {
           is_active: boolean
           role: Database["public"]["Enums"]["app_role"]
         }[]
+      }
+      start_challenge: {
+        Args: { p_capital: number | null; p_course: string }
+        Returns: string
+      }
+      submit_ads_lead: {
+        Args: {
+          p_attribution: Json
+          p_consent: boolean
+          p_email: string
+          p_experience: string
+          p_full_name: string
+          p_landing_page: string
+          p_mobile: string
+          p_profession: string
+        }
+        Returns: string
       }
       submit_assessment: {
         Args: { p_answers: Json; p_assessment: string }
@@ -2973,7 +5231,6 @@ export type Database = {
         | "stop_hit"
         | "manual_exit"
         | "not_triggered"
-      trade_side: "long" | "short"
       cohort_status:
         | "planned"
         | "open"
@@ -3036,6 +5293,7 @@ export type Database = {
         | "refunded"
       pricing_model: "free" | "one_time" | "subscription" | "eligibility"
       refund_status: "requested" | "processed" | "failed"
+      trade_side: "long" | "short"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -3177,8 +5435,12 @@ export const Constants = {
       attendance_status: ["present", "late", "absent", "excused"],
       certificate_status: ["issued", "revoked"],
       challenge_entry_kind: ["trade", "no_trade"],
-      challenge_outcome: ["target_hit", "stop_hit", "manual_exit", "not_triggered"],
-      trade_side: ["long", "short"],
+      challenge_outcome: [
+        "target_hit",
+        "stop_hit",
+        "manual_exit",
+        "not_triggered",
+      ],
       cohort_status: [
         "planned",
         "open",
@@ -3248,6 +5510,7 @@ export const Constants = {
       ],
       pricing_model: ["free", "one_time", "subscription", "eligibility"],
       refund_status: ["requested", "processed", "failed"],
+      trade_side: ["long", "short"],
     },
   },
 } as const

@@ -21,11 +21,14 @@ export type Permission =
   | "enquiries.manage"
   | "staff.manage"
   | "settings.manage"
-  | "audit.view";
+  | "audit.view"
+  | "ipo.manage";
 
 export type Access = {
   userId: string;
   email: string | null;
+  /** Email address confirmed (alert emails are only sent to confirmed addresses). */
+  emailConfirmed: boolean;
   isStaff: boolean;
   isStudent: boolean;
   role: string | null;
@@ -45,12 +48,13 @@ export const getAccess = cache(async (): Promise<Access | null> => {
 
   const { data, error } = await supabase.rpc("my_access");
   if (error || !data) {
-    return { userId: user.id, email: user.email ?? null, isStaff: false, isStudent: false, role: null, permissions: [] };
+    return { userId: user.id, email: user.email ?? null, emailConfirmed: Boolean(user.email_confirmed_at), isStaff: false, isStudent: false, role: null, permissions: [] };
   }
   const access = data as { is_staff: boolean; is_student: boolean; role: string | null; permissions: Permission[] };
   return {
     userId: user.id,
     email: user.email ?? null,
+    emailConfirmed: Boolean(user.email_confirmed_at),
     isStaff: access.is_staff,
     isStudent: access.is_student,
     role: access.role,

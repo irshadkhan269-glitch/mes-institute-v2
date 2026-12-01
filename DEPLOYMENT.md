@@ -19,7 +19,9 @@ Copy `.env.example`. Required:
 | `NEXT_PUBLIC_SUPABASE_URL` | all | `https://qyyisouaercgusqmzuag.supabase.co` |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | all | Publishable key (`sb_publishable_…`) |
 | `NEXT_PUBLIC_SITE_URL` | production | `https://mesinstitute.com`. Leave unset for Preview: each preview falls back to its own deployment URL (`NEXT_PUBLIC_VERCEL_URL`) |
-| `SUPABASE_SERVICE_ROLE_KEY` | server | Required for payments, webhooks, staff invites. Never expose to the client |
+| `SUPABASE_SERVICE_ROLE_KEY` | server | Required for payments, webhooks, staff invites and IPO alert emails. Never expose to the client |
+| `UPSTOX_ANALYTICS_TOKEN` | server | IPO Alerts page data (Upstox read-only Analytics Token, valid 1 year). Without it `/ipo` shows "unavailable" |
+| `CRON_SECRET` | production | Any long random string. Vercel Cron sends it to `/api/cron/ipo-alerts` (daily, about 08:00 IST) |
 
 Optional integrations (each feature stays disabled until configured): Razorpay (`RAZORPAY_*`), Bunny Stream, Resend, MSG91, CRM webhook, analytics IDs, market data,
 Google Calendar. See `INTEGRATIONS.md`.

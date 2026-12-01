@@ -14,6 +14,7 @@ export type AdminModuleKey =
   | "enrolments"
   | "payments"
   | "promotions"
+  | "ipos"
   | "certificates"
   | "settings"
   | "audit";
@@ -42,6 +43,7 @@ export const ADMIN_MODULES: AdminModule[] = [
   { key: "enrolments", label: "Enrolments", href: "/admin/enrolments", group: "Operations", permission: "enrolments.manage" },
   { key: "payments", label: "Payments", href: "/admin/payments", group: "Operations", permission: "payments.view" },
   { key: "promotions", label: "Promotions", href: "/admin/promotions", group: "Operations", permission: "promotions.manage" },
+  { key: "ipos", label: "IPO Alerts", href: "/admin/ipos", group: "Operations", permission: "ipo.manage" },
   { key: "certificates", label: "Certificates", href: "/admin/certificates", group: "Operations", permission: "certificates.manage", flag: "module.certificates" },
   { key: "settings", label: "Settings", href: "/admin/settings", group: "System", permission: "settings.manage" },
   { key: "audit", label: "Audit Log", href: "/admin/audit", group: "System", permission: "audit.view" },

@@ -42,6 +42,14 @@ const serverSchema = z.object({
 
   // Calendar scheduling (ICS feeds are generated locally; Google Calendar sync is optional)
   GOOGLE_CALENDAR_CREDENTIALS_JSON: optional,
+
+  // IPO data (Upstox IPO API with the read-only Analytics Token). Never used for orders or IPO applications.
+  UPSTOX_ANALYTICS_TOKEN: optional,
+  // Points the Upstox adapter at a local mock server. Ignored in production builds.
+  UPSTOX_API_BASE: optional,
+
+  // Shared secret Vercel Cron sends as "Authorization: Bearer <CRON_SECRET>" to scheduled routes
+  CRON_SECRET: optional,
 });
 
 export const serverEnv = serverSchema.parse(process.env);
