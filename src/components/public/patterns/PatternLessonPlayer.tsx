@@ -496,7 +496,7 @@ export function PatternLessonPlayer({
                 {next && (
                   <Link
                     href={next.href}
-                    className="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-4 text-[13.5px] font-medium text-accent-ink hover:bg-[#5CE994]"
+                    className="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-4 text-[13.5px] font-medium text-accent-ink hover:bg-[color-mix(in_srgb,var(--accent)_85%,white)]"
                   >
                     Next: {next.name} <ArrowRight className="size-4" aria-hidden />
                   </Link>
