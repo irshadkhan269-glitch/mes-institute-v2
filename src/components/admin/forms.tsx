@@ -70,7 +70,7 @@ export function FormNotice({ state, compact, silentSuccess }: { state: ActionSta
 }
 
 const btn = {
-  primary: "bg-accent text-accent-ink hover:bg-[#5CE994]",
+  primary: "bg-accent text-accent-ink hover:bg-[color-mix(in_srgb,var(--accent)_85%,white)]",
   secondary: "border border-line-strong bg-ink/[0.03] text-fg hover:border-ink/25 hover:bg-ink/[0.06]",
   ghost: "text-muted hover:bg-ink/5 hover:text-fg",
   danger: "border border-danger/40 bg-danger/10 text-danger hover:bg-danger/20",
