@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, BarChart3, BookOpenCheck, LineChart, PlayCircle, ShieldAlert, Target, Trophy, Wallet, Waypoints } from "lucide-react";
+import { ArrowUpRight, BarChart3, BookOpenCheck, Gamepad2, LineChart, PlayCircle, ShieldAlert, Target, Trophy, Wallet, Waypoints } from "lucide-react";
 import { PageHero, SectionHeading } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { Badge } from "@/components/ui/badge";
@@ -65,6 +65,24 @@ export default function TradingLabPage() {
             </span>
             <span className="inline-flex shrink-0 items-center gap-2 text-[14px] text-fg/85 group-hover:text-brand">
               Open the simulator <ArrowUpRight className="size-4" aria-hidden />
+            </span>
+          </Link>
+          <Link
+            href="/trading-lab/tradequest"
+            className="panel group mt-4 flex flex-col gap-4 p-6 transition-colors hover:border-accent/40 md:flex-row md:items-center md:justify-between md:p-7"
+          >
+            <span className="flex items-start gap-4">
+              <Gamepad2 className="mt-0.5 size-6 shrink-0 text-brand" aria-hidden />
+              <span>
+                <span className="block text-[17px] text-fg">TradeQuest</span>
+                <span className="mt-1 block text-[14px] leading-relaxed text-muted">
+                  A paper trading game: trade stocks, futures and options with ₹10 lakh of practice money, on prices built from real NSE data, with
+                  real-broker charges.
+                </span>
+              </span>
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-2 text-[14px] text-fg/85 group-hover:text-brand">
+              Play TradeQuest <ArrowUpRight className="size-4" aria-hidden />
             </span>
           </Link>
           <Link
