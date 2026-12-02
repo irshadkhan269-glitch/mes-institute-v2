@@ -264,7 +264,7 @@ export default async function CoursePage(props: PageProps<"/courses/[slug]">) {
 
               <Link
                 href={cta.href}
-                className="mt-6 flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-accent text-[15px] font-medium text-accent-ink shadow-[0_10px_30px_-10px_color-mix(in_srgb,var(--accent)_60%,transparent)] transition-colors hover:bg-[#5CE994]"
+                className="mt-6 flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-accent text-[15px] font-medium text-accent-ink shadow-[0_10px_30px_-10px_color-mix(in_srgb,var(--accent)_60%,transparent)] transition-colors hover:bg-[color-mix(in_srgb,var(--accent)_85%,white)]"
               >
                 {cta.label} <ArrowRight className="size-4" aria-hidden />
               </Link>
