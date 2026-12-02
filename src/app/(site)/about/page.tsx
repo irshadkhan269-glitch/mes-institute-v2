@@ -119,7 +119,7 @@ export default function AboutPage() {
         <div className="container-x flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <h2 className="display-3 max-w-2xl">Start with the flagship: thirty days, one framework.</h2>
           <div className="flex flex-wrap gap-3">
-            <Link href="/courses/30-day-bootcamp" className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-[15px] font-medium text-accent-ink hover:bg-[#5CE994]">
+            <Link href="/courses/30-day-bootcamp" className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-[15px] font-medium text-accent-ink hover:bg-[color-mix(in_srgb,var(--accent)_85%,white)]">
               Explore the Bootcamp <ArrowUpRight className="size-4" aria-hidden />
             </Link>
             <Link href="/contact" className="glass inline-flex h-12 items-center rounded-full px-6 text-[15px] text-fg hover:border-ink/30">
