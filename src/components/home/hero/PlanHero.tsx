@@ -43,7 +43,7 @@ export function PlanHero() {
           <div className="hero-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "540ms" }}>
             <Link
               href="/courses"
-              className="group inline-flex h-[52px] items-center justify-center gap-3 rounded-[14px] bg-accent px-6 text-[15px] font-medium text-accent-ink shadow-[0_0_0_1px_color-mix(in_srgb,var(--accent)_50%,transparent),0_18px_44px_-14px_color-mix(in_srgb,var(--accent)_70%,transparent)] transition-[background-color,box-shadow] duration-300 hover:bg-[#5CE994]"
+              className="group inline-flex h-[52px] items-center justify-center gap-3 rounded-[14px] bg-accent px-6 text-[15px] font-medium text-accent-ink shadow-[0_0_0_1px_color-mix(in_srgb,var(--accent)_50%,transparent),0_18px_44px_-14px_color-mix(in_srgb,var(--accent)_70%,transparent)] transition-[background-color,box-shadow] duration-300 hover:bg-[color-mix(in_srgb,var(--accent)_85%,white)]"
             >
               Explore Courses
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
