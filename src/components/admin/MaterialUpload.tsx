@@ -78,7 +78,7 @@ export function MaterialUpload({ courseId, lessonId, register }: { courseId: str
       <button
         type="submit"
         disabled={busy}
-        className="inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-accent px-3.5 text-[12.5px] font-medium text-accent-ink hover:bg-[#5CE994] disabled:opacity-50"
+        className="inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-accent px-3.5 text-[12.5px] font-medium text-accent-ink hover:bg-[color-mix(in_srgb,var(--accent)_85%,white)] disabled:opacity-50"
       >
         {busy ? <Loader2 className="size-3.5 animate-spin" aria-hidden /> : <Upload className="size-3.5" aria-hidden />}
         Upload
