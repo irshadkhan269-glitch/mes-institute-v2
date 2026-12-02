@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-accent text-accent-ink hover:bg-[#5CE994] shadow-[0_0_0_1px_color-mix(in_srgb,var(--accent)_40%,transparent),0_8px_30px_-8px_color-mix(in_srgb,var(--accent)_55%,transparent)]",
+          "bg-accent text-accent-ink hover:bg-[color-mix(in_srgb,var(--accent)_85%,white)] shadow-[0_0_0_1px_color-mix(in_srgb,var(--accent)_40%,transparent),0_8px_30px_-8px_color-mix(in_srgb,var(--accent)_55%,transparent)]",
         secondary: "glass text-fg hover:border-[color-mix(in_srgb,var(--fg)_28%,transparent)] hover:bg-[color-mix(in_srgb,var(--card)_90%,transparent)]",
         outline: "border border-line-strong text-fg hover:border-accent/60 hover:text-brand",
         ghost: "text-muted hover:text-fg hover:bg-ink/5",
