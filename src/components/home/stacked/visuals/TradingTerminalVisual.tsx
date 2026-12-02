@@ -98,7 +98,7 @@ export function TradingTerminalVisual({ active }: { active: boolean }) {
               onChange={(e) => setQty(Math.max(1, Math.min(1000, Number(e.target.value) || 1)))}
               className="mono h-9 w-20 rounded-lg border border-ink/10 bg-ink/5 px-2 text-[12px] text-fg outline-none focus-visible:border-accent"
             />
-            <button type="button" onClick={() => place("BUY")} className="h-9 flex-1 rounded-lg bg-accent text-[12px] font-semibold text-accent-ink hover:bg-[#5CE994]">
+            <button type="button" onClick={() => place("BUY")} className="h-9 flex-1 rounded-lg bg-accent text-[12px] font-semibold text-accent-ink hover:bg-[color-mix(in_srgb,var(--accent)_85%,white)]">
               Practice buy
             </button>
             <button type="button" onClick={() => place("SELL")} className="h-9 flex-1 rounded-lg border border-ink/15 text-[12px] font-semibold text-fg hover:border-ink/30">
