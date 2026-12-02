@@ -1,7 +1,11 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Gamepad2, Landmark } from "lucide-react";
 import { HeroBear } from "./HeroBear";
 import { HeroBull } from "./HeroBull";
+import { TRADEQUEST_PATH } from "@/lib/tradequest";
+
+/** Where "Open Demat" goes. Replace with the account-opening link when it is ready. */
+const DEMAT_HREF = "/contact";
 
 /**
  * Homepage hero: "Build Skills. Develop Discipline. Master Trading." beside the theme-reactive market emblem
@@ -87,6 +91,41 @@ export function PlanHero() {
             <HeroBull className="relative mx-auto block h-auto w-full max-w-[560px]" />
           </div>
         </div>
+
+        {/* second row: two large actions, one under the copy and one under the emblem */}
+        <Link
+          href={TRADEQUEST_PATH}
+          className="hero-rise group flex min-h-[92px] w-full items-center justify-between gap-4 rounded-[22px] bg-accent px-6 py-4 text-accent-ink shadow-[0_0_0_1px_color-mix(in_srgb,var(--accent)_50%,transparent),0_22px_54px_-16px_color-mix(in_srgb,var(--accent)_70%,transparent)] transition-[background-color,box-shadow] duration-300 hover:bg-[color-mix(in_srgb,var(--accent)_85%,white)] sm:px-7 lg:max-w-[34rem]"
+          style={{ animationDelay: "760ms" }}
+        >
+          <span className="flex items-center gap-4">
+            <span className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-accent-ink/10">
+              <Gamepad2 className="size-6" aria-hidden />
+            </span>
+            <span>
+              <span className="block text-[20px] font-medium leading-tight md:text-[22px]">Play TradeQuest</span>
+              <span className="mt-1 block text-[13.5px] opacity-80">Paper trading game with practice money</span>
+            </span>
+          </span>
+          <ArrowRight className="size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+        </Link>
+
+        <Link
+          href={DEMAT_HREF}
+          className="hero-rise group mx-auto flex min-h-[92px] w-full max-w-[560px] items-center justify-between gap-4 rounded-[22px] border border-accent/45 bg-card px-6 py-4 text-fg shadow-[0_22px_54px_-24px_color-mix(in_srgb,var(--accent)_45%,transparent)] transition-colors duration-300 hover:border-accent sm:px-7"
+          style={{ animationDelay: "860ms" }}
+        >
+          <span className="flex items-center gap-4">
+            <span className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-accent/10 text-brand">
+              <Landmark className="size-6" aria-hidden />
+            </span>
+            <span>
+              <span className="block text-[20px] font-medium leading-tight md:text-[22px]">Open Demat</span>
+              <span className="mt-1 block text-[13.5px] text-muted">Open your demat account with MES Institute</span>
+            </span>
+          </span>
+          <ArrowRight className="size-5 shrink-0 text-brand transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+        </Link>
       </div>
     </section>
   );
