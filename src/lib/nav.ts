@@ -19,6 +19,7 @@ export const MAIN_NAV: NavItem[] = [
     children: [
       { label: "Trading Practice Lab", href: "/trading-lab", description: "Interactive chart, indicators and exercises on simulated data" },
       { label: "Practice Simulator", href: "/trading-lab/simulator", description: "Virtual orders, stops, position sizing and a trade journal" },
+      { label: "TradeQuest", href: "/trading-lab/tradequest", description: "Paper trading game with practice money on NSE prices" },
       { label: "Chart Pattern Library", href: "/chart-patterns", description: "Animated, narrated pattern lessons" },
     ],
   },
@@ -52,6 +53,7 @@ export const FOOTER_NAV: { title: string; links: NavLink[] }[] = [
       { label: "Live Classes & Events", href: "/live-classes" },
       { label: "Trading Practice Lab", href: "/trading-lab" },
       { label: "Practice Simulator", href: "/trading-lab/simulator" },
+      { label: "TradeQuest", href: "/trading-lab/tradequest" },
       { label: "Chart Pattern Library", href: "/chart-patterns" },
       { label: "IPO Alerts", href: "/ipo" },
     ],
