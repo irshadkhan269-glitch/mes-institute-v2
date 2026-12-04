@@ -2,6 +2,7 @@ import { PlanHero } from "@/components/home/hero/PlanHero";
 import { StackedExperienceSection } from "@/components/home/stacked/StackedExperienceSection";
 import { ApproachSection, ClosingCta, FlagshipSection, TrustSection } from "@/components/home/HomeSections";
 import { PatternLibrarySection } from "@/components/home/PatternLibrarySection";
+import { TradeQuestSection } from "@/components/home/TradeQuestSection";
 import { getCourseOutline, listCourses, listOpenCohorts, primaryPricing } from "@/lib/data/catalogue";
 import { DELIVERY_LABEL } from "@/lib/utils";
 
@@ -30,6 +31,7 @@ export default async function HomePage() {
       <StackedExperienceSection bootcamp={bootcamp} />
       <ApproachSection />
       <PatternLibrarySection />
+      <TradeQuestSection />
       {flagship && (
         <FlagshipSection
           course={flagship}

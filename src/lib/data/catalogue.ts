@@ -1,6 +1,18 @@
 import "server-only";
+import { publicEnv } from "@/lib/env";
 import { createPublicClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/database.types";
+
+function isSupabaseConfigured(): boolean {
+  const url = publicEnv.NEXT_PUBLIC_SUPABASE_URL;
+  const key = publicEnv.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  return (
+    !url.includes("placeholder-project.supabase.co") &&
+    !url.includes("your-project-ref.supabase.co") &&
+    !key.startsWith("sb_publishable_placeholder") &&
+    key !== "sb_publishable_xxx"
+  );
+}
 
 type Tables = Database["public"]["Tables"];
 export type Course = Tables["courses"]["Row"];
@@ -24,6 +36,7 @@ export type OutlineModule = {
 
 /** Published courses with active pricing and disclosed eligibility (public, anon RLS). */
 export async function listCourses(): Promise<CatalogueCourse[]> {
+  if (!isSupabaseConfigured()) return [];
   const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("courses")
@@ -32,13 +45,14 @@ export async function listCourses(): Promise<CatalogueCourse[]> {
     .order("is_flagship", { ascending: false })
     .order("sort_order", { ascending: true });
   if (error) {
-    console.error("[catalogue] listCourses failed", error.message);
+    console.warn("[catalogue] listCourses failed", error.message);
     return [];
   }
   return (data ?? []) as CatalogueCourse[];
 }
 
 export async function getCourseBySlug(slug: string): Promise<CatalogueCourse | null> {
+  if (!isSupabaseConfigured()) return null;
   const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("courses")
@@ -47,7 +61,7 @@ export async function getCourseBySlug(slug: string): Promise<CatalogueCourse | n
     .eq("slug", slug)
     .maybeSingle();
   if (error) {
-    console.error("[catalogue] getCourseBySlug failed", error.message);
+    console.warn("[catalogue] getCourseBySlug failed", error.message);
     return null;
   }
   return data as CatalogueCourse | null;
@@ -55,10 +69,11 @@ export async function getCourseBySlug(slug: string): Promise<CatalogueCourse | n
 
 /** Module + lesson titles only (never lesson bodies or video references). */
 export async function getCourseOutline(courseId: string): Promise<OutlineModule[]> {
+  if (!isSupabaseConfigured()) return [];
   const supabase = createPublicClient();
   const { data, error } = await supabase.rpc("course_outline", { p_course: courseId });
   if (error || !data) {
-    if (error) console.error("[catalogue] outline failed", error.message);
+    if (error) console.warn("[catalogue] outline failed", error.message);
     return [];
   }
   const modules = new Map<string, OutlineModule>();
@@ -86,6 +101,7 @@ export async function getCourseOutline(courseId: string): Promise<OutlineModule[
 
 /** Batches currently taking seat requests (public). */
 export async function listOpenCohorts(courseId?: string): Promise<Cohort[]> {
+  if (!isSupabaseConfigured()) return [];
   const supabase = createPublicClient();
   let q = supabase
     .from("cohorts")
@@ -96,13 +112,14 @@ export async function listOpenCohorts(courseId?: string): Promise<Cohort[]> {
   if (courseId) q = q.eq("course_id", courseId);
   const { data, error } = await q;
   if (error) {
-    console.error("[catalogue] cohorts failed", error.message);
+    console.warn("[catalogue] cohorts failed", error.message);
     return [];
   }
   return data ?? [];
 }
 
 export async function getFeatureFlags(): Promise<Record<string, boolean>> {
+  if (!isSupabaseConfigured()) return {};
   const supabase = createPublicClient();
   const { data } = await supabase.from("feature_flags").select("key, enabled");
   return Object.fromEntries((data ?? []).map((f) => [f.key, f.enabled]));

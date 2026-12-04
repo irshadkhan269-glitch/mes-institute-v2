@@ -208,7 +208,7 @@ export default function TradingSimulator() {
             type="button"
             onClick={step}
             disabled={state.finished}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-accent px-4 text-[13.5px] font-medium text-accent-ink hover:bg-[#5CE994] disabled:opacity-50"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-accent px-4 text-[13.5px] font-medium text-accent-ink hover:bg-[color-mix(in_srgb,var(--accent)_85%,white)] disabled:opacity-50"
           >
             Next session <ChevronRight className="size-4" aria-hidden />
           </button>
@@ -334,7 +334,7 @@ export default function TradingSimulator() {
               {state.pending.sl != null ? `Stop ${state.pending.sl.toFixed(2)}` : "No stop"} · {state.pending.tp != null ? `Target ${state.pending.tp.toFixed(2)}` : "No target"}
             </p>
             <div className="mt-4 flex gap-2">
-              <button type="button" onClick={step} className="inline-flex h-9 items-center gap-1 rounded-full bg-accent px-4 text-[13px] font-medium text-accent-ink hover:bg-[#5CE994]">
+              <button type="button" onClick={step} className="inline-flex h-9 items-center gap-1 rounded-full bg-accent px-4 text-[13px] font-medium text-accent-ink hover:bg-[color-mix(in_srgb,var(--accent)_85%,white)]">
                 Next session <ChevronRight className="size-4" aria-hidden />
               </button>
               <button type="button" onClick={() => dispatch({ type: "cancel" })} className="inline-flex h-9 items-center rounded-full px-3 text-[13px] text-muted hover:text-fg">

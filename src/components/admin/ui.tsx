@@ -369,7 +369,7 @@ export function LinkButton({ href, children, variant = "primary" }: { href: stri
       href={href}
       className={cn(
         "inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-[13.5px] font-medium transition-colors",
-        variant === "primary" ? "bg-accent text-accent-ink hover:bg-[#5CE994]" : "border border-line-strong text-fg hover:border-ink/30",
+        variant === "primary" ? "bg-accent text-accent-ink hover:bg-[color-mix(in_srgb,var(--accent)_85%,white)]" : "border border-line-strong text-fg hover:border-ink/30",
       )}
     >
       {children}

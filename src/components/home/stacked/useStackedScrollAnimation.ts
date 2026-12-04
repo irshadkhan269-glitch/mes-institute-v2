@@ -45,7 +45,6 @@ export function useStackedScrollAnimation(cardCount: number) {
         const stageH = () => Math.max(380, window.innerHeight - navOffset() - bottomGap());
         const strip = () => Math.round(Math.min(64, Math.max(44, stageH() * 0.085)));
         const cardH = () => stageH() - (n - 1) * strip();
-        const yFor = (i: number, a: number) => (i <= a ? i * strip() : stageH() - (n - i) * strip());
 
         const layout = () => {
           stage.style.height = `${stageH()}px`;

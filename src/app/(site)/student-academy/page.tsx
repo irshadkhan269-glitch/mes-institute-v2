@@ -33,7 +33,7 @@ export default function StudentAcademyPage() {
         lede="One place for everything you're studying at MES Institute — lessons, live classes, assessments, progress and certificates."
       >
         <div className="flex flex-wrap gap-3">
-          <Link href="/register" className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-[15px] font-medium text-accent-ink hover:bg-[#5CE994]">
+          <Link href="/register" className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-[15px] font-medium text-accent-ink hover:bg-[color-mix(in_srgb,var(--accent)_85%,white)]">
             Create a free account <ArrowUpRight className="size-4" aria-hidden />
           </Link>
           <Link href="/login" className="glass inline-flex h-12 items-center rounded-full px-6 text-[15px] text-fg hover:border-ink/30">

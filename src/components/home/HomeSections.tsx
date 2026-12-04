@@ -103,7 +103,7 @@ export function FlagshipSection({
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
                 href={`/courses/${course.slug}`}
-                className="group inline-flex h-[52px] items-center justify-center gap-3 rounded-full bg-accent pl-7 pr-2 text-[15px] font-medium text-accent-ink transition-colors hover:bg-[#5CE994]"
+                className="group inline-flex h-[52px] items-center justify-center gap-3 rounded-full bg-accent pl-7 pr-2 text-[15px] font-medium text-accent-ink transition-colors hover:bg-[color-mix(in_srgb,var(--accent)_85%,white)]"
               >
                 View the programme
                 <span className="flex size-9 items-center justify-center rounded-full bg-accent-ink text-brand transition-transform group-hover:translate-x-0.5">
@@ -199,7 +199,7 @@ export function ClosingCta() {
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/register"
-                className="group inline-flex h-[52px] items-center justify-center gap-3 rounded-full bg-accent pl-7 pr-2 text-[15px] font-medium text-accent-ink hover:bg-[#5CE994]"
+                className="group inline-flex h-[52px] items-center justify-center gap-3 rounded-full bg-accent pl-7 pr-2 text-[15px] font-medium text-accent-ink hover:bg-[color-mix(in_srgb,var(--accent)_85%,white)]"
               >
                 Create free account
                 <span className="flex size-9 items-center justify-center rounded-full bg-accent-ink text-brand transition-transform group-hover:translate-x-0.5">

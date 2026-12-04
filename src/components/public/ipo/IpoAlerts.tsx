@@ -107,7 +107,7 @@ export function IpoAlertPanel({ signInNext = "/ipo" }: { signInNext?: string }) 
             <div className="space-y-3">
               <Link
                 href={`/register?next=${next}`}
-                className="flex h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 text-[14px] font-medium text-accent-ink transition-colors hover:bg-[#5CE994]"
+                className="flex h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 text-[14px] font-medium text-accent-ink transition-colors hover:bg-[color-mix(in_srgb,var(--accent)_85%,white)]"
               >
                 <Bell className="size-4" aria-hidden /> Create a free account
               </Link>
