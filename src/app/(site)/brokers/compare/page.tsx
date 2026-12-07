@@ -23,6 +23,7 @@ export default async function BrokerComparePage({ searchParams }: PageProps<"/br
   // Comparing needs at least two: with none or one chosen, show every broker.
   const brokers = picked.length >= 2 ? picked : all;
   const chosen = new Set(brokers.map((b) => b.slug));
+  const groups = CATEGORIES.map((category) => ({ category, columns: comparisonRows(brokers, category) })).filter((g) => g.columns.length > 0);
 
   return (
     <>
@@ -55,60 +56,58 @@ export default async function BrokerComparePage({ searchParams }: PageProps<"/br
           </form>
           {picked.length === 1 && <p className="mt-3 text-[13px] text-muted">Pick at least two brokers to narrow the comparison. Showing all for now.</p>}
 
+          {/* Brokers run down the left; charges and facilities run across. */}
           <div className="mt-8 overflow-x-auto rounded-[20px] border border-line bg-card">
-            <table className="w-full min-w-[640px] border-collapse text-left text-[14.5px]">
+            <table className="w-full border-collapse text-left text-[14.5px]">
               <thead>
-                <tr className="border-b border-line">
-                  <th scope="col" className="w-[190px] p-5 align-bottom text-[12px] font-normal uppercase tracking-[0.14em] text-muted">
-                    Compare
+                <tr className="border-b border-line bg-bg-deep">
+                  <th scope="col" rowSpan={2} className="sticky left-0 z-10 min-w-[190px] border-r border-line bg-bg-deep p-5 align-bottom text-[12px] font-normal uppercase tracking-[0.14em] text-muted">
+                    Broker
                   </th>
-                  {brokers.map((b) => (
-                    <th key={b.slug} scope="col" className="min-w-[200px] p-5 align-bottom">
-                      <Link href={`/brokers/${b.slug}`} className="inline-flex items-center gap-3 text-[19px] font-medium text-fg hover:text-brand">
+                  {groups.map((g) => (
+                    <th key={g.category} scope="colgroup" colSpan={g.columns.length} className="mono border-l border-line px-5 py-3 text-[11px] font-normal uppercase tracking-[0.16em] text-brand first:border-l-0">
+                      {FACT_CATEGORY_LABEL[g.category]}
+                    </th>
+                  ))}
+                  <th scope="col" rowSpan={2} className="border-l border-line p-5 align-bottom text-[12px] font-normal uppercase tracking-[0.14em] text-muted">
+                    Open account
+                  </th>
+                </tr>
+                <tr className="border-b border-line">
+                  {groups.flatMap((g) =>
+                    g.columns.map((col, i) => (
+                      <th key={`${g.category}:${col.key}`} scope="col" className={`min-w-[190px] p-5 align-bottom font-normal text-muted ${i === 0 ? "border-l border-line" : ""}`}>
+                        {col.label}
+                      </th>
+                    )),
+                  )}
+                </tr>
+              </thead>
+              <tbody>
+                {brokers.map((b, row) => (
+                  <tr key={b.slug} className="border-b border-line last:border-b-0">
+                    <th scope="row" className="sticky left-0 z-10 border-r border-line bg-card p-5 align-top font-normal">
+                      <Link href={`/brokers/${b.slug}`} className="inline-flex items-center gap-3 text-[18px] font-medium text-fg hover:text-brand">
                         <BrokerLogo broker={b} size="sm" />
                         {b.name}
                       </Link>
                     </th>
-                  ))}
-                </tr>
-              </thead>
-              {CATEGORIES.map((category) => {
-                const rows = comparisonRows(brokers, category);
-                if (rows.length === 0) return null;
-                return (
-                  <tbody key={category}>
-                    <tr className="border-b border-line bg-bg-deep">
-                      <th scope="colgroup" colSpan={brokers.length + 1} className="mono px-5 py-3 text-[11px] font-normal uppercase tracking-[0.16em] text-brand">
-                        {FACT_CATEGORY_LABEL[category]}
-                      </th>
-                    </tr>
-                    {rows.map((row) => (
-                      <tr key={row.key} className="border-b border-line last:border-b-0">
-                        <th scope="row" className="p-5 align-top font-normal text-muted">
-                          {row.label}
-                        </th>
-                        {row.cells.map((cell, i) => (
-                          <td key={brokers[i].slug} className="p-5 align-top text-fg">
-                            <FactValue fact={cell} />
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                );
-              })}
-              <tfoot>
-                <tr>
-                  <td className="p-5" />
-                  {brokers.map((b) => (
-                    <td key={b.slug} className="p-5">
-                      <OpenDematButton slug={b.slug} name={b.name} />
+                    {groups.flatMap((g) =>
+                      g.columns.map((col, i) => (
+                        <td key={`${g.category}:${col.key}`} className={`p-5 align-top text-fg ${i === 0 ? "border-l border-line" : ""}`}>
+                          <FactValue fact={col.cells[row]} />
+                        </td>
+                      )),
+                    )}
+                    <td className="border-l border-line p-5 align-top">
+                      <OpenDematButton slug={b.slug} name={b.name} className="whitespace-nowrap" />
                     </td>
-                  ))}
-                </tr>
-              </tfoot>
+                  </tr>
+                ))}
+              </tbody>
             </table>
           </div>
+          <p className="mt-3 text-[13px] text-muted md:hidden">Swipe sideways to see every column.</p>
           <LoginNote className="mt-6" />
           <BrokerDisclosure className="mt-6" />
         </div>
