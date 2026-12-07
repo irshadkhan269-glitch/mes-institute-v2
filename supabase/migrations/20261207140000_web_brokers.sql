@@ -142,10 +142,10 @@ create policy "update assigned or managed broker taps" on public.broker_taps for
 -- the MES team confirms each one in /admin/brokers before it is shown on the public site.
 
 insert into public.brokers (slug, name, tagline, logo_url, official_url, demat_url, pricing_url, status, sort_order) values
-  ('angel-one', 'Angel One', 'Full-service broker with flat-fee pricing', 'https://www.angelone.in/favicon.ico', 'https://www.angelone.in/', 'https://www.angelone.in/', 'https://www.angelone.in/pricing', 'published', 10),
+  ('angel-one', 'Angel One', 'Full-service broker with flat-fee pricing', '/brokers/angel-one.png', 'https://www.angelone.in/', 'https://www.angelone.in/', 'https://www.angelone.in/pricing', 'published', 10),
   ('upstox', 'Upstox', 'Discount broker with a flat fee per order', 'https://upstox.com/marketing-page-assets/favicon/favicon-196x196.png', 'https://upstox.com/', 'https://upstox.com/', 'https://upstox.com/brokerage-charges/', 'published', 20),
   ('dhan', 'Dhan', 'Online broker built for active traders and long-term investors', 'https://dhan.co/favicon.png', 'https://dhan.co/', 'https://dhan.co/', 'https://dhan.co/pricing', 'published', 30),
-  ('lemonn', 'Lemonn', 'Stocks, mutual funds, IPOs and F&O in one app', 'https://lemonn.co.in/favicon.ico', 'https://lemonn.co.in/', 'https://lemonn.co.in/', 'https://lemonn.co.in/calculators/brokerage-calculator', 'published', 40)
+  ('lemonn', 'Lemonn', 'Stocks, mutual funds, IPOs and F&O in one app', '/brokers/lemonn.png', 'https://lemonn.co.in/', 'https://lemonn.co.in/', 'https://lemonn.co.in/calculators/brokerage-calculator', 'published', 40)
 on conflict (slug) do nothing;
 
 insert into public.broker_facts (broker_id, category, key, label, value, sort_order, source_url)

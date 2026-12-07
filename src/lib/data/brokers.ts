@@ -119,12 +119,12 @@ function broker(slug: string, name: string, tagline: string, official_url: strin
 
 const SEE_PAGE = "See the official pricing page";
 
-/** Each broker's own site icon, loaded from the broker's official website (hosts are allowed in next.config.ts). */
+/** Each broker's own site icon: a file in /public/brokers where MES has one, otherwise loaded from the broker's site. */
 const LOGO: Record<string, string> = {
-  "angel-one": "https://www.angelone.in/favicon.ico",
+  "angel-one": "/brokers/angel-one.png",
   upstox: "https://upstox.com/marketing-page-assets/favicon/favicon-196x196.png",
   dhan: "https://dhan.co/favicon.png",
-  lemonn: "https://lemonn.co.in/favicon.ico",
+  lemonn: "/brokers/lemonn.png",
 };
 
 const FALLBACK_BROKERS: Broker[] = [
