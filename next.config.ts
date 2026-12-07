@@ -9,7 +9,8 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://checkout.razorpay.com https://www.googletagmanager.com https://connect.facebook.net`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://www.facebook.com https://www.google-analytics.com https://cdn.razorpay.com",
+  // Broker icons on /brokers load from each broker's own site (see src/lib/data/brokers.ts).
+  "img-src 'self' data: blob: https://www.facebook.com https://www.google-analytics.com https://cdn.razorpay.com https://www.angelone.in https://upstox.com https://dhan.co https://lemonn.co.in",
   "font-src 'self' data:",
   `connect-src 'self' https://${supabaseHost} wss://${supabaseHost} https://api.razorpay.com https://lumberjack.razorpay.com https://www.google-analytics.com https://region1.google-analytics.com https://*.facebook.com`,
   "frame-src https://api.razorpay.com https://checkout.razorpay.com https://*.razorpay.com https://iframe.mediadelivery.net https://player.vimeo.com https://tradequest-seven.vercel.app",

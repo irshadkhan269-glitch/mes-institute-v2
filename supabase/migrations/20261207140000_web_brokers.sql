@@ -23,7 +23,8 @@ create table public.brokers (
   name text not null check (char_length(name) between 1 and 80),
   legal_name text check (legal_name is null or char_length(legal_name) <= 160),
   tagline text check (tagline is null or char_length(tagline) <= 200),
-  -- Official logo supplied by the broker: a file under /public ("/brokers/angel-one.svg") or an https URL.
+  -- The broker's own icon: an https URL on the broker's official site, or a file under /public ("/brokers/angel-one.svg").
+  -- A new https host must also be added to img-src in next.config.ts.
   logo_url text check (logo_url is null or logo_url ~ '^(/[a-z0-9]|https://)'),
   official_url text not null check (official_url ~ '^https://'),
   -- Where "Open Demat" sends the visitor: the broker's own site or app link (the MES partner link when available).
@@ -140,11 +141,11 @@ create policy "update assigned or managed broker taps" on public.broker_taps for
 -- Every fact is a DRAFT (verified = false) taken from the broker's own published pages on 7 Dec 2026;
 -- the MES team confirms each one in /admin/brokers before it is shown on the public site.
 
-insert into public.brokers (slug, name, tagline, official_url, demat_url, pricing_url, status, sort_order) values
-  ('angel-one', 'Angel One', 'Full-service broker with flat-fee pricing', 'https://www.angelone.in/', 'https://www.angelone.in/', 'https://www.angelone.in/pricing', 'published', 10),
-  ('upstox', 'Upstox', 'Discount broker with a flat fee per order', 'https://upstox.com/', 'https://upstox.com/', 'https://upstox.com/brokerage-charges/', 'published', 20),
-  ('dhan', 'Dhan', 'Online broker built for active traders and long-term investors', 'https://dhan.co/', 'https://dhan.co/', 'https://dhan.co/pricing', 'published', 30),
-  ('lemonn', 'Lemonn', 'Stocks, mutual funds, IPOs and F&O in one app', 'https://lemonn.co.in/', 'https://lemonn.co.in/', 'https://lemonn.co.in/calculators/brokerage-calculator', 'published', 40)
+insert into public.brokers (slug, name, tagline, logo_url, official_url, demat_url, pricing_url, status, sort_order) values
+  ('angel-one', 'Angel One', 'Full-service broker with flat-fee pricing', 'https://www.angelone.in/favicon.ico', 'https://www.angelone.in/', 'https://www.angelone.in/', 'https://www.angelone.in/pricing', 'published', 10),
+  ('upstox', 'Upstox', 'Discount broker with a flat fee per order', 'https://upstox.com/marketing-page-assets/favicon/favicon-196x196.png', 'https://upstox.com/', 'https://upstox.com/', 'https://upstox.com/brokerage-charges/', 'published', 20),
+  ('dhan', 'Dhan', 'Online broker built for active traders and long-term investors', 'https://dhan.co/favicon.png', 'https://dhan.co/', 'https://dhan.co/', 'https://dhan.co/pricing', 'published', 30),
+  ('lemonn', 'Lemonn', 'Stocks, mutual funds, IPOs and F&O in one app', 'https://lemonn.co.in/favicon.ico', 'https://lemonn.co.in/', 'https://lemonn.co.in/', 'https://lemonn.co.in/calculators/brokerage-calculator', 'published', 40)
 on conflict (slug) do nothing;
 
 insert into public.broker_facts (broker_id, category, key, label, value, sort_order, source_url)

@@ -21,7 +21,7 @@ export type Broker = {
   name: string;
   legal_name: string | null;
   tagline: string | null;
-  /** Official logo file supplied by the broker (a path under /public or an https URL). Null shows an initial instead. */
+  /** The broker's own icon: an https URL on the broker's site, or a path under /public. Null shows an initial instead. */
   logo_url: string | null;
   official_url: string;
   demat_url: string;
@@ -114,10 +114,18 @@ function fact(category: BrokerFactCategory, key: string, label: string, value: s
 }
 
 function broker(slug: string, name: string, tagline: string, official_url: string, pricing_url: string, sort_order: number, facts: BrokerFact[]): Broker {
-  return { id: null, slug, name, legal_name: null, tagline, logo_url: null, official_url, demat_url: official_url, pricing_url, disclosure: null, sort_order, verified_at: null, facts };
+  return { id: null, slug, name, legal_name: null, tagline, logo_url: LOGO[slug] ?? null, official_url, demat_url: official_url, pricing_url, disclosure: null, sort_order, verified_at: null, facts };
 }
 
 const SEE_PAGE = "See the official pricing page";
+
+/** Each broker's own site icon, loaded from the broker's official website (hosts are allowed in next.config.ts). */
+const LOGO: Record<string, string> = {
+  "angel-one": "https://www.angelone.in/favicon.ico",
+  upstox: "https://upstox.com/marketing-page-assets/favicon/favicon-196x196.png",
+  dhan: "https://dhan.co/favicon.png",
+  lemonn: "https://lemonn.co.in/favicon.ico",
+};
 
 const FALLBACK_BROKERS: Broker[] = [
   broker("angel-one", "Angel One", "Full-service broker with flat-fee pricing", "https://www.angelone.in/", "https://www.angelone.in/pricing", 10, [

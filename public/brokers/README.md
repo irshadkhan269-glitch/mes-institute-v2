@@ -1,9 +1,9 @@
 Broker logos
 ============
-Put each broker's OFFICIAL logo file here, as supplied by the broker (partner portal or brand kit).
-Do not redraw or recolour a logo. Square or near-square marks work best; SVG or PNG, at least 128px.
+The small icon beside each broker name is the broker's own site icon, loaded directly from the broker's
+official website (not copied here). The addresses are in the `brokers.logo_url` column and, until the
+database tables are applied, in src/lib/data/brokers.ts.
 
-  angel-one.svg   upstox.svg   dhan.svg   lemonn.svg   (or .png)
-
-Then set the broker's `logo_url` (for example `/brokers/angel-one.svg`) in /admin/brokers,
-or in the draft list in src/lib/data/brokers.ts while the database tables are not applied.
+To use a brand-kit logo instead, put the official file in this folder (for example angel-one.svg) and set
+that broker's logo_url to "/brokers/angel-one.svg". Do not redraw or recolour a logo.
+A logo on a new https host also needs that host added to img-src in next.config.ts.
