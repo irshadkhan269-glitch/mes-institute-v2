@@ -23,6 +23,14 @@ export const MAIN_NAV: NavItem[] = [
       { label: "Chart Pattern Library", href: "/chart-patterns", description: "Animated, narrated pattern lessons" },
     ],
   },
+  {
+    label: "Broker Comparison",
+    href: "/brokers",
+    children: [
+      { label: "All Brokers", href: "/brokers", description: "The brokers MES Institute works with, and how to open a demat account" },
+      { label: "Compare Brokers", href: "/brokers/compare", description: "Charges and facilities side by side" },
+    ],
+  },
   { label: "IPO Alerts", href: "/ipo" },
   {
     label: "Resources",
@@ -55,6 +63,7 @@ export const FOOTER_NAV: { title: string; links: NavLink[] }[] = [
       { label: "Practice Simulator", href: "/trading-lab/simulator" },
       { label: "TradeQuest", href: "/trading-lab/tradequest" },
       { label: "Chart Pattern Library", href: "/chart-patterns" },
+      { label: "Broker Comparison", href: "/brokers" },
       { label: "IPO Alerts", href: "/ipo" },
     ],
   },

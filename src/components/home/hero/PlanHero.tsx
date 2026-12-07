@@ -4,8 +4,8 @@ import { HeroBear } from "./HeroBear";
 import { HeroBull } from "./HeroBull";
 import { TRADEQUEST_PATH } from "@/lib/tradequest";
 
-/** Where "Open Demat" goes. Replace with the account-opening link when it is ready. */
-const DEMAT_HREF = "/contact";
+/** "Open Demat" opens the Broker Comparison page, where the visitor picks a broker. */
+const DEMAT_HREF = "/brokers";
 
 /**
  * Homepage hero: "Build Skills. Develop Discipline. Master Trading." beside the theme-reactive market emblem
@@ -121,7 +121,7 @@ export function PlanHero() {
             </span>
             <span>
               <span className="block text-[20px] font-medium leading-tight md:text-[22px]">Open Demat</span>
-              <span className="mt-1 block text-[13.5px] opacity-80">Open your demat account with MES Institute</span>
+              <span className="mt-1 block text-[13.5px] opacity-80">Compare brokers and open your demat account</span>
             </span>
           </span>
           <ArrowRight className="size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
