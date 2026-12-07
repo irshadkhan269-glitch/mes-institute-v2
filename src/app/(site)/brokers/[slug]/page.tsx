@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { PageHero, SectionHeading } from "@/components/site/PageHero";
-import { BrokerDisclosure, FactValue, LoginNote, OpenDematButton } from "@/components/public/brokers/broker-ui";
+import { BrokerDisclosure, BrokerLogo, FactValue, LoginNote, OpenDematButton } from "@/components/public/brokers/broker-ui";
 import { FACT_CATEGORY_LABEL, getBroker, type BrokerFactCategory } from "@/lib/data/brokers";
 
 export const revalidate = 300;
@@ -29,7 +29,16 @@ export default async function BrokerPage({ params }: PageProps<"/brokers/[slug]"
 
   return (
     <>
-      <PageHero eyebrow="Broker Comparison" title={broker.name} lede={broker.tagline ?? undefined}>
+      <PageHero
+        eyebrow="Broker Comparison"
+        title={
+          <span className="flex items-center gap-4 md:gap-5">
+            <BrokerLogo broker={broker} size="lg" />
+            {broker.name}
+          </span>
+        }
+        lede={broker.tagline ?? undefined}
+      >
         <div className="flex flex-wrap items-center gap-3">
           <OpenDematButton slug={broker.slug} name={broker.name} />
           <Link

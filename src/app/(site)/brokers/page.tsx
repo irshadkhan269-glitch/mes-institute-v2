@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Scale } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
-import { BrokerDisclosure, FactValue, LoginNote, OpenDematButton } from "@/components/public/brokers/broker-ui";
+import { BrokerDisclosure, BrokerLogo, FactValue, LoginNote, OpenDematButton } from "@/components/public/brokers/broker-ui";
 import { listBrokers } from "@/lib/data/brokers";
 
 export const revalidate = 300;
@@ -44,7 +44,10 @@ export default async function BrokersPage() {
           <Reveal className="grid gap-5 md:grid-cols-2">
             {brokers.map((b) => (
               <article key={b.slug} className="panel flex flex-col p-6 md:p-8">
-                <h2 className="text-[26px] leading-tight tracking-[-0.02em] text-fg">{b.name}</h2>
+                <h2 className="flex items-center gap-3.5 text-[26px] leading-tight tracking-[-0.02em] text-fg">
+                  <BrokerLogo broker={b} />
+                  {b.name}
+                </h2>
                 {b.tagline && <p className="mt-2 text-[14.5px] text-muted">{b.tagline}</p>}
                 <dl className="mt-6 grid gap-3 border-t border-line pt-5 text-[14px]">
                   {HIGHLIGHTS.map((key) => {

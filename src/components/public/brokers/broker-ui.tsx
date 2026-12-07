@@ -1,9 +1,32 @@
 import { ArrowUpRight, ShieldAlert } from "lucide-react";
-import { BROKER_DISCLOSURE, displayValue, type BrokerFact } from "@/lib/data/brokers";
+import { BROKER_DISCLOSURE, displayValue, type Broker, type BrokerFact } from "@/lib/data/brokers";
 import { cn } from "@/lib/utils";
 
 /** Path that records the tap (after login) and forwards to the broker. A plain link, never prefetched. */
 export const dematPath = (slug: string) => `/brokers/go/${slug}`;
+
+const LOGO_SIZE = { sm: "size-8 rounded-[9px] text-[14px]", md: "size-11 rounded-[12px] text-[18px]", lg: "size-14 rounded-[16px] text-[24px]" } as const;
+
+/**
+ * Small broker mark beside the name. Shows the broker's own logo file when one has been supplied;
+ * until then a neutral tile with the first letter (never a redrawn version of the logo).
+ */
+export function BrokerLogo({ broker, size = "md", className }: { broker: Pick<Broker, "name" | "logo_url">; size?: keyof typeof LOGO_SIZE; className?: string }) {
+  const box = cn("grid shrink-0 place-items-center overflow-hidden border border-line bg-card", LOGO_SIZE[size], className);
+  if (broker.logo_url) {
+    return (
+      <span className={cn(box, "bg-white p-1")}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- small static logo, may be an SVG */}
+        <img src={broker.logo_url} alt="" className="size-full object-contain" loading="lazy" />
+      </span>
+    );
+  }
+  return (
+    <span aria-hidden className={cn(box, "font-medium text-muted")}>
+      {broker.name.charAt(0).toUpperCase()}
+    </span>
+  );
+}
 
 export function OpenDematButton({ slug, name, className }: { slug: string; name: string; className?: string }) {
   return (

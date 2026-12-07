@@ -23,6 +23,8 @@ create table public.brokers (
   name text not null check (char_length(name) between 1 and 80),
   legal_name text check (legal_name is null or char_length(legal_name) <= 160),
   tagline text check (tagline is null or char_length(tagline) <= 200),
+  -- Official logo supplied by the broker: a file under /public ("/brokers/angel-one.svg") or an https URL.
+  logo_url text check (logo_url is null or logo_url ~ '^(/[a-z0-9]|https://)'),
   official_url text not null check (official_url ~ '^https://'),
   -- Where "Open Demat" sends the visitor: the broker's own site or app link (the MES partner link when available).
   demat_url text not null check (demat_url ~ '^https://'),

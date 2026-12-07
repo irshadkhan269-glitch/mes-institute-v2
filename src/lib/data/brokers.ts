@@ -21,6 +21,8 @@ export type Broker = {
   name: string;
   legal_name: string | null;
   tagline: string | null;
+  /** Official logo file supplied by the broker (a path under /public or an https URL). Null shows an initial instead. */
+  logo_url: string | null;
   official_url: string;
   demat_url: string;
   pricing_url: string | null;
@@ -66,7 +68,7 @@ function db(): SupabaseClient {
 type BrokerRow = Omit<Broker, "facts"> & { broker_facts: BrokerFact[] | null };
 
 const SELECT =
-  "id, slug, name, legal_name, tagline, official_url, demat_url, pricing_url, disclosure, sort_order, verified_at, " +
+  "id, slug, name, legal_name, tagline, logo_url, official_url, demat_url, pricing_url, disclosure, sort_order, verified_at, " +
   "broker_facts(category, key, label, value, sort_order, source_url, verified)";
 
 function shape(row: BrokerRow): Broker {
@@ -112,7 +114,7 @@ function fact(category: BrokerFactCategory, key: string, label: string, value: s
 }
 
 function broker(slug: string, name: string, tagline: string, official_url: string, pricing_url: string, sort_order: number, facts: BrokerFact[]): Broker {
-  return { id: null, slug, name, legal_name: null, tagline, official_url, demat_url: official_url, pricing_url, disclosure: null, sort_order, verified_at: null, facts };
+  return { id: null, slug, name, legal_name: null, tagline, logo_url: null, official_url, demat_url: official_url, pricing_url, disclosure: null, sort_order, verified_at: null, facts };
 }
 
 const SEE_PAGE = "See the official pricing page";

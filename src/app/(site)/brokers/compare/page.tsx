@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
-import { BrokerDisclosure, FactValue, LoginNote, OpenDematButton } from "@/components/public/brokers/broker-ui";
+import { BrokerDisclosure, BrokerLogo, FactValue, LoginNote, OpenDematButton } from "@/components/public/brokers/broker-ui";
 import { comparisonRows, FACT_CATEGORY_LABEL, listBrokers, type BrokerFactCategory } from "@/lib/data/brokers";
 
 export const metadata: Metadata = {
@@ -44,6 +44,7 @@ export default async function BrokerComparePage({ searchParams }: PageProps<"/br
               {all.map((b) => (
                 <label key={b.slug} className="flex items-center gap-2.5 text-[15px] text-fg">
                   <input type="checkbox" name="b" value={b.slug} defaultChecked={chosen.has(b.slug)} className="size-4 accent-[var(--accent)]" />
+                  <BrokerLogo broker={b} size="sm" />
                   {b.name}
                 </label>
               ))}
@@ -63,7 +64,8 @@ export default async function BrokerComparePage({ searchParams }: PageProps<"/br
                   </th>
                   {brokers.map((b) => (
                     <th key={b.slug} scope="col" className="min-w-[200px] p-5 align-bottom">
-                      <Link href={`/brokers/${b.slug}`} className="text-[19px] font-medium text-fg hover:text-brand">
+                      <Link href={`/brokers/${b.slug}`} className="inline-flex items-center gap-3 text-[19px] font-medium text-fg hover:text-brand">
+                        <BrokerLogo broker={b} size="sm" />
                         {b.name}
                       </Link>
                     </th>
