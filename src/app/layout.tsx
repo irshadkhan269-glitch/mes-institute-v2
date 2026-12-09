@@ -45,11 +45,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#EEF0F3" },
-    { media: "(prefers-color-scheme: dark)", color: "#0E1014" },
-  ],
-  colorScheme: "light dark",
+  // Light is the site's default on every device; dark is only the visitor's own choice via the toggle.
+  themeColor: "#EEF0F3",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

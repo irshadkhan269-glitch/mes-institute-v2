@@ -61,40 +61,8 @@ body {
   --ease-io: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg-deep: #0e1014;
-    --bg: #121419; /* derived: between page and cards */
-    --card: #171a20;
-    --card-2: #1c1f26;
-    --fg: #e7e9ec;
-    --muted: #9aa3ae;
-    --faint: #6f7883;
-    --line: #2a2f37;
-    --line-strong: #353b45; /* derived */
-    --ink: #ffffff;
-    --accent: #39e27a;
-    --accent-ink: #08110d;
-    --brand: #39e27a;
-    --buy: #4b7bff;
-    --sell: #ff7a33;
-    --profit: #2fbf78;
-    --loss: #f0565f;
-    --xp: #9b7bff;
-    --gold: #f5c33b;
-    --gold-text: #f5c33b;
-    --buy-soft: #18233f;
-    --sell-soft: #33200f;
-    --profit-soft: #10291c;
-    --loss-soft: #33161a;
-    --xp-soft: #251d42;
-    --gold-soft: #2e2610;
-    --grid-line: rgba(57, 226, 122, 0.06);
-    --shadow-color: 0 0% 0%;
-    --shadow-k: 1;
-  }
-}
+/* Dark colours apply only when the visitor picks dark with the toggle (html[data-theme="dark"]).
+   The device's own light/dark setting is not followed. */
 
 [data-theme="dark"] {
   color-scheme: dark;
