@@ -3,10 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, CandlestickChart, ChevronDown, GraduationCap, House, Info, Landmark, type LucideIcon } from "lucide-react";
 import { Logo } from "@/components/site/Logo";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { MAIN_NAV, type NavItem } from "@/lib/nav";
+
+/** Small icon shown before each main menu item. */
+const NAV_ICON: Record<string, LucideIcon> = { Home: House, Courses: GraduationCap, "Trading Lab": CandlestickChart, Brokers: Landmark, About: Info };
+
+function NavIcon({ label, className }: { label: string; className?: string }) {
+  const Icon = NAV_ICON[label];
+  return Icon ? <Icon className={className} aria-hidden /> : null;
+}
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
@@ -113,13 +121,14 @@ function DesktopNavItem({ item, pathname }: { item: NavItem; pathname: string })
   }, [open, close]);
 
   const linkCls = cn(
-    "relative inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[13.5px] transition-colors xl:px-3.5",
+    "relative inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-[13.5px] transition-colors xl:px-3.5",
     active ? "text-fg" : "text-fg/65 hover:text-fg",
   );
 
   if (!item.children) {
     return (
       <Link href={item.href} className={linkCls} aria-current={active ? "page" : undefined}>
+        <NavIcon label={item.label} className="size-4 shrink-0" />
         {item.label}
         {active && <span className="absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-accent" aria-hidden />}
       </Link>
@@ -145,6 +154,7 @@ function DesktopNavItem({ item, pathname }: { item: NavItem; pathname: string })
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
       >
+        <NavIcon label={item.label} className="size-4 shrink-0" />
         {item.label}
         <ChevronDown className={cn("size-3.5 transition-transform duration-300", open && "rotate-180")} aria-hidden />
         {active && <span className="absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-accent" aria-hidden />}
@@ -207,7 +217,8 @@ function MobileMenu({ open, onClose, signedIn }: { open: boolean; onClose: () =>
         <ul className="space-y-1">
           {MAIN_NAV.map((item) => (
             <li key={item.label} className="border-b border-line py-3">
-              <Link href={item.href} onClick={onClose} className="font-display text-[28px] tracking-[-0.03em] text-fg" tabIndex={open ? 0 : -1}>
+              <Link href={item.href} onClick={onClose} className="inline-flex items-center gap-3 font-display text-[28px] tracking-[-0.03em] text-fg" tabIndex={open ? 0 : -1}>
+                <NavIcon label={item.label} className="size-6 shrink-0 text-brand" />
                 {item.label}
               </Link>
               {item.children && (
