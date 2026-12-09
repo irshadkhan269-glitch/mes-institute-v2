@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { registerAction, resendSignupCodeAction, verifyEmailOtpAction } from "@/app/(auth)/actions";
 import { passwordScore, registerSchema } from "./schemas";
 import { FormError } from "./AuthCard";
+import { GoogleButton } from "./GoogleButton";
 
 const STRENGTH = ["Too short", "Weak", "Fair", "Good", "Strong"];
 
@@ -51,6 +52,8 @@ export function RegisterForm({ next }: { next?: string }) {
   if (confirmEmail) return <ConfirmCode email={confirmEmail} next={next} />;
 
   return (
+    <>
+    <GoogleButton next={next} />
     <form onSubmit={onSubmit} noValidate className="space-y-5">
       <FormError message={error} />
       <Field id="fullName" label="Full name" error={formState.errors.fullName?.message}>
@@ -93,6 +96,7 @@ export function RegisterForm({ next }: { next?: string }) {
         </Link>
       </p>
     </form>
+    </>
   );
 }
 

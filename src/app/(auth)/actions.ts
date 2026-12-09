@@ -142,6 +142,32 @@ export async function verifyOtpAction(input: unknown): Promise<ActionResult> {
   return { ok: true, redirectTo: await destinationFor(supabase, parsed.data.next) };
 }
 
+// ─── Google sign-in ───
+
+/**
+ * Starts "Continue with Google". Returns Google's address for the browser to open; Google sends the visitor back
+ * to /auth/callback on the same site they started from (live site or a preview), which signs them in.
+ * A first-time Google visitor gets an MES student account automatically, with the name from their Google account.
+ */
+export async function googleSignInAction(input: { next?: string }): Promise<ActionResult> {
+  const rl = await limited("google", 10, 60_000);
+  if (!rl.ok) return { ok: false, error: `Too many attempts. Try again in ${rl.retryAfter}s.` };
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host");
+  const origin = host ? `${h.get("x-forwarded-proto") ?? "https"}://${host}` : publicEnv.NEXT_PUBLIC_SITE_URL;
+  const next = safeNext(typeof input?.next === "string" ? input.next : undefined, "/academy");
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}` },
+  });
+  if (error || !data?.url) {
+    console.error("[auth] Google sign-in not started", { status: error?.status, code: error?.code, message: error?.message });
+    return { ok: false, error: "Google sign-in isn't available right now. Please use email." };
+  }
+  return { ok: true, redirectTo: data.url };
+}
+
 // ─── Email OTP: a one-time code sent to the email address ───
 
 /** Sign-in: emails a code to an existing account. Same reply whether or not the account exists. */

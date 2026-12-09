@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { loginAction, requestEmailOtpAction, requestOtpAction, verifyEmailOtpAction, verifyOtpAction } from "@/app/(auth)/actions";
 import { loginSchema } from "./schemas";
 import { FormError } from "./AuthCard";
+import { GoogleButton } from "./GoogleButton";
 
 type Tab = "email" | "email-otp" | "otp";
 
@@ -21,6 +22,7 @@ export function LoginForm({ next, otpEnabled, notice }: { next?: string; otpEnab
   const [tab, setTab] = useState<Tab>("email");
   return (
     <div>
+      <GoogleButton next={next} />
       <div role="tablist" aria-label="Sign-in method" className={cn("mb-7 grid rounded-full border border-line-strong p-1", otpEnabled ? "grid-cols-3" : "grid-cols-2")}>
         {(
           [
