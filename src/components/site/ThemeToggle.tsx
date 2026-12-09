@@ -6,10 +6,10 @@ import { cn } from "@/lib/utils";
 export const THEME_KEY = "mes.theme";
 
 /**
- * Runs in <head> before first paint: applies the visitor's saved choice, otherwise the device setting, as
- * html[data-theme] (so there is no flash), and keeps following the device until the visitor picks a mode.
+ * Runs in <head> before first paint and sets html[data-theme] (so there is no flash). The site opens in the
+ * light theme whatever the device setting; it is dark only when the visitor has chosen dark with the toggle.
  */
-export const THEME_BOOT_SCRIPT = `(function(){try{var k="${THEME_KEY}",d=document.documentElement,m=window.matchMedia("(prefers-color-scheme: dark)");var s=localStorage.getItem(k);var p=s==="light"||s==="dark"?s:null;d.dataset.theme=p||(m.matches?"dark":"light");m.addEventListener("change",function(e){var c=localStorage.getItem(k);if(c!=="light"&&c!=="dark")d.dataset.theme=e.matches?"dark":"light";});}catch(e){}})();`;
+export const THEME_BOOT_SCRIPT = `(function(){try{var s=localStorage.getItem("${THEME_KEY}");document.documentElement.dataset.theme=s==="dark"?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}})();`;
 
 function setTheme(next: "light" | "dark") {
   document.documentElement.dataset.theme = next;

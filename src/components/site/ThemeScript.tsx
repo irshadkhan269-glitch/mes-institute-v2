@@ -10,7 +10,7 @@ import { THEME_BOOT_SCRIPT, THEME_KEY } from "./ThemeToggle";
  *
  * The effect is a safety net: if hydration fails (React error #418, e.g. a browser extension edited the page),
  * React re-renders the whole document and drops the data-theme the boot script set. The page would then look
- * dark from the device setting while every `dark:` style (bull/bear emblem, toggle icon) stayed in light mode.
+ * dark on a device set to dark while every `dark:` style (bull/bear emblem, toggle icon) stayed in light mode.
  * So after mount, and whenever the attribute goes missing, the theme is put back.
  */
 export function ThemeScript() {
@@ -23,8 +23,8 @@ export function ThemeScript() {
       try {
         saved = localStorage.getItem(THEME_KEY);
       } catch {}
-      const device = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      root.dataset.theme = saved === "light" || saved === "dark" ? saved : device;
+      // Light is the default; dark only when the visitor chose it.
+      root.dataset.theme = saved === "dark" ? "dark" : "light";
     };
     apply();
     const observer = new MutationObserver(apply);
