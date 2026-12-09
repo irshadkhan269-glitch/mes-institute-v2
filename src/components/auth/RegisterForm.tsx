@@ -141,8 +141,8 @@ function ConfirmCode({ email, next }: { email: string; next?: string }) {
         </span>
         <h2 className="mt-4 font-display text-[24px] tracking-[-0.03em]">Verify your email</h2>
         <p className="mt-2 text-[14.5px] leading-relaxed text-muted">
-          We sent a one-time code to <span className="text-fg">{email}</span>. Enter it below to activate your account. Check spam if it
-          doesn&apos;t arrive in a few minutes.
+          We sent a one-time code to <span className="text-fg">{email}</span>. Enter it below to continue. Check spam if it doesn&apos;t arrive
+          in a few minutes. If this email already has an MES account, the code signs you in to it.
         </p>
       </div>
       <FormError message={error} />

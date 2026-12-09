@@ -99,6 +99,10 @@ export async function registerAction(input: unknown): Promise<ActionResult> {
   }
   // Supabase returns a user with no identities when the email is already registered (anti-enumeration).
   if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+    // Supabase sends nothing for an address that already has a confirmed account. Email a sign-in code instead,
+    // so the code box on the next screen works and the owner of the address gets into their existing account.
+    const { error: codeError } = await (await createClient()).auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+    if (codeError) console.error("[auth] code for an existing account not sent", { status: codeError.status, code: codeError.code, message: codeError.message });
     return { ok: true, state: "confirm_email", message: email };
   }
   if (!data.session) return { ok: true, state: "confirm_email", message: email };
@@ -176,7 +180,9 @@ export async function resendSignupCodeAction(input: unknown): Promise<ActionResu
   if (!rl.ok) return { ok: false, error: `Too many requests. Try again in ${Math.ceil(rl.retryAfter / 60)} min.` };
   const parsed = emailOtpRequestSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "Enter a valid email address." };
-  const { error } = await createEmailLinkClient().auth.resend({ type: "signup", email: parsed.data.email });
+  // One call covers both cases: an unconfirmed address gets the sign-up confirmation email again, and an
+  // address that already has an account gets a sign-in code. No new account is created here.
+  const { error } = await (await createClient()).auth.signInWithOtp({ email: parsed.data.email, options: { shouldCreateUser: false } });
   if (error) {
     console.error("[auth] sign-up code not resent", { status: error.status, code: error.code, message: error.message });
     if (error.status === 429 || (error.code ?? "").includes("rate_limit")) return { ok: false, error: "Please wait a minute before asking for another code." };
