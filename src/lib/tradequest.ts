@@ -1,9 +1,8 @@
 /**
- * TradeQuest is a separate web app (its own code, design and deployment) that the MES site embeds in the
- * Trading Lab. It is planned to become a standalone app; when its address changes, update it here and in the
- * `frame-src` list in next.config.ts.
+ * TradeQuest is a separate web app with its own site, code and design. The MES site only describes it and
+ * links to it; it is not embedded. When its address changes, update it here.
  */
-export const TRADEQUEST_APP_URL = "https://tradequest-seven.vercel.app/app";
+export const TRADEQUEST_SITE_URL = "https://tradequest-seven.vercel.app";
 
-/** Where the app lives on this site. */
+/** The TradeQuest information page on this site. */
 export const TRADEQUEST_PATH = "/trading-lab/tradequest";

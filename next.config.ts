@@ -13,7 +13,7 @@ const csp = [
   "img-src 'self' data: blob: https://www.facebook.com https://www.google-analytics.com https://cdn.razorpay.com https://upstox.com https://dhan.co",
   "font-src 'self' data:",
   `connect-src 'self' https://${supabaseHost} wss://${supabaseHost} https://api.razorpay.com https://lumberjack.razorpay.com https://www.google-analytics.com https://region1.google-analytics.com https://*.facebook.com`,
-  "frame-src https://api.razorpay.com https://checkout.razorpay.com https://*.razorpay.com https://iframe.mediadelivery.net https://player.vimeo.com https://tradequest-seven.vercel.app",
+  "frame-src https://api.razorpay.com https://checkout.razorpay.com https://*.razorpay.com https://iframe.mediadelivery.net https://player.vimeo.com",
   "media-src 'self' blob: https:",
   "worker-src 'self' blob:",
   "object-src 'none'",
