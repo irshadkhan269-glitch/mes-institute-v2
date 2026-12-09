@@ -65,9 +65,6 @@ export default function SimulatorPage() {
             <Link href="/trading-lab" className="inline-flex h-11 items-center gap-2 rounded-full bg-fg px-5 text-[14px] font-medium text-bg-deep hover:bg-accent">
               Back to the Trading Lab <ArrowUpRight className="size-4" aria-hidden />
             </Link>
-            <Link href="/chart-patterns" className="glass inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14px] text-fg hover:border-ink/30">
-              Chart Pattern Library
-            </Link>
           </div>
         </div>
       </section>

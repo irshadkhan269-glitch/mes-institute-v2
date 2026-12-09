@@ -8,17 +8,12 @@ import * as msg91 from "./sms/msg91";
 import { externalProvider } from "./market-data";
 import * as upstoxIpo from "./ipo/upstox";
 import { isGaConfigured, isMetaPixelConfigured } from "./analytics";
-import { narrationCoverage, narrationVoices } from "@/content/pattern-narration";
 import { isSharedRateLimit } from "@/lib/rate-limit";
 
 export type IntegrationStatus = { key: string; label: string; configured: boolean; requiredEnv: string[]; note?: string };
 
 /** Summary for the admin Settings page. Shows configuration presence only — never secret values. */
 export function integrationStatus(): IntegrationStatus[] {
-  const voice = narrationCoverage();
-  const voices = narrationVoices();
-  const hinglish = narrationCoverage("hinglish");
-  const hinglishVoices = narrationVoices("hinglish");
   return [
     {
       key: "payments",
@@ -45,13 +40,6 @@ export function integrationStatus(): IntegrationStatus[] {
     { key: "email", label: "Email notifications (Resend)", configured: resend.isConfigured(), requiredEnv: ["RESEND_API_KEY", "EMAIL_FROM"] },
     { key: "sms", label: "SMS notifications (MSG91)", configured: msg91.isConfigured(), requiredEnv: ["MSG91_AUTH_KEY", "MSG91_TEMPLATE_ID"] },
     { key: "calendar", label: "Calendar (ICS export)", configured: true, requiredEnv: [], note: "Google Calendar sync optional: GOOGLE_CALENDAR_CREDENTIALS_JSON" },
-    {
-      key: "voiceover",
-      label: "AI voice-over · Chart Pattern Library",
-      configured: voice.total > 0 && voice.done === voice.total,
-      requiredEnv: ["build-time only: none for Kokoro · GEMINI_API_KEY (Google AI Studio), ELEVENLABS_API_KEY or SARVAM_API_KEY to switch"],
-      note: `English: ${voice.done} of ${voice.total} clips${voices.length ? ` (${voices.join("; ")})` : ""}. Hinglish: ${hinglish.done} of ${hinglish.total} clips${hinglishVoices.length ? ` (${hinglishVoices.join("; ")})` : ""}. Run npm run narration:generate [-- --lang hinglish]; lessons play with captions until then.`,
-    },
     {
       key: "ipo_data",
       label: "IPO data (Upstox IPO API)",

@@ -8,13 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run",
-    "narration:dry-run": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/narration.mts generate --dry-run",
-    "narration:generate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.local scripts/narration.mts generate",
-    "narration:voices": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.local scripts/narration.mts voices",
-    "music:generate": "mkdir -p public/media/music && .tools/kokoro-venv/bin/python -I scripts/music_bed.py .tools/lesson-bed.wav && afconvert -f m4af -d aac -b 128000 .tools/lesson-bed.wav public/media/music/lesson-bed.m4a && rm .tools/lesson-bed.wav",
-    "narration:index": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/narration.mts index",
-    "narration:import": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/narration.mts import"
+    "test": "vitest run"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
