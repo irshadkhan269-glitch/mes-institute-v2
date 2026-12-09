@@ -30,6 +30,8 @@ export const MAIN_NAV: NavItem[] = [
       { label: "All Brokers", href: "/brokers", description: "The brokers MES Institute works with, and how to open a demat account" },
       { label: "Compare Brokers", href: "/brokers/compare", description: "Charges and facilities side by side" },
       { label: "Broker Finder", href: "/brokers/finder", description: "Ten questions to shortlist the broker that fits you" },
+      { label: "Calculators", href: "/brokers/calculators", description: "Brokerage, MTF interest and Lumpsum & SIP calculators" },
+      { label: "IPO Dashboard", href: "/ipo", description: "Open, upcoming, closed and listed IPOs in one place" },
     ],
   },
   {
@@ -59,6 +61,8 @@ export const FOOTER_NAV: { title: string; links: NavLink[] }[] = [
       { label: "Chart Pattern Library", href: "/chart-patterns" },
       { label: "Broker Comparison", href: "/brokers" },
       { label: "Broker Finder", href: "/brokers/finder" },
+      { label: "Calculators", href: "/brokers/calculators" },
+      { label: "IPO Dashboard", href: "/ipo" },
     ],
   },
   {

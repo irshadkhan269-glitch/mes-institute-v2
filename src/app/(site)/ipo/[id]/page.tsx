@@ -3,12 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, FileText } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { IpoAlertsProvider, IpoReminderButton } from "@/components/public/ipo/IpoAlerts";
 import { IpoDisclaimer } from "@/components/public/ipo/ipo-ui";
 import * as upstox from "@/lib/integrations/ipo/upstox";
 import { findIpo } from "@/lib/ipo/board";
 import {
-  canRemind,
   ipoDate,
   ipoWeekday,
   issueSizeLabel,
@@ -85,7 +83,7 @@ export default async function IpoDetailPage(props: PageProps<"/ipo/[id]">) {
     : [];
 
   return (
-    <IpoAlertsProvider>
+    <>
       <section className="relative overflow-hidden border-b border-line bg-bg pb-14 pt-36 md:pb-20 md:pt-44">
         <div aria-hidden className="grid-lines pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_70%)]" />
         <div className="container-x relative">
@@ -100,14 +98,6 @@ export default async function IpoDetailPage(props: PageProps<"/ipo/[id]">) {
           <h1 className="display-2 mt-5 max-w-4xl">{ipo.name}</h1>
           <p className="mono mt-3 text-[12.5px] text-muted">{[ipo.symbol, ipo.isin, ipo.industry].filter(Boolean).join(" · ")}</p>
           {note && <p className="mt-5 text-[15px] font-medium text-brand">{note}</p>}
-          {canRemind(ipo, today) && (
-            <div className="mt-7">
-              <IpoReminderButton ipoId={ipo.id} ipoName={ipo.name} size="md" />
-              <p className="mt-2 text-[12.5px] text-muted">
-                {ipo.status === "open" ? "Get an email on the last bidding day." : "Get an email the morning it opens and on its last bidding day."}
-              </p>
-            </div>
-          )}
         </div>
       </section>
 
@@ -214,6 +204,6 @@ export default async function IpoDetailPage(props: PageProps<"/ipo/[id]">) {
           <IpoDisclaimer fetchedAt={new Date().toISOString()} />
         </div>
       </section>
-    </IpoAlertsProvider>
+    </>
   );
 }

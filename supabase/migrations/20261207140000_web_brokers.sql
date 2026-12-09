@@ -4,6 +4,7 @@
 --   • broker_facts  — charges and facilities, one row per fact, each with its source and a verified flag
 --   • broker_taps   — one row every time a signed-in visitor taps "Open Demat"; staff call and set the status
 --   • broker_finder_runs — one row per finished Broker Finder quiz (answers and the shortlist shown)
+--   • broker_reviews — visitor reviews of a broker, public only after staff approval
 -- Additive only: no existing table, column, policy or function is changed.
 -- A tap is NOT proof that an account was opened. Status is set by staff after they confirm with the person
 -- or with the broker's own partner report.
@@ -161,6 +162,47 @@ create policy "save own finder run" on public.broker_finder_runs for insert to a
   );
 create policy "read own or all finder runs" on public.broker_finder_runs for select to authenticated
   using (user_id = (select auth.uid()) or (select private.has_permission('broker_taps.manage')));
+
+-- Visitor reviews of a broker. A review is shown on the site only after staff set status = 'approved'.
+create table public.broker_reviews (
+  id uuid primary key default gen_random_uuid(),
+  broker_id uuid not null references public.brokers (id) on delete cascade,
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  rating smallint not null check (rating between 1 and 5),
+  display_name text not null check (char_length(display_name) between 2 and 60),
+  body text not null check (char_length(body) between 20 and 1500),
+  status text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
+  reviewed_by uuid references public.profiles (id) on delete set null,
+  reviewed_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index broker_reviews_broker_idx on public.broker_reviews (broker_id, status, created_at desc);
+create index broker_reviews_user_idx on public.broker_reviews (user_id, created_at desc);
+create trigger broker_reviews_touch before update on public.broker_reviews for each row execute function public.touch_updated_at();
+create trigger audit_broker_reviews after update or delete on public.broker_reviews for each row execute function private.audit_row();
+
+alter table public.broker_reviews enable row level security;
+revoke all on public.broker_reviews from anon, authenticated;
+-- The public never reads who wrote a review (user_id), only the name they chose to show.
+grant select (id, broker_id, rating, display_name, body, status, created_at) on public.broker_reviews to anon, authenticated;
+grant select (user_id, reviewed_by, reviewed_at, updated_at) on public.broker_reviews to authenticated;
+grant insert (broker_id, rating, display_name, body) on public.broker_reviews to authenticated;
+grant update (status, reviewed_by, reviewed_at) on public.broker_reviews to authenticated;
+grant delete on public.broker_reviews to authenticated;
+
+create policy "read approved reviews" on public.broker_reviews for select to anon, authenticated
+  using (status = 'approved' or user_id = (select auth.uid()) or (select private.has_permission('brokers.manage')));
+create policy "write own review" on public.broker_reviews for insert to authenticated
+  with check (
+    user_id = (select auth.uid())
+    and (select count(*) from public.broker_reviews r
+         where r.user_id = (select auth.uid()) and r.created_at > now() - interval '1 day') < 5
+  );
+create policy "staff moderate reviews" on public.broker_reviews for update to authenticated
+  using ((select private.has_permission('brokers.manage'))) with check ((select private.has_permission('brokers.manage')));
+create policy "staff delete reviews" on public.broker_reviews for delete to authenticated
+  using ((select private.has_permission('brokers.manage')));
 
 -- ─── Seed: the four launch brokers ─────────────────────────────────────────
 -- Links are the brokers' official sites until the MES partner links are supplied.

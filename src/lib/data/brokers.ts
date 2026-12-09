@@ -2,6 +2,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { isPrimarySite } from "@/lib/env";
 import { asTraitValue, TRAIT_KEYS, TRAIT_VALUE_LABEL, TRAITS, type FinderBroker, type TraitKey, type TraitValue } from "@/lib/brokers/finder";
+import type { CompareData } from "@/lib/brokers/compare";
 import { createPublicClient } from "@/lib/supabase/server";
 
 export type BrokerFactCategory = "charges" | "facilities" | "traits";
@@ -123,6 +124,59 @@ export function comparisonRows(brokers: Broker[], category: BrokerFactCategory) 
   return [...seen.values()]
     .sort((a, b) => a.sort_order - b.sort_order)
     .map((row) => ({ ...row, cells: brokers.map((b) => b.facts.find((f) => f.category === category && f.key === row.key) ?? null) }));
+}
+
+/** Everything the comparison tools need, as plain data for client components. */
+export function toCompareData(brokers: Broker[], categories: BrokerFactCategory[] = ["charges", "facilities", "traits"]): CompareData {
+  const groups = categories.map((category) => ({ category, rows: comparisonRows(brokers, category) }));
+  return {
+    columns: groups.flatMap((g) => g.rows.map((row) => ({ id: `${g.category}:${row.key}`, label: row.label, group: FACT_CATEGORY_LABEL[g.category] }))),
+    brokers: brokers.map((b, i) => ({
+      slug: b.slug,
+      name: b.name,
+      tagline: b.tagline,
+      logo_url: b.logo_url,
+      cells: Object.fromEntries(
+        groups.flatMap((g) =>
+          g.rows.flatMap((row) => {
+            const fact = row.cells[i];
+            return fact ? [[`${g.category}:${row.key}`, displayValue(fact)] as const] : [];
+          }),
+        ),
+      ),
+    })),
+  };
+}
+
+/** Features the broker offers and does not offer, limited to what may be shown (confirmed, or drafts on previews). */
+export function brokerProsCons(broker: Broker): { offers: string[]; lacks: string[] } {
+  const usable = showDraftFigures();
+  const shown = broker.facts.filter((f) => f.category === "traits" && (f.verified || usable));
+  return {
+    offers: shown.filter((f) => asTraitValue(f.value) === "yes").map((f) => f.label),
+    lacks: shown.filter((f) => asTraitValue(f.value) === "no").map((f) => f.label),
+  };
+}
+
+export type BrokerReview = { id: string; rating: number; body: string; display_name: string; created_at: string };
+
+/** Reviews the MES team has approved, newest first. Empty until the reviews table exists. */
+export async function listBrokerReviews(brokerId: string | null): Promise<BrokerReview[]> {
+  if (!brokerId) return [];
+  try {
+    const { data, error } = await db()
+      .from("broker_reviews")
+      .select("id, rating, body, display_name, created_at")
+      .eq("broker_id", brokerId)
+      .eq("status", "approved")
+      .order("created_at", { ascending: false })
+      .limit(50);
+    if (error) throw new Error(error.message);
+    return (data ?? []) as BrokerReview[];
+  } catch (e) {
+    console.warn("[brokers] reviews not loaded:", e instanceof Error ? e.message : e);
+    return [];
+  }
 }
 
 // ─── Draft list used before the database tables exist (same content as the migration seed) ───

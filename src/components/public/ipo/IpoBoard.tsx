@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import { ArrowUpRight, CalendarDays, Factory, IndianRupee, Layers } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Factory, IndianRupee, Layers, Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { canRemind, ipoDate, issueSizeLabel, issueTypeLabel, priceBandLabel, STATUS_LABEL, subscriptionLabel, timingNote } from "@/lib/ipo/format";
+import { ipoDate, issueSizeLabel, issueTypeLabel, priceBandLabel, STATUS_LABEL, subscriptionLabel, timingNote } from "@/lib/ipo/format";
 import type { Ipo, IpoBoard as Board, IpoStatus } from "@/lib/ipo/types";
 import { cn } from "@/lib/utils";
-import { IpoReminderButton } from "./IpoAlerts";
 
 const TABS: { key: IpoStatus; label: string; empty: string }[] = [
   { key: "open", label: "Open now", empty: "No IPO is open for bidding right now." },
@@ -26,7 +25,10 @@ export function IpoBoard({ board, today }: { board: Board; today: string }) {
   const [tab, setTab] = useState<IpoStatus>(board.open.length ? "open" : board.upcoming.length ? "upcoming" : "open");
   const [segment, setSegment] = useState<Segment>("all");
   const baseId = useId();
-  const filter = (list: Ipo[]) => (segment === "all" ? list : list.filter((i) => i.issueType === segment));
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
+  const filter = (list: Ipo[]) =>
+    list.filter((i) => (segment === "all" || i.issueType === segment) && (!q || `${i.name} ${i.symbol ?? ""} ${i.industry ?? ""}`.toLowerCase().includes(q)));
 
   const onKey = (e: React.KeyboardEvent, i: number) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
@@ -44,6 +46,20 @@ export function IpoBoard({ board, today }: { board: Board; today: string }) {
 
   return (
     <div>
+      <div className="relative mb-5 max-w-xl">
+        <label htmlFor={`${baseId}-search`} className="sr-only">
+          Search IPOs
+        </label>
+        <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
+        <input
+          id={`${baseId}-search`}
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search by company, symbol or industry"
+          className="h-12 w-full rounded-xl border border-line-strong bg-card pl-11 pr-4 text-[15px] text-fg outline-none transition-colors placeholder:text-muted/70 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/25"
+        />
+      </div>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div role="tablist" aria-label="IPO status" className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1">
           {TABS.map((t, i) => {
@@ -94,9 +110,11 @@ export function IpoBoard({ board, today }: { board: Board; today: string }) {
           <div className="panel p-6 text-[14.5px] text-muted md:p-8">
             {undated.length > 0
               ? "No upcoming IPO has announced its bidding dates yet."
-              : segment === "all"
-                ? current.empty
-                : `No ${segment === "sme" ? "SME" : "mainboard"} IPOs in this list.`}
+              : q
+                ? "No IPO in this list matches your search."
+                : segment === "all"
+                  ? current.empty
+                  : `No ${segment === "sme" ? "SME" : "mainboard"} IPOs in this list.`}
           </div>
         ) : (
           <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -112,7 +130,7 @@ export function IpoBoard({ board, today }: { board: Board; today: string }) {
               Dates not announced yet <span className="mono text-[12px] text-muted">{undated.length}</span>
             </h3>
             <p className="mt-1.5 max-w-2xl text-[13.5px] leading-relaxed text-muted">
-              Upcoming IPOs with no bidding dates or price band yet. Set a reminder to get an email the morning bidding opens.
+              Upcoming IPOs with no bidding dates or price band yet.
             </p>
             <ul className="mt-4 divide-y divide-line rounded-2xl border border-line">
               {undated.map((ipo) => (
@@ -123,7 +141,6 @@ export function IpoBoard({ board, today }: { board: Board; today: string }) {
                     </Link>
                     <p className="mono mt-0.5 text-[11.5px] text-muted">{[issueTypeLabel(ipo.issueType), ipo.industry].filter(Boolean).join(" · ")}</p>
                   </div>
-                  <IpoReminderButton ipoId={ipo.id} ipoName={ipo.name} />
                 </li>
               ))}
             </ul>
@@ -203,7 +220,6 @@ function IpoCard({ ipo, today }: { ipo: Ipo; today: string }) {
         >
           Details <ArrowUpRight className="size-3.5" aria-hidden />
         </Link>
-        {canRemind(ipo, today) && <IpoReminderButton ipoId={ipo.id} ipoName={ipo.name} />}
       </div>
     </li>
   );

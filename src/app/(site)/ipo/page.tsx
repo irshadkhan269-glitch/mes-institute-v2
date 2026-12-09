@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero, SectionHeading } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
-import { IpoAlertPanel, IpoAlertsProvider } from "@/components/public/ipo/IpoAlerts";
 import { IpoBoard } from "@/components/public/ipo/IpoBoard";
 import { IpoDisclaimer, IpoUnavailable } from "@/components/public/ipo/ipo-ui";
 import { getIpoBoard } from "@/lib/ipo/board";
@@ -11,8 +10,8 @@ import { istToday } from "@/lib/ipo/format";
 export const revalidate = 600;
 
 export const metadata: Metadata = {
-  title: "IPO Alerts",
-  description: "Open, upcoming and recently listed IPOs on NSE and BSE with price band, lot size and key dates, plus free email alerts when an IPO opens.",
+  title: "IPO Dashboard",
+  description: "Open, upcoming, closed and listed IPOs on NSE and BSE with price band, issue size, bidding dates and subscription. Search by name and filter Mainboard or SME.",
 };
 
 const TERMS = [
@@ -27,22 +26,21 @@ export default async function IpoPage() {
   const today = istToday();
 
   return (
-    <IpoAlertsProvider>
+    <>
       <PageHero
-        eyebrow="IPO Alerts"
+        eyebrow="IPO Dashboard"
         title={
           <>
             Every IPO date, <span className="text-muted">in one place.</span>
           </>
         }
-        lede="Open, upcoming and recently listed IPOs on NSE and BSE: price band, issue size, bidding dates and subscription. Turn on alerts and we'll email you the morning an IPO opens."
+        lede="Open, upcoming, closed and listed IPOs on NSE and BSE: price band, issue size, bidding dates and subscription. Search by name or filter Mainboard and SME."
       />
 
-      <section className="bg-bg-deep py-14 md:py-20" aria-label="IPO alerts and list">
+      <section className="bg-bg-deep py-14 md:py-20" aria-label="IPO list">
         <div className="container-x space-y-12">
-          <IpoAlertPanel />
           <div>
-            <SectionHeading eyebrow="IPO calendar" title="Open, upcoming and recent IPOs" />
+            <SectionHeading eyebrow="IPO calendar" title="Open, upcoming, closed and listed IPOs" />
             <div className="mt-8">{ok ? <IpoBoard board={board} today={today} /> : <IpoUnavailable />}</div>
           </div>
           <IpoDisclaimer fetchedAt={ok ? fetchedAt : undefined} />
@@ -67,6 +65,6 @@ export default async function IpoPage() {
           </Reveal>
         </div>
       </section>
-    </IpoAlertsProvider>
+    </>
   );
 }
