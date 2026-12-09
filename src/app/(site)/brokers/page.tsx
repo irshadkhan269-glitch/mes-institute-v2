@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Scale } from "lucide-react";
+import { ArrowRight, Compass, Scale } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { BrokerDisclosure, BrokerLogo, FactValue, LoginNote, OpenDematButton } from "@/components/public/brokers/broker-ui";
@@ -36,6 +36,13 @@ export default async function BrokersPage() {
           <Scale className="size-4" aria-hidden />
           Compare all brokers
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+        </Link>
+        <Link
+          href="/brokers/finder"
+          className="ml-0 mt-3 inline-flex h-12 items-center gap-2 rounded-full border border-line-strong bg-card px-6 text-[15px] text-fg transition-colors hover:border-accent/60 sm:ml-3 sm:mt-0"
+        >
+          <Compass className="size-4 text-brand" aria-hidden />
+          Not sure? Try the Broker Finder
         </Link>
       </PageHero>
 

@@ -8,7 +8,7 @@ import { FACT_CATEGORY_LABEL, getBroker, type BrokerFactCategory } from "@/lib/d
 
 export const revalidate = 300;
 
-const CATEGORIES: BrokerFactCategory[] = ["charges", "facilities"];
+const CATEGORIES: BrokerFactCategory[] = ["charges", "facilities", "traits"];
 
 export async function generateMetadata({ params }: PageProps<"/brokers/[slug]">): Promise<Metadata> {
   const broker = await getBroker((await params).slug);

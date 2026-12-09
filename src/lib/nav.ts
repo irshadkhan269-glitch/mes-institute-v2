@@ -1,7 +1,7 @@
 export type NavLink = { label: string; href: string; description?: string };
 export type NavItem = NavLink & { children?: NavLink[] };
 
-/** Main navigation: Home · Courses · Trading Lab · IPO Alerts · Resources · About · Student Login */
+/** Main navigation: Home · Courses · Trading Lab · Brokers · About (with Resources) · Student Login */
 export const MAIN_NAV: NavItem[] = [
   { label: "Home", href: "/" },
   {
@@ -24,21 +24,12 @@ export const MAIN_NAV: NavItem[] = [
     ],
   },
   {
-    label: "Broker Comparison",
+    label: "Brokers",
     href: "/brokers",
     children: [
       { label: "All Brokers", href: "/brokers", description: "The brokers MES Institute works with, and how to open a demat account" },
       { label: "Compare Brokers", href: "/brokers/compare", description: "Charges and facilities side by side" },
-    ],
-  },
-  { label: "IPO Alerts", href: "/ipo" },
-  {
-    label: "Resources",
-    href: "/resources",
-    children: [
-      { label: "Learning Resources & Blog", href: "/resources", description: "Plain-language explainers on market concepts" },
-      { label: "Student Stories & Reviews", href: "/stories", description: "Verified experiences from MES learners" },
-      { label: "FAQs & Help Center", href: "/help", description: "Answers about courses, access and support" },
+      { label: "Broker Finder", href: "/brokers/finder", description: "Ten questions to shortlist the broker that fits you" },
     ],
   },
   {
@@ -46,6 +37,9 @@ export const MAIN_NAV: NavItem[] = [
     href: "/about",
     children: [
       { label: "About MES Institute", href: "/about", description: "How and why we teach" },
+      { label: "Learning Resources & Blog", href: "/resources", description: "Plain-language explainers on market concepts" },
+      { label: "Student Stories & Reviews", href: "/stories", description: "Verified experiences from MES learners" },
+      { label: "FAQs & Help Center", href: "/help", description: "Answers about courses, access and support" },
       { label: "Contact & Enquiry", href: "/contact", description: "Talk to our admissions team" },
       { label: "Legal & Policies", href: "/legal", description: "Terms, privacy, refunds and disclaimers" },
     ],
@@ -64,7 +58,7 @@ export const FOOTER_NAV: { title: string; links: NavLink[] }[] = [
       { label: "TradeQuest", href: "/trading-lab/tradequest" },
       { label: "Chart Pattern Library", href: "/chart-patterns" },
       { label: "Broker Comparison", href: "/brokers" },
-      { label: "IPO Alerts", href: "/ipo" },
+      { label: "Broker Finder", href: "/brokers/finder" },
     ],
   },
   {

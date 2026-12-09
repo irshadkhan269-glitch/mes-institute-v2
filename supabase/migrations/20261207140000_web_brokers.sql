@@ -3,6 +3,7 @@
 --   • brokers       — one row per broker shown on /brokers (name, links, disclosure, publish state)
 --   • broker_facts  — charges and facilities, one row per fact, each with its source and a verified flag
 --   • broker_taps   — one row every time a signed-in visitor taps "Open Demat"; staff call and set the status
+--   • broker_finder_runs — one row per finished Broker Finder quiz (answers and the shortlist shown)
 -- Additive only: no existing table, column, policy or function is changed.
 -- A tap is NOT proof that an account was opened. Status is set by staff after they confirm with the person
 -- or with the broker's own partner report.
@@ -43,7 +44,8 @@ create index brokers_verified_by_idx on public.brokers (verified_by);
 create table public.broker_facts (
   id uuid primary key default gen_random_uuid(),
   broker_id uuid not null references public.brokers (id) on delete cascade,
-  category text not null check (category in ('charges', 'facilities')),
+  -- traits = features used by the Broker Finder; value is yes / partial / no / unknown.
+  category text not null check (category in ('charges', 'facilities', 'traits')),
   key text not null check (key ~ '^[a-z0-9][a-z0-9_]{1,59}$'),
   label text not null check (char_length(label) between 1 and 80),
   value text not null check (char_length(value) between 1 and 300),
@@ -136,6 +138,30 @@ create policy "update assigned or managed broker taps" on public.broker_taps for
   using (assigned_to = (select auth.uid()) or (select private.has_permission('broker_taps.manage')))
   with check (assigned_to = (select auth.uid()) or (select private.has_permission('broker_taps.manage')));
 
+-- Broker Finder: a signed-in person's answers and the shortlist they were shown, for the MES team to follow up.
+create table public.broker_finder_runs (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  answers jsonb not null check (jsonb_typeof(answers) = 'object' and pg_column_size(answers) < 4000),
+  shortlist jsonb not null check (jsonb_typeof(shortlist) = 'array' and pg_column_size(shortlist) < 4000),
+  created_at timestamptz not null default now()
+);
+create index broker_finder_runs_user_id_idx on public.broker_finder_runs (user_id, created_at desc);
+
+alter table public.broker_finder_runs enable row level security;
+revoke all on public.broker_finder_runs from anon, authenticated;
+grant select on public.broker_finder_runs to authenticated;
+grant insert (answers, shortlist) on public.broker_finder_runs to authenticated;
+
+create policy "save own finder run" on public.broker_finder_runs for insert to authenticated
+  with check (
+    user_id = (select auth.uid())
+    and (select count(*) from public.broker_finder_runs r
+         where r.user_id = (select auth.uid()) and r.created_at > now() - interval '1 day') < 20
+  );
+create policy "read own or all finder runs" on public.broker_finder_runs for select to authenticated
+  using (user_id = (select auth.uid()) or (select private.has_permission('broker_taps.manage')));
+
 -- ─── Seed: the four launch brokers ─────────────────────────────────────────
 -- Links are the brokers' official sites until the MES partner links are supplied.
 -- Every fact is a DRAFT (verified = false) taken from the broker's own published pages on 7 Dec 2026;
@@ -176,5 +202,42 @@ from (values
   ('dhan', 'facilities', 'segments', 'What you can trade', 'Stocks, ETFs, F&O, commodities, currency, IPOs', 10, 'https://dhan.co/pricing'),
   ('lemonn', 'facilities', 'segments', 'What you can trade', 'Stocks, F&O, mutual funds, IPOs', 10, 'https://lemonn.co.in/')
 ) as f(slug, category, key, label, value, sort_order, source_url)
+join public.brokers b on b.slug = f.slug
+on conflict (broker_id, key) do nothing;
+
+-- Draft features for the Broker Finder (verified = false). Missing rows count as "unknown".
+insert into public.broker_facts (broker_id, category, key, label, value, sort_order, source_url)
+select b.id, 'traits', f.key, f.label, f.value, f.sort_order, f.source_url
+from (values
+  ('angel-one', 'delivery_free', 'Zero brokerage on equity delivery', 'no', 10, 'https://www.angelone.in/angel-one-brokerage-charges'),
+  ('angel-one', 'amc_free', 'No demat AMC', 'no', 20, 'https://www.angelone.in/pricing'),
+  ('angel-one', 'mutual_funds', 'Mutual funds', 'yes', 30, 'https://www.angelone.in/'),
+  ('angel-one', 'commodities', 'Commodity trading', 'yes', 40, 'https://www.angelone.in/pricing'),
+  ('angel-one', 'currency', 'Currency trading', 'yes', 50, 'https://www.angelone.in/pricing'),
+  ('angel-one', 'mtf', 'Margin Trading Facility (MTF)', 'yes', 60, 'https://www.angelone.in/pricing'),
+  ('angel-one', 'tradingview_charts', 'TradingView charts', 'yes', 70, 'https://www.angelone.in/tradingview'),
+  ('angel-one', 'api_access', 'Trading API for algo and automation', 'yes', 80, 'https://www.angelone.in/platform-and-tools'),
+  ('angel-one', 'research_advisory', 'Research and stock recommendations', 'yes', 90, 'https://www.angelone.in/products-and-services'),
+  ('upstox', 'delivery_free', 'Zero brokerage on equity delivery', 'no', 10, 'https://upstox.com/brokerage-charges/'),
+  ('upstox', 'amc_free', 'No demat AMC', 'partial', 20, 'https://upstox.com/brokerage-charges/'),
+  ('upstox', 'mutual_funds', 'Mutual funds', 'yes', 30, 'https://upstox.com/brokerage-charges/'),
+  ('upstox', 'commodities', 'Commodity trading', 'yes', 40, 'https://upstox.com/pricing'),
+  ('upstox', 'currency', 'Currency trading', 'yes', 50, 'https://upstox.com/pricing'),
+  ('upstox', 'mtf', 'Margin Trading Facility (MTF)', 'yes', 60, 'https://upstox.com/plus/'),
+  ('upstox', 'tradingview_charts', 'TradingView charts', 'yes', 70, 'https://upstox.com/tradingview-chart/'),
+  ('upstox', 'api_access', 'Trading API for algo and automation', 'yes', 80, 'https://upstox.com/plus/'),
+  ('dhan', 'delivery_free', 'Zero brokerage on equity delivery', 'yes', 10, 'https://dhan.co/pricing'),
+  ('dhan', 'amc_free', 'No demat AMC', 'yes', 20, 'https://dhan.co/calculators/brokerage-calculator/'),
+  ('dhan', 'mutual_funds', 'Mutual funds', 'yes', 30, 'https://dhan.co/trading-app/'),
+  ('dhan', 'commodities', 'Commodity trading', 'yes', 40, 'https://dhan.co/tradingview/'),
+  ('dhan', 'mtf', 'Margin Trading Facility (MTF)', 'yes', 60, 'https://dhan.co/ai-info/'),
+  ('dhan', 'tradingview_charts', 'TradingView charts', 'yes', 70, 'https://dhan.co/tradingview/'),
+  ('dhan', 'api_access', 'Trading API for algo and automation', 'yes', 80, 'https://www.chittorgarh.com/broker/dhan/trading_software_review/176/'),
+  ('lemonn', 'delivery_free', 'Zero brokerage on equity delivery', 'no', 10, 'https://lemonn.co.in/calculators/brokerage-calculator'),
+  ('lemonn', 'mutual_funds', 'Mutual funds', 'yes', 30, 'https://lemonn.co.in/stock-market-app-and-review'),
+  ('lemonn', 'mtf', 'Margin Trading Facility (MTF)', 'yes', 60, 'https://apps.apple.com/in/app/lemonn-trade-invest-in-stock/id6474676842'),
+  ('lemonn', 'tradingview_charts', 'TradingView charts', 'yes', 70, 'https://lemonn.co.in/tradingview'),
+  ('lemonn', 'research_advisory', 'Research and stock recommendations', 'yes', 90, 'https://lemonn.co.in/trading-app')
+) as f(slug, key, label, value, sort_order, source_url)
 join public.brokers b on b.slug = f.slug
 on conflict (broker_id, key) do nothing;

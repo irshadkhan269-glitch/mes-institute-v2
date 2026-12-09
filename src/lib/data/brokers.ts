@@ -1,9 +1,10 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { isPrimarySite } from "@/lib/env";
+import { asTraitValue, TRAIT_KEYS, TRAIT_VALUE_LABEL, TRAITS, type FinderBroker, type TraitKey, type TraitValue } from "@/lib/brokers/finder";
 import { createPublicClient } from "@/lib/supabase/server";
 
-export type BrokerFactCategory = "charges" | "facilities";
+export type BrokerFactCategory = "charges" | "facilities" | "traits";
 
 export type BrokerFact = {
   category: BrokerFactCategory;
@@ -35,6 +36,7 @@ export type Broker = {
 export const FACT_CATEGORY_LABEL: Record<BrokerFactCategory, string> = {
   charges: "Charges",
   facilities: "Facilities",
+  traits: "Features",
 };
 
 /** Shown wherever broker links appear. Wording to be confirmed by MES with each broker before launch. */
@@ -56,8 +58,24 @@ export function showDraftFigures(): boolean {
 }
 
 export function displayValue(fact: BrokerFact): { text: string; draft: boolean } {
-  if (fact.verified) return { text: fact.value, draft: false };
-  return showDraftFigures() ? { text: fact.value, draft: true } : { text: UNVERIFIED_VALUE, draft: false };
+  // Feature rows store yes / partial / no / unknown.
+  const text = fact.category === "traits" ? TRAIT_VALUE_LABEL[asTraitValue(fact.value)] : fact.value;
+  if (fact.verified) return { text, draft: false };
+  if (showDraftFigures()) return { text, draft: true };
+  return { text: fact.category === "traits" ? TRAIT_VALUE_LABEL.unknown : UNVERIFIED_VALUE, draft: false };
+}
+
+/** Broker data for the Broker Finder. A feature the MES team has not confirmed counts as "unknown" on the live site. */
+export function toFinderBroker(broker: Broker): FinderBroker {
+  const usable = showDraftFigures();
+  const traits = Object.fromEntries(
+    TRAIT_KEYS.map((key) => {
+      const fact = broker.facts.find((f) => f.category === "traits" && f.key === key);
+      const value: TraitValue = fact && (fact.verified || usable) ? asTraitValue(fact.value) : "unknown";
+      return [key, value];
+    }),
+  ) as Record<TraitKey, TraitValue>;
+  return { slug: broker.slug, name: broker.name, tagline: broker.tagline, logo_url: broker.logo_url, traits };
 }
 
 // The broker tables are newer than the generated database types, so they are read through an untyped client.
@@ -119,6 +137,14 @@ function broker(slug: string, name: string, tagline: string, official_url: strin
 
 const SEE_PAGE = "See the official pricing page";
 
+/** Draft feature list per broker (yes / partial / no / unknown), each with the page it was read from. */
+function traits(values: Partial<Record<TraitKey, [TraitValue, string]>>): BrokerFact[] {
+  return TRAIT_KEYS.map((key, i) => {
+    const [value, source] = values[key] ?? ["unknown", ""];
+    return { category: "traits", key, label: TRAITS[key], value, sort_order: (i + 1) * 10, source_url: source || null, verified: false };
+  });
+}
+
 /** Each broker's own site icon: a file in /public/brokers where MES has one, otherwise loaded from the broker's site. */
 const LOGO: Record<string, string> = {
   "angel-one": "/brokers/angel-one.png",
@@ -135,6 +161,17 @@ const FALLBACK_BROKERS: Broker[] = [
     fact("charges", "equity_intraday", "Equity intraday", "Lower of ₹20 or 0.1% per executed order (a minimum applies)", 40, "https://www.angelone.in/angel-one-brokerage-charges"),
     fact("charges", "fno", "Futures and options", "₹20 per executed order", 50, "https://www.angelone.in/pricing"),
     fact("facilities", "segments", "What you can trade", "Stocks, F&O, commodities, currency, mutual funds, IPOs", 10, "https://www.angelone.in/pricing"),
+    ...traits({
+      delivery_free: ["no", "https://www.angelone.in/angel-one-brokerage-charges"],
+      amc_free: ["no", "https://www.angelone.in/pricing"],
+      mutual_funds: ["yes", "https://www.angelone.in/"],
+      commodities: ["yes", "https://www.angelone.in/pricing"],
+      currency: ["yes", "https://www.angelone.in/pricing"],
+      mtf: ["yes", "https://www.angelone.in/pricing"],
+      tradingview_charts: ["yes", "https://www.angelone.in/tradingview"],
+      api_access: ["yes", "https://www.angelone.in/platform-and-tools"],
+      research_advisory: ["yes", "https://www.angelone.in/products-and-services"],
+    }),
   ]),
   broker("upstox", "Upstox", "Discount broker with a flat fee per order", "https://upstox.com/", "https://upstox.com/brokerage-charges/", 20, [
     fact("charges", "account_opening", "Account opening", "₹0", 10, "https://upstox.com/brokerage-charges/"),
@@ -143,6 +180,16 @@ const FALLBACK_BROKERS: Broker[] = [
     fact("charges", "equity_intraday", "Equity intraday", "Up to ₹20 per order", 40, "https://upstox.com/brokerage-charges/"),
     fact("charges", "fno", "Futures and options", "Up to ₹20 per order", 50, "https://upstox.com/brokerage-charges/"),
     fact("facilities", "segments", "What you can trade", "Stocks, F&O, commodities, currency, mutual funds, IPOs", 10, "https://upstox.com/brokerage-charges/"),
+    ...traits({
+      delivery_free: ["no", "https://upstox.com/brokerage-charges/"],
+      amc_free: ["partial", "https://upstox.com/brokerage-charges/"],
+      mutual_funds: ["yes", "https://upstox.com/brokerage-charges/"],
+      commodities: ["yes", "https://upstox.com/pricing"],
+      currency: ["yes", "https://upstox.com/pricing"],
+      mtf: ["yes", "https://upstox.com/plus/"],
+      tradingview_charts: ["yes", "https://upstox.com/tradingview-chart/"],
+      api_access: ["yes", "https://upstox.com/plus/"],
+    }),
   ]),
   broker("dhan", "Dhan", "Online broker built for active traders and long-term investors", "https://dhan.co/", "https://dhan.co/pricing", 30, [
     fact("charges", "account_opening", "Account opening", "₹0", 10, "https://dhan.co/calculators/brokerage-calculator/"),
@@ -151,6 +198,15 @@ const FALLBACK_BROKERS: Broker[] = [
     fact("charges", "equity_intraday", "Equity intraday", SEE_PAGE, 40, "https://dhan.co/pricing"),
     fact("charges", "fno", "Futures and options", "Options: flat ₹20 per executed order. Futures: see the official pricing page", 50, "https://dhan.co/pricing"),
     fact("facilities", "segments", "What you can trade", "Stocks, ETFs, F&O, commodities, currency, IPOs", 10, "https://dhan.co/pricing"),
+    ...traits({
+      delivery_free: ["yes", "https://dhan.co/pricing"],
+      amc_free: ["yes", "https://dhan.co/calculators/brokerage-calculator/"],
+      mutual_funds: ["yes", "https://dhan.co/trading-app/"],
+      commodities: ["yes", "https://dhan.co/tradingview/"],
+      mtf: ["yes", "https://dhan.co/ai-info/"],
+      tradingview_charts: ["yes", "https://dhan.co/tradingview/"],
+      api_access: ["yes", "https://www.chittorgarh.com/broker/dhan/trading_software_review/176/"],
+    }),
   ]),
   broker("lemonn", "Lemonn", "Stocks, mutual funds, IPOs and F&O in one app", "https://lemonn.co.in/", "https://lemonn.co.in/calculators/brokerage-calculator", 40, [
     fact("charges", "account_opening", "Account opening", "₹0", 10, "https://lemonn.co.in/"),
@@ -159,5 +215,12 @@ const FALLBACK_BROKERS: Broker[] = [
     fact("charges", "equity_intraday", "Equity intraday", "₹20 per executed order", 40, "https://lemonn.co.in/calculators/brokerage-calculator"),
     fact("charges", "fno", "Futures and options", "₹20 per executed order", 50, "https://lemonn.co.in/calculators/brokerage-calculator"),
     fact("facilities", "segments", "What you can trade", "Stocks, F&O, mutual funds, IPOs", 10, "https://lemonn.co.in/"),
+    ...traits({
+      delivery_free: ["no", "https://lemonn.co.in/calculators/brokerage-calculator"],
+      mutual_funds: ["yes", "https://lemonn.co.in/stock-market-app-and-review"],
+      mtf: ["yes", "https://apps.apple.com/in/app/lemonn-trade-invest-in-stock/id6474676842"],
+      tradingview_charts: ["yes", "https://lemonn.co.in/tradingview"],
+      research_advisory: ["yes", "https://lemonn.co.in/trading-app"],
+    }),
   ]),
 ];
