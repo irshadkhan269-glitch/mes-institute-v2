@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export function CalculatorPage({ info, children }: { info: CalculatorInfo; children: React.ReactNode }) {
   return (
     <>
-      <PageHero eyebrow="Calculators" title={info.title} lede={info.lede} />
+      <PageHero keepTitle eyebrow="Calculators" title={info.title} lede={info.lede} />
       <section aria-label={info.title} className="bg-bg py-10 md:py-14">
         <div className="container-x">
           <nav aria-label="Calculators" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2">

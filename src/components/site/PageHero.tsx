@@ -1,31 +1,39 @@
 import { cn } from "@/lib/utils";
 
-/** Inner-page hero: eyebrow, display title, lede. Sits under the floating nav. */
+/**
+ * Top of an inner page. The large eyebrow / headline / lede block is no longer shown: the page starts straight
+ * with its content under the floating menu. The headline stays in the page for screen readers and search engines.
+ * Pass `keepTitle` on pages whose title names the thing itself (a broker, a calculator) to show it in a smaller size.
+ * Any children (buttons, notes) are still shown.
+ */
 export function PageHero({
   eyebrow,
   title,
   lede,
   children,
   className,
+  keepTitle = false,
 }: {
   eyebrow: string;
   title: React.ReactNode;
   lede?: React.ReactNode;
   children?: React.ReactNode;
   className?: string;
+  keepTitle?: boolean;
 }) {
+  const visible = keepTitle || Boolean(children);
   return (
-    <section className={cn("relative overflow-hidden border-b border-line bg-bg pb-16 pt-36 md:pb-24 md:pt-44", className)}>
-      <div aria-hidden className="grid-lines pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_70%)]" />
-      <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-accent/[0.07] blur-3xl" />
+    <section className={cn("relative bg-bg", visible ? "border-b border-line pb-8 pt-28 md:pb-10 md:pt-32" : "pt-16 md:pt-20", className)}>
       <div className="container-x relative">
-        <p className="eyebrow flex items-center gap-2">
-          <span className="size-1.5 rounded-full bg-accent" aria-hidden />
-          {eyebrow}
-        </p>
-        <h1 className="display-2 mt-5 max-w-4xl">{title}</h1>
-        {lede && <p className="lede mt-6 max-w-2xl">{lede}</p>}
-        {children && <div className="mt-9">{children}</div>}
+        {keepTitle ? (
+          <h1 className="font-display text-[30px] leading-tight tracking-[-0.03em] text-fg md:text-[38px]">{title}</h1>
+        ) : (
+          <h1 className="sr-only">
+            {eyebrow}: {title}
+          </h1>
+        )}
+        {lede && <p className="sr-only">{lede}</p>}
+        {children && <div className={cn(keepTitle && "mt-6")}>{children}</div>}
       </div>
     </section>
   );

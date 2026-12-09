@@ -91,6 +91,7 @@ export default async function BrokerPage({ params }: PageProps<"/brokers/[slug]"
   return (
     <>
       <PageHero
+        keepTitle
         eyebrow="Broker Review"
         title={
           <span className="flex items-center gap-4 md:gap-5">
