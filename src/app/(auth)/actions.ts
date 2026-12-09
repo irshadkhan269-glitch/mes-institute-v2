@@ -8,6 +8,8 @@ import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { safeNext } from "@/lib/utils";
 import { getFeatureFlags } from "@/lib/data/catalogue";
 import {
+  emailOtpRequestSchema,
+  emailOtpVerifySchema,
   forgotSchema,
   loginSchema,
   otpRequestSchema,
@@ -134,6 +136,52 @@ export async function verifyOtpAction(input: unknown): Promise<ActionResult> {
   const { error } = await supabase.auth.verifyOtp({ phone: parsed.data.mobile, token: parsed.data.token, type: "sms" });
   if (error) return { ok: false, error: authMessage(error, "That code didn't work. Please try again.") };
   return { ok: true, redirectTo: await destinationFor(supabase, parsed.data.next) };
+}
+
+// ─── Email OTP: a one-time code sent to the email address ───
+
+/** Sign-in: emails a code to an existing account. Same reply whether or not the account exists. */
+export async function requestEmailOtpAction(input: unknown): Promise<ActionResult> {
+  const rl = await limited("email-otp", 4, 10 * 60_000);
+  if (!rl.ok) return { ok: false, error: `Too many code requests. Try again in ${Math.ceil(rl.retryAfter / 60)} min.` };
+  const parsed = emailOtpRequestSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "Enter a valid email address.", fieldErrors: fieldErrors(parsed.error.issues) };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithOtp({ email: parsed.data.email, options: { shouldCreateUser: false } });
+  if (error) {
+    console.error("[auth] email code not sent", { status: error.status, code: error.code, message: error.message });
+    if (error.status === 429 || (error.code ?? "").includes("rate_limit")) return { ok: false, error: "Please wait a minute before asking for another code." };
+  }
+  return { ok: true, state: "otp_sent", message: parsed.data.email };
+}
+
+/** Checks the emailed code. Used for sign-in and for confirming a new account. */
+export async function verifyEmailOtpAction(input: unknown): Promise<ActionResult> {
+  const rl = await limited("email-otp-verify", 8, 10 * 60_000);
+  if (!rl.ok) return { ok: false, error: `Too many attempts. Try again in ${Math.ceil(rl.retryAfter / 60)} min.` };
+  const parsed = emailOtpVerifySchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "Please check the code.", fieldErrors: fieldErrors(parsed.error.issues) };
+  const { email, token, next } = parsed.data;
+  const supabase = await createClient();
+  let { error } = await supabase.auth.verifyOtp({ email, token, type: "email" });
+  // A brand-new account's code is a sign-up confirmation on some Supabase versions.
+  if (error) ({ error } = await supabase.auth.verifyOtp({ email, token, type: "signup" }));
+  if (error) return { ok: false, error: authMessage(error, "That code didn't work. Check it and try again, or request a new one.") };
+  return { ok: true, redirectTo: await destinationFor(supabase, next) };
+}
+
+/** Sends the sign-up confirmation email (with its code) again. */
+export async function resendSignupCodeAction(input: unknown): Promise<ActionResult> {
+  const rl = await limited("signup-resend", 3, 10 * 60_000);
+  if (!rl.ok) return { ok: false, error: `Too many requests. Try again in ${Math.ceil(rl.retryAfter / 60)} min.` };
+  const parsed = emailOtpRequestSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "Enter a valid email address." };
+  const { error } = await createEmailLinkClient().auth.resend({ type: "signup", email: parsed.data.email });
+  if (error) {
+    console.error("[auth] sign-up code not resent", { status: error.status, code: error.code, message: error.message });
+    if (error.status === 429 || (error.code ?? "").includes("rate_limit")) return { ok: false, error: "Please wait a minute before asking for another code." };
+  }
+  return { ok: true, state: "otp_sent", message: parsed.data.email };
 }
 
 export async function forgotPasswordAction(input: unknown): Promise<ActionResult> {

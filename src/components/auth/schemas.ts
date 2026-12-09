@@ -41,6 +41,11 @@ export const otpVerifySchema = z.object({
   next: z.string().max(300).optional(),
 });
 
+/** Code emailed by Supabase (six digits by default; up to eight if the project setting is raised). */
+export const emailCodeSchema = z.string().trim().regex(/^\d{6,8}$/, "Enter the code from the email");
+export const emailOtpRequestSchema = z.object({ email: emailSchema });
+export const emailOtpVerifySchema = z.object({ email: emailSchema, token: emailCodeSchema, next: z.string().max(300).optional() });
+
 export const forgotSchema = z.object({ email: emailSchema });
 export const resetSchema = z
   .object({ password: passwordSchema, confirm: z.string() })

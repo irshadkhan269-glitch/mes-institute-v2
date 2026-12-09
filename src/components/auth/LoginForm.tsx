@@ -11,21 +11,23 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Field } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { loginAction, requestOtpAction, verifyOtpAction } from "@/app/(auth)/actions";
+import { loginAction, requestEmailOtpAction, requestOtpAction, verifyEmailOtpAction, verifyOtpAction } from "@/app/(auth)/actions";
 import { loginSchema } from "./schemas";
 import { FormError } from "./AuthCard";
 
-type Tab = "email" | "otp";
+type Tab = "email" | "email-otp" | "otp";
 
 export function LoginForm({ next, otpEnabled, notice }: { next?: string; otpEnabled: boolean; notice?: string | null }) {
   const [tab, setTab] = useState<Tab>("email");
   return (
     <div>
-      <div role="tablist" aria-label="Sign-in method" className="mb-7 grid grid-cols-2 rounded-full border border-line-strong p-1">
+      <div role="tablist" aria-label="Sign-in method" className={cn("mb-7 grid rounded-full border border-line-strong p-1", otpEnabled ? "grid-cols-3" : "grid-cols-2")}>
         {(
           [
-            ["email", "Email"],
-            ["otp", "Mobile OTP"],
+            ["email", "Password"],
+            ["email-otp", "Email OTP"],
+            // Mobile OTP appears only once SMS sending is switched on.
+            ...(otpEnabled ? ([["otp", "Mobile OTP"]] as const) : []),
           ] as const
         ).map(([key, label]) => (
           <button
@@ -47,7 +49,7 @@ export function LoginForm({ next, otpEnabled, notice }: { next?: string; otpEnab
       </div>
       {notice && <div className="mb-5"><FormError message={notice} /></div>}
       <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
-        {tab === "email" ? <EmailLogin next={next} /> : <OtpLogin next={next} enabled={otpEnabled} />}
+        {tab === "email" ? <EmailLogin next={next} /> : tab === "email-otp" ? <EmailOtpLogin next={next} /> : <OtpLogin next={next} enabled={otpEnabled} />}
       </div>
     </div>
   );
@@ -94,6 +96,88 @@ function EmailLogin({ next }: { next?: string }) {
       </div>
       <Button type="submit" size="lg" className="w-full" disabled={pending}>
         {pending && <Loader2 className="size-4 animate-spin" aria-hidden />} Sign in
+      </Button>
+      <p className="text-center text-[13.5px] text-muted">
+        New to MES Institute?{" "}
+        <Link href={next ? `/register?next=${encodeURIComponent(next)}` : "/register"} className="text-fg underline-offset-4 hover:text-brand hover:underline">
+          Create a free account
+        </Link>
+      </p>
+    </form>
+  );
+}
+
+const otpEmailSchema = z.object({ email: z.email("Enter a valid email address") });
+const emailCodeSchema = z.object({ token: z.string().trim().regex(/^\d{6,8}$/, "Enter the code from the email") });
+
+/** Sign in with a one-time code sent to the email address. No password needed. */
+function EmailOtpLogin({ next }: { next?: string }) {
+  const router = useRouter();
+  const [pending, start] = useTransition();
+  const [error, setError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
+  const [sentTo, setSentTo] = useState<string | null>(null);
+  const emailForm = useForm<z.input<typeof otpEmailSchema>>({ resolver: zodResolver(otpEmailSchema), defaultValues: { email: "" } });
+  const codeForm = useForm<z.input<typeof emailCodeSchema>>({ resolver: zodResolver(emailCodeSchema), defaultValues: { token: "" } });
+
+  const send = (email: string, again = false) => {
+    setError(null);
+    setInfo(null);
+    start(async () => {
+      const res = await requestEmailOtpAction({ email });
+      if (!res.ok) {
+        setError(res.error);
+        return;
+      }
+      setSentTo(email);
+      if (again) setInfo("We sent a new code.");
+    });
+  };
+
+  const verify = codeForm.handleSubmit((values) => {
+    setError(null);
+    setInfo(null);
+    start(async () => {
+      const res = await verifyEmailOtpAction({ email: sentTo, token: values.token, next });
+      if (!res.ok) {
+        setError(res.error);
+        return;
+      }
+      router.replace(res.redirectTo ?? "/academy");
+      router.refresh();
+    });
+  });
+
+  return sentTo ? (
+    <form onSubmit={verify} noValidate className="space-y-5">
+      <FormError message={error} />
+      <p className="text-[14px] leading-relaxed text-muted">
+        If <span className="text-fg">{sentTo}</span> has an MES account, we have emailed it a one-time code. Check spam if you don&apos;t see it.
+      </p>
+      {info && <p role="status" className="text-[13.5px] text-brand">{info}</p>}
+      <Field id="email-otp-token" label="Code from the email" error={codeForm.formState.errors.token?.message}>
+        <Input id="email-otp-token" inputMode="numeric" autoComplete="one-time-code" maxLength={8} className="mono tracking-[0.4em]" aria-invalid={!!codeForm.formState.errors.token} {...codeForm.register("token")} />
+      </Field>
+      <Button type="submit" size="lg" className="w-full" disabled={pending}>
+        {pending && <Loader2 className="size-4 animate-spin" aria-hidden />} Verify &amp; sign in
+      </Button>
+      <div className="flex items-center justify-between text-[13px] text-muted">
+        <button type="button" onClick={() => send(sentTo, true)} disabled={pending} className="hover:text-fg disabled:opacity-50">
+          Send a new code
+        </button>
+        <button type="button" onClick={() => { setSentTo(null); setError(null); setInfo(null); }} className="hover:text-fg">
+          Use a different email
+        </button>
+      </div>
+    </form>
+  ) : (
+    <form onSubmit={emailForm.handleSubmit((v) => send(v.email))} noValidate className="space-y-5">
+      <FormError message={error} />
+      <Field id="email-otp-email" label="Email" hint="We'll email you a one-time code. No password needed." error={emailForm.formState.errors.email?.message}>
+        <Input id="email-otp-email" type="email" autoComplete="email" inputMode="email" aria-invalid={!!emailForm.formState.errors.email} {...emailForm.register("email")} />
+      </Field>
+      <Button type="submit" size="lg" className="w-full" disabled={pending}>
+        {pending && <Loader2 className="size-4 animate-spin" aria-hidden />} Send code
       </Button>
       <p className="text-center text-[13.5px] text-muted">
         New to MES Institute?{" "}

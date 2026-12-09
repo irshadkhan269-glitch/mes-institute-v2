@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Field } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { registerAction } from "@/app/(auth)/actions";
+import { registerAction, resendSignupCodeAction, verifyEmailOtpAction } from "@/app/(auth)/actions";
 import { passwordScore, registerSchema } from "./schemas";
 import { FormError } from "./AuthCard";
 
@@ -48,23 +48,7 @@ export function RegisterForm({ next }: { next?: string }) {
     });
   });
 
-  if (confirmEmail) {
-    return (
-      <div className="space-y-5 text-center" role="status">
-        <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-accent/12 text-brand">
-          <MailCheck className="size-6" aria-hidden />
-        </span>
-        <h2 className="font-display text-[24px] tracking-[-0.03em]">Check your email</h2>
-        <p className="text-[14.5px] leading-relaxed text-muted">
-          We sent a confirmation link to <span className="text-fg">{confirmEmail}</span>. Open it to activate your
-          account, then sign in. If it doesn&apos;t arrive in a few minutes, check spam or try again.
-        </p>
-        <Button asChild variant="secondary" className="w-full">
-          <Link href="/login">Go to sign in</Link>
-        </Button>
-      </div>
-    );
-  }
+  if (confirmEmail) return <ConfirmCode email={confirmEmail} next={next} />;
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
@@ -108,6 +92,75 @@ export function RegisterForm({ next }: { next?: string }) {
           Sign in
         </Link>
       </p>
+    </form>
+  );
+}
+
+/** Shown after sign-up: enter the code from the confirmation email to activate the account and sign in. */
+function ConfirmCode({ email, next }: { email: string; next?: string }) {
+  const router = useRouter();
+  const [pending, start] = useTransition();
+  const [code, setCode] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
+
+  function verify(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setInfo(null);
+    if (!/^\d{6,8}$/.test(code.trim())) {
+      setError("Enter the code from the email.");
+      return;
+    }
+    start(async () => {
+      const res = await verifyEmailOtpAction({ email, token: code.trim(), next });
+      if (!res.ok) {
+        setError(res.error);
+        return;
+      }
+      router.replace(res.redirectTo ?? "/academy");
+      router.refresh();
+    });
+  }
+
+  function resend() {
+    setError(null);
+    setInfo(null);
+    start(async () => {
+      const res = await resendSignupCodeAction({ email });
+      if (res.ok) setInfo("We sent the email again.");
+      else setError(res.error);
+    });
+  }
+
+  return (
+    <form onSubmit={verify} noValidate className="space-y-5">
+      <div className="text-center">
+        <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-accent/12 text-brand">
+          <MailCheck className="size-6" aria-hidden />
+        </span>
+        <h2 className="mt-4 font-display text-[24px] tracking-[-0.03em]">Verify your email</h2>
+        <p className="mt-2 text-[14.5px] leading-relaxed text-muted">
+          We sent a one-time code to <span className="text-fg">{email}</span>. Enter it below to activate your account. Check spam if it
+          doesn&apos;t arrive in a few minutes.
+        </p>
+      </div>
+      <FormError message={error} />
+      {info && <p role="status" className="text-center text-[13.5px] text-brand">{info}</p>}
+      <Field id="signup-code" label="Code from the email">
+        <Input id="signup-code" value={code} onChange={(e) => setCode(e.target.value)} inputMode="numeric" autoComplete="one-time-code" maxLength={8} className="mono tracking-[0.4em]" />
+      </Field>
+      <Button type="submit" size="lg" className="w-full" disabled={pending}>
+        {pending && <Loader2 className="size-4 animate-spin" aria-hidden />} Verify &amp; continue
+      </Button>
+      <div className="flex items-center justify-between text-[13px] text-muted">
+        <button type="button" onClick={resend} disabled={pending} className="hover:text-fg disabled:opacity-50">
+          Send the email again
+        </button>
+        <Link href="/login" className="hover:text-fg">
+          Go to sign in
+        </Link>
+      </div>
     </form>
   );
 }
