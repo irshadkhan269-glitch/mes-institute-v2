@@ -11,6 +11,9 @@ import { MAIN_NAV, type NavItem } from "@/lib/nav";
 /** Small icon shown before each main menu item. */
 const NAV_ICON: Record<string, LucideIcon> = { Home: House, Courses: GraduationCap, "Trading Lab": CandlestickChart, Brokers: Landmark, About: Info };
 
+/** Menu item shown as a highlighted pill. */
+const HIGHLIGHT = "Brokers";
+
 function NavIcon({ label, className }: { label: string; className?: string }) {
   const Icon = NAV_ICON[label];
   return Icon ? <Icon className={className} aria-hidden /> : null;
@@ -123,6 +126,8 @@ function DesktopNavItem({ item, pathname }: { item: NavItem; pathname: string })
   const linkCls = cn(
     "relative inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-[13.5px] transition-colors xl:px-3.5",
     active ? "text-fg" : "text-fg/65 hover:text-fg",
+    // The Brokers item stands out from the rest of the menu.
+    item.label === HIGHLIGHT && "border border-accent/60 bg-accent/15 px-3.5 font-medium text-brand hover:bg-accent/25 hover:text-brand",
   );
 
   if (!item.children) {
@@ -217,7 +222,7 @@ function MobileMenu({ open, onClose, signedIn }: { open: boolean; onClose: () =>
         <ul className="space-y-1">
           {MAIN_NAV.map((item) => (
             <li key={item.label} className="border-b border-line py-3">
-              <Link href={item.href} onClick={onClose} className="inline-flex items-center gap-3 font-display text-[28px] tracking-[-0.03em] text-fg" tabIndex={open ? 0 : -1}>
+              <Link href={item.href} onClick={onClose} className={cn("inline-flex items-center gap-3 font-display text-[28px] tracking-[-0.03em] text-fg", item.label === HIGHLIGHT && "rounded-full border border-accent/60 bg-accent/15 px-4 py-1 text-brand")} tabIndex={open ? 0 : -1}>
                 <NavIcon label={item.label} className="size-6 shrink-0 text-brand" />
                 {item.label}
               </Link>
