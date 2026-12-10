@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, Gamepad2, Landmark } from "lucide-react";
+import { ArrowRight, FlaskConical, Landmark } from "lucide-react";
 import { HeroBear } from "./HeroBear";
 import { HeroBull } from "./HeroBull";
-import { TRADEQUEST_PATH } from "@/lib/tradequest";
 
 /** "Open Demat" opens the Broker Comparison page, where the visitor picks a broker. */
 const DEMAT_HREF = "/brokers";
@@ -94,17 +93,17 @@ export function PlanHero() {
 
         {/* second row: two large actions, one under the copy and one under the emblem */}
         <Link
-          href={TRADEQUEST_PATH}
+          href="/trading-lab"
           className="hero-rise group flex min-h-[92px] w-full items-center justify-between gap-4 rounded-[22px] border border-accent/45 bg-card px-6 py-4 text-fg shadow-[0_22px_54px_-24px_color-mix(in_srgb,var(--accent)_45%,transparent)] transition-colors duration-300 hover:border-accent sm:px-7 lg:max-w-[34rem]"
           style={{ animationDelay: "760ms" }}
         >
           <span className="flex items-center gap-4">
             <span className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-accent/10 text-brand">
-              <Gamepad2 className="size-6" aria-hidden />
+              <FlaskConical className="size-6" aria-hidden />
             </span>
             <span>
-              <span className="block text-[20px] font-medium leading-tight md:text-[22px]">Play TradeQuest</span>
-              <span className="mt-1 block text-[13.5px] text-muted">Paper trading game with practice money</span>
+              <span className="block text-[20px] font-medium leading-tight md:text-[22px]">Explore Trading Lab</span>
+              <span className="mt-1 block text-[13.5px] text-muted">Practice chart, simulator, TradeQuest and the trader quiz</span>
             </span>
           </span>
           <ArrowRight className="size-5 shrink-0 text-brand transition-transform duration-300 group-hover:translate-x-1" aria-hidden />

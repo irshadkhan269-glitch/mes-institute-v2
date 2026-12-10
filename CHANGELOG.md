@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed
+- **Homepage hero button** (10 Dec 2026): the large "Play TradeQuest" button is now "Explore Trading Lab" and opens
+  `/trading-lab`, where TradeQuest, the simulator and the quiz game are all listed. "Open Demat" stays the
+  highlighted button. The TradeQuest section further down the homepage still links to TradeQuest.
+
 ### Added
 - **Who Wants to Be a Trader in the Trading Lab** (10 Dec 2026): a stock market quiz game with 157 questions in four
   sections (Classic rounds with four difficulty levels, Term drill, Case studies, Chart reading), played with virtual
