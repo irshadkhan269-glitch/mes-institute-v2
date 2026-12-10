@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Wants to Be a Trader | MES Institute</title>
+<meta name="description" content="A stock market quiz game by MES Institute: 157 questions with plain explanations, played with virtual money. Education only, not investment advice.">
+<style>
+/* Fonts are served from this site (/fonts/quiz), because the site security policy blocks outside font hosts. */
+@font-face{font-family:"Space Grotesk";font-style:normal;font-display:swap;font-weight:300 700;src:url(/fonts/quiz/space-grotesk-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-display:swap;font-weight:300 700;src:url(/fonts/quiz/space-grotesk-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-display:swap;font-weight:100 900;src:url(/fonts/quiz/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-display:swap;font-weight:100 900;src:url(/fonts/quiz/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:100 800;src:url(/fonts/quiz/jetbrains-mono-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:100 800;src:url(/fonts/quiz/jetbrains-mono-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Layout idea: MES Institute product UI. Soft grey page, white rounded cards with hairline borders,
+   pill buttons in the MES accent (red in light, green in dark), mono eyebrows, and a candle scoreboard. */
+:root{
+  color-scheme:light;
+  --paper:#EEF0F3;--sheet:#FFFFFF;--panel:#F7F8FA;--ink:#15181C;--ink-soft:#69717D;--line:#E2E5EA;
+  --accent:#D1323C;--accent-ink:#FFFFFF;--brand:#C62A34;--blue:#2659E6;
+  --up:#0D8A4F;--down:#D1323C;--up-wash:#E3F4EA;--down-wash:#FBE6E7;
+  --shadow:0 16px 36px -24px rgb(21 24 28 / .38);
+  --display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+:root[data-edition="night"]{
+  color-scheme:dark;
+  --paper:#0E1014;--sheet:#171A20;--panel:#1C1F26;--ink:#E7E9EC;--ink-soft:#9AA3AE;--line:#2A2F37;
+  --accent:#39E27A;--accent-ink:#08110D;--brand:#39E27A;--blue:#4B7BFF;
+  --up:#2FBF78;--down:#F0565F;--up-wash:#10291C;--down-wash:#33161A;
+  --shadow:0 16px 36px -24px rgb(0 0 0 / .9);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 15.5px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 56px;display:flex;flex-direction:column;gap:18px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+p{margin:0;max-width:66ch}
+h1,h2,h3{margin:0;text-wrap:balance}
+
+/* header */
+.mast{display:flex;flex-direction:column;gap:14px;padding-bottom:4px}
+.brandbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.logo{display:flex;align-items:center;gap:10px}
+.badge{width:40px;height:40px;border-radius:50%;background:#0A0C0F;display:grid;place-items:center;flex:none}
+.badge svg{width:22px;height:auto;display:block}
+.wm{font-family:var(--display);font-size:19px;letter-spacing:-.02em}
+.wm b{font-weight:700}
+a.logo{color:inherit;text-decoration:none}
+.backlab{font-size:13.5px;font-weight:500;color:var(--ink);text-decoration:none;background:var(--sheet);border:1px solid var(--line);border-radius:999px;padding:8px 15px}
+.backlab:hover{border-color:var(--ink)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(34px,7vw,62px);line-height:1;letter-spacing:-.045em}
+h1 em{font-style:normal;color:var(--brand)}
+.strap{color:var(--ink-soft);max-width:60ch}
+
+/* scoreboard */
+.board{display:grid;grid-template-columns:auto 1fr;gap:14px 22px;align-items:end;background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+.cap small{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--ink-soft)}
+.cap b{font-family:var(--display);font-weight:600;font-size:clamp(28px,6vw,40px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1;display:block}
+.cap b.up{color:var(--up)} .cap b.down{color:var(--down)}
+.chart{width:100%;height:74px;display:block}
+.meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:12px}
+.meta span b{font-weight:500;color:var(--ink)}
+
+/* cards */
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow)}
+.kicker{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.14em;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:center;color:var(--ink-soft)}
+.kicker .tag{background:var(--ink);color:var(--paper);padding:4px 11px;border-radius:999px;letter-spacing:.1em}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(23px,4.2vw,34px);line-height:1.12;letter-spacing:-.03em}
+h3{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.16em;margin:0 0 5px;color:var(--ink-soft);font-weight:500}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 15px;min-height:64px;transition:transform .1s,border-color .1s,box-shadow .1s}
+.opt i{font-style:normal;font-family:var(--mono);font-size:12px;font-weight:500;line-height:26px;width:26px;height:26px;text-align:center;border-radius:50%;background:var(--sheet);border:1px solid var(--line);color:var(--ink);flex:none}
+.opt:not(:disabled):hover{transform:translateY(-1px);border-color:var(--ink);box-shadow:var(--shadow)}
+.opt:disabled{cursor:default}
+.opt.gone{opacity:.35;text-decoration:line-through}
+.opt.right{background:var(--up-wash);border-color:var(--up)}
+.opt.right i{background:var(--up);border-color:var(--up);color:#fff}
+.opt.wrong{background:var(--down-wash);border-color:var(--down)}
+.opt.wrong i{background:var(--down);border-color:var(--down);color:#fff}
+
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tool{background:var(--sheet);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500}
+.tool:not(:disabled):hover{border-color:var(--ink)}
+.tool:disabled{opacity:.45;cursor:default;text-decoration:line-through}
+.tools .keys{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);margin-left:auto}
+.hint{background:var(--panel);border-left:3px solid var(--brand);border-radius:0 12px 12px 0;padding:10px 14px}
+.timer{font-family:var(--mono);font-weight:500;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--down);border-color:var(--down)}
+
+.verdict{font-family:var(--display);font-weight:600;font-size:clamp(22px,4.6vw,30px);letter-spacing:-.03em;line-height:1.1;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.verdict.up{color:var(--up)} .verdict.down{color:var(--down)}
+.verdict span{font-family:var(--mono);font-size:15px;font-weight:500;letter-spacing:0}
+.learn{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;border-top:1px solid var(--line);padding-top:16px}
+.learn .full{grid-column:1/-1}
+.eg{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+dl{margin:0;display:grid;gap:8px}
+dt{font-weight:600;display:inline}
+dt::after{content:" \2014  "}
+dd{margin:0;display:inline;color:var(--ink-soft)}
+dl>div{max-width:66ch}
+
+/* buttons */
+.go{align-self:flex-start;background:var(--accent);color:var(--accent-ink);border:1px solid transparent;border-radius:999px;padding:13px 24px;font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:-.01em;box-shadow:0 12px 24px -14px var(--accent);transition:transform .1s,filter .1s}
+.go:hover{transform:translateY(-1px);filter:brightness(.93)}
+.ghost{background:var(--sheet);color:var(--ink);border-color:var(--line);box-shadow:none}
+.ghost:hover{border-color:var(--ink);filter:none}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px}
+.link{background:none;border:0;padding:2px 0;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;color:var(--brand)}
+.nav{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13.5px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.nav .link{background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:999px;padding:9px 17px;font-weight:600;text-decoration:none;transition:transform .1s,background .1s}
+.nav .link:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);transform:translateY(-1px)}
+.nav #quit-no{background:var(--sheet);color:var(--ink);border-color:var(--line)}
+.nav #quit-no:hover{background:var(--sheet);color:var(--ink);border-color:var(--ink)}
+
+/* end screen */
+.rank{font-family:var(--display);font-weight:600;font-size:clamp(32px,7vw,56px);line-height:1;letter-spacing:-.045em;color:var(--brand);text-wrap:balance}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
+.stats b{display:block;font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;font-size:14.5px}
+.rounds{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
+.rounds li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+
+/* charts */
+.chartbox{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 10px 8px}
+.chartbox svg{display:block;width:100%;height:auto}
+.chartbox figcaption{font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);padding-top:4px}
+.chartbox .gr{stroke:var(--ink);stroke-width:1;opacity:.12}
+.chartbox .ax{fill:var(--ink-soft);font:11px var(--mono)}
+.chartbox .cu{fill:var(--up);stroke:var(--up);stroke-width:1.6}
+.chartbox .cd{fill:var(--down);stroke:var(--down);stroke-width:1.6}
+.chartbox .vb{opacity:.55;stroke:none}
+.chartbox .mk{fill:var(--blue);opacity:.12}
+.chartbox .ar{fill:var(--blue)}
+.chartbox .ma{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round}
+.chartbox .lv{stroke:var(--blue);stroke-width:1.6;stroke-dasharray:7 5}
+.chartbox .tl{stroke:var(--blue);stroke-width:2.2}
+.chartbox .ll{fill:var(--blue);font:600 12px var(--mono);paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+.chartbox .lt{fill:var(--ink);font:600 15px var(--mono);text-anchor:middle}
+
+/* main menu */
+.menu{display:flex;flex-direction:column;gap:18px}
+.menuhead{display:flex;flex-direction:column;gap:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.cmain{display:flex;flex-direction:column;gap:10px;min-width:0;flex:1}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px}
+.sec{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;background:var(--panel);border:1px solid var(--line);color:var(--ink-soft);padding:3px 10px;border-radius:999px}
+.glyph{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:-.03em;line-height:1;color:var(--brand);background:var(--panel);border:1px solid var(--line);border-radius:14px;min-width:46px;height:46px;padding:0 10px;display:grid;place-items:center}
+.glyph svg{width:30px;height:25px;display:block}
+.glyph .iu{fill:var(--up);stroke:var(--up);stroke-width:2}
+.glyph .id{fill:var(--down);stroke:var(--down);stroke-width:2}
+.ct{font-family:var(--display);font-weight:600;font-size:24px;line-height:1.05;letter-spacing:-.03em;text-transform:none;color:var(--ink);margin:0}
+.card p{font-size:14.5px;color:var(--ink-soft)}
+.cmeta{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:10px}
+.cmain .go{margin-top:auto;align-self:stretch;text-align:left;line-height:1.15;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:17px;padding:14px 20px}
+.cmain .go::after{content:"\2192";font-family:var(--body);font-weight:600;font-size:19px;line-height:1}
+.menufoot{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.menufoot .ghost{background:var(--ink);color:var(--paper);border-color:var(--ink);font-size:17px;padding:14px 26px}
+.menufoot .ghost:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.how{flex:1 1 320px;border:1px solid var(--line);border-radius:18px;background:var(--sheet);padding:13px 18px;box-shadow:var(--shadow)}
+.how summary{cursor:pointer;font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:-.01em;padding:2px 0}
+.how .rules{margin-top:14px}
+
+/* pickers */
+.levels{display:flex;flex-direction:column;gap:8px}
+.levels p{font-size:14px;color:var(--ink-soft)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{background:none;border:0;border-radius:10px;padding:9px 4px;font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:-.01em;color:var(--ink-soft)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button small{display:block;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.02em;opacity:.8}
+.setrow{display:grid;grid-template-columns:1fr auto;gap:10px 20px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.setrow h3{color:var(--ink)}
+.setrow p{font-size:14px;color:var(--ink-soft)}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{background:var(--sheet);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:500}
+.pick button:hover{border-color:var(--ink)}
+.pick button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.foot{font-size:12.5px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:12px;max-width:none}
+
+@media (max-width:620px){
+  .opts,.learn,.rules,.cards,.card.wide,.setrow{grid-template-columns:1fr}
+  .seg{grid-template-columns:1fr 1fr}
+  .board{grid-template-columns:1fr}
+  .sheet{padding:18px}
+  .tools .keys{display:none}
+}
+@media (prefers-reduced-motion:reduce){.opt,.go,.nav .link{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div class="brandbar">
+      <a class="logo" href="/" aria-label="MES Institute home"><span class="badge"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M3 24h5l2-9H5z" fill="#fff"/><path d="M12 24h5l3.5-15h-5z" fill="#39E27A"/><path d="M21 24h5l5-21h-5z" fill="#39E27A"/></svg></span><span class="wm"><b>MES</b> Institute</span></a>
+      <a class="backlab" id="back-to-lab" href="/trading-lab">← Trading Lab</a>
+    </div>
+    <h1>Who Wants to Be a <em>Trader</em></h1>
+    <p class="strap">Fifteen questions the market asks everybody sooner or later. Answer here with fake rupees, before it asks you with real ones.</p>
+  </header>
+
+  <section class="board" aria-label="Your portfolio">
+    <div class="cap"><small>Your capital</small><b id="cap">₹1,00,000</b></div>
+    <svg class="chart" id="chart" viewBox="0 0 300 74" preserveAspectRatio="none" role="img" aria-label="Candle chart of your answers"></svg>
+    <div class="meta" id="meta"></div>
+  </section>
+
+  <main id="stage"></main>
+
+  <p class="foot">An education game. The money is imaginary and nothing here is investment advice or a recommendation to buy or sell anything. Examples use round numbers to make the idea clear.</p>
+</div>
+
+<script>
+"use strict";
+var ROUNDS = [
+  {name:"What is", blurb:"The basics everybody nods at and nobody explains", stake:5000},
+  {name:"Why is", blurb:"The reasons behind the red and the green", stake:10000},
+  {name:"How is", blurb:"The machinery: orders, ratios, options, leverage", stake:15000},
+  {name:"What if", blurb:"Cause and effect. Pull one lever, watch five things move", stake:20000},
+  {name:"Why it happens", blurb:"Psychology, traps and the things that empty accounts", stake:25000}
+];
+var START = 100000, PER_ROUND = 3;
+
+/* r: round, q: question, o: options (first one is correct), h: hint, w: why, e: example, t: [term, meaning] */
+var Q = [
+/* ---------- WHAT IS ---------- */
+{r:0,q:"What is a share?",
+ o:["A tiny slice of ownership in a company","A loan you give to a company","A lottery ticket with SEBI approval","A discount coupon for the company’s products"],
+ h:"Think owner, not lender.",
+ w:"Buy one share and you are technically a part-owner of the business. No, you still cannot walk into head office and fire the manager. But if the company grows, your slice becomes worth more, and if it sinks, you sink with it.",
+ e:"A company is cut into 1 crore shares. You buy 100 of them. You own 0.001% of everything it has: factories, profits, and its problems.",
+ t:[["Share / stock / equity","Three words for the same thing: a unit of ownership in a company."],["Shareholder","Anyone who owns at least one share."],["Bond","The loan version. You lend money, get fixed interest, and own nothing."]]},
+{r:0,q:"What is the Nifty 50?",
+ o:["An index that tracks 50 large companies listed on the NSE","The 50 cheapest shares in India","A government scheme that guarantees 50% returns","A list of 50 stocks SEBI tells you to buy"],
+ h:"When the news says the market is up 1%, what are they measuring?",
+ w:"An index is the market’s thermometer. It does not cure the fever, it only tells you how hot things are. Nifty 50 averages 50 big NSE companies, weighted by size, so one number can summarise the mood.",
+ e:"Nifty at 25,000 slips to 24,750. That is a 1% fall, and your uncle will call it a crash. Sensex is the BSE cousin and tracks 30 companies.",
+ t:[["Index","A basket of stocks rolled into one number to show how a market is doing."],["NSE and BSE","India’s two main stock exchanges, the marketplaces where shares are bought and sold."],["Sensex","BSE’s index of 30 large companies."]]},
+{r:0,q:"What is a bear market?",
+ o:["A long stretch of falling prices, usually 20% or more from the top","A market that only opens in winter","Any single day when the index closes red","A market where only big investors are allowed"],
+ h:"A bear swipes its paw downward.",
+ w:"A bear attacks by swiping down, a bull by throwing its horns up. That is the whole logic of the names. One red day is just a bad day. A bear market is a long, tiring slide where every bounce gets sold.",
+ e:"The index falls from 20,000 to 16,000 over several months. That is a 20% drop, a bear market. This is also when short-term trades quietly get renamed long-term investments.",
+ t:[["Bull market","A sustained period of rising prices and rising confidence."],["Bear market","A sustained fall, commonly taken as 20% or more from the peak."],["Correction","A smaller fall of roughly 10%. The market catching its breath."]]},
+{r:0,q:"What is a demat account?",
+ o:["A digital locker that holds your shares electronically","A bank account that pays extra interest","A loan account for buying shares","An app that sends stock tips"],
+ h:"Demat is short for dematerialised. What got dematerialised?",
+ w:"Shares used to be paper certificates. People lost them in cupboards, and termites became accidental shareholders. Demat turned the paper into an electronic entry. Three accounts work together: bank pays, trading account places the order, demat stores the shares.",
+ e:"You buy 10 shares on Monday. On Tuesday they sit in your demat account, because India settles trades the next working day.",
+ t:[["Demat account","Holds your shares and other securities in electronic form."],["Trading account","The account you use to place buy and sell orders with a broker."],["T+1 settlement","Trade day plus one working day. That is when shares and money actually change hands."],["Depository","NSDL or CDSL. The institution that really keeps the electronic records."]]},
+{r:0,q:"What is an IPO?",
+ o:["A company selling its shares to the public for the first time","A company shutting down and returning money","The RBI printing new shares","A yearly bonus paid to shareholders"],
+ h:"The I stands for Initial.",
+ w:"A private company wants money to grow, or early investors want to cash out, so it invites the public in. That is an Initial Public Offering. Listing-day profit is not guaranteed, whatever the family WhatsApp group says.",
+ e:"Issue price ₹100. It lists at ₹130 and people post screenshots. It lists at ₹80 and the same people discover they were long-term investors all along.",
+ t:[["IPO","Initial Public Offering. A company’s first sale of shares to the public."],["Listing","The day the shares start trading on the exchange."],["Oversubscription","More applications than shares available, so not everyone gets an allotment."],["Grey market premium","An unofficial, unregulated guess at the listing price. Treat it like gossip."]]},
+{r:0,q:"What is a dividend?",
+ o:["A part of the company’s profit paid out to shareholders","A fee you pay your broker every year","A penalty for selling shares too early","A tax on share market profits"],
+ h:"The company made a profit. Who owns the company?",
+ w:"A dividend is the company saying thank you in cash. But there is no free lunch: on the ex-dividend date the share price usually drops by roughly the dividend amount, because that cash has left the company.",
+ e:"You hold 100 shares and the company declares ₹5 per share. ₹500 lands in your bank. Not life-changing, but it is the only message from the market that says ‘credited’.",
+ t:[["Dividend","Profit shared with shareholders, usually in cash per share."],["Ex-dividend date","Buy on or after this date and you do not get the dividend."],["Dividend yield","Yearly dividend divided by share price. ₹5 on a ₹250 share is 2%."]]},
+{r:0,q:"What is market capitalisation?",
+ o:["Share price multiplied by the total number of shares","The highest price a stock is allowed to reach","The company’s profit for the year","The upper circuit limit for the day"],
+ h:"It measures the size of the whole company, not one share.",
+ w:"Market cap is the price tag of the entire company. This is why a ₹10 share is not automatically cheap and a ₹50,000 share is not automatically expensive. Price per share alone tells you almost nothing.",
+ e:"Company A: ₹100 × 10 crore shares = ₹1,000 crore. Company B: ₹1,000 × 10 lakh shares = ₹100 crore. A is ten times bigger, with the ‘cheaper’ share.",
+ t:[["Market cap","Share price × total shares. What the market says the whole company is worth."],["Large, mid and small cap","Size buckets. Bigger is usually steadier, smaller usually swings harder."],["Penny stock","A very low-priced, usually tiny company. Low price, high drama."]]},
+
+/* ---------- WHY IS ---------- */
+{r:1,q:"Why does a share price go up?",
+ o:["More people want to buy it than sell it at the current price","The company raises its own share price","SEBI increases the price of good companies","The exchange adjusts prices upward every year for inflation"],
+ h:"Think of a sabzi mandi on the day tomatoes are short.",
+ w:"Nobody sets the price. It is a live auction. When buyers outnumber sellers, buyers must offer more to get shares, and the price climbs. News, results and rumours matter only because they change how many people want to buy or sell.",
+ e:"Tomatoes are ₹30 a kilo. Rain destroys the crop, everyone still wants tomatoes, and suddenly it is ₹100. Same tomato. Different demand and supply.",
+ t:[["Demand and supply","More buyers than sellers pushes price up. More sellers than buyers pushes it down."],["Bid","The highest price a buyer is currently willing to pay."],["Ask","The lowest price a seller is currently willing to accept."]]},
+{r:1,q:"Why does a stock sometimes fall right after announcing great results?",
+ o:["The market expected even better, so the good news was already in the price","The exchange penalises companies for making too much profit","Results are always published a day late","Companies must cut their share price after a profit"],
+ h:"Markets trade on expectation versus reality.",
+ w:"The market does not react to good or bad. It reacts to better or worse than expected. It is like scoring 90 when the whole family had announced 95 to the neighbours. A great number, and still a scolding.",
+ e:"Analysts expected profit to grow 30%. The company reports 20% growth. Strong result, falling stock. Traders call it ‘buy the rumour, sell the news’.",
+ t:[["Priced in","The news is already reflected in the price because people acted on it early."],["Estimates","What analysts expected the company to report."],["Buy the rumour, sell the news","Prices rise on expectation and often fall once the event actually happens."]]},
+{r:1,q:"Why do stock markets usually get nervous when interest rates rise?",
+ o:["Loans get costlier for companies, and safe FDs and bonds start looking better than shares","Brokers increase their charges when rates rise","Shareholders must pay interest on the shares they hold","Banks close trading accounts when rates rise"],
+ h:"If a fixed deposit paid you 9% with zero stress, would you still chase stocks?",
+ w:"Two things happen. Companies pay more interest on their loans, so profits shrink. And safe options start paying well, so money walks out of risky shares towards them. Less profit plus fewer buyers is not a happy combination.",
+ e:"FD pays 8% risk-free. A stock might give 10%, with sleepless nights included. Many investors decide 2% extra is not worth the blood pressure.",
+ t:[["Repo rate","The rate at which the RBI lends to banks. It sets the tone for all loan rates."],["Bond yield","The return a bond gives. When yields rise, bonds compete harder with stocks."],["Risk-free return","What you can earn without taking market risk, such as on government bonds."]]},
+{r:1,q:"Why does heavy FII selling pull the Indian market down?",
+ o:["They hold huge amounts, so their selling floods the market with supply and pressures the rupee","FIIs officially decide Indian share prices","Indians are not allowed to buy when FIIs are selling","The exchange closes whenever FIIs sell"],
+ h:"What happens in any market when one giant seller turns up?",
+ w:"Foreign investors own a big chunk of Indian shares. When they sell in bulk, there are suddenly far more shares on offer than buyers, so prices fall. They also convert rupees back to dollars, which weakens the rupee.",
+ e:"FIIs sell ₹5,000 crore in a day. If domestic funds, fed by monthly SIP money, buy most of it, the market barely moves. If they do not, the screen turns red.",
+ t:[["FII / FPI","Foreign institutional or portfolio investors: overseas funds investing in Indian markets."],["DII","Domestic institutions such as mutual funds and insurers."],["Liquidity","How easily you can buy or sell without moving the price."]]},
+{r:1,q:"Why does rising crude oil worry the Indian market?",
+ o:["India imports most of its oil, so costlier crude means higher inflation, a weaker rupee and thinner profits","India is the world’s largest oil exporter","Stock exchanges run on diesel generators","Oil companies get delisted when crude rises"],
+ h:"Who pays the bill when a big importer’s main purchase gets expensive?",
+ w:"India buys most of its crude from abroad and pays in dollars. Costlier oil raises transport and raw material costs for almost everyone, feeds inflation, and sends more dollars out of the country.",
+ e:"Crude jumps 20%. Airlines pay more for fuel, paint and tyre makers pay more for raw materials, and your petrol bill starts a conversation at home.",
+ t:[["Crude oil","Unrefined oil. The raw material for petrol, diesel, plastics, paints and much more."],["Import bill","What a country pays for goods bought from abroad."],["Profit margin","How much of each ₹100 of sales is left as profit after costs."]]},
+{r:1,q:"Why do exchanges have circuit breakers?",
+ o:["To pause trading during extreme moves so that panic or mania can cool down","To save electricity on busy days","To give brokers a lunch break","To stop anyone from making more than 10% profit"],
+ h:"It is the market’s version of ‘everybody calm down for a minute’.",
+ w:"When prices move violently, people stop thinking and start copying each other. A circuit breaker forces a time-out. For a single stock it is a daily price limit. For the whole market, trading halts if the index moves 10%, 15% or 20%.",
+ e:"A stock with a 5% limit closed at ₹100 yesterday. Today it cannot trade below ₹95 or above ₹105. At ₹95 with no buyers, sellers are simply stuck in the queue.",
+ t:[["Upper circuit","The maximum price a stock can reach in a day. Only buyers left, no sellers."],["Lower circuit","The minimum price for the day. Only sellers left, no buyers."],["Market-wide circuit breaker","A trading halt across the market when the index moves 10%, 15% or 20%."]]},
+{r:1,q:"Why is diversification recommended?",
+ o:["So one bad stock or sector cannot sink your whole portfolio","Because brokers earn more when you buy more stocks","Because SEBI requires at least 10 stocks per account","So that you receive more dividend messages"],
+ h:"The old line about eggs and baskets.",
+ w:"Nobody knows which company will get the next nasty surprise. Spreading money across businesses and sectors means any one disaster is a scratch, not an amputation. The price you pay is that one superstar will not make you rich overnight either.",
+ e:"All your money in one airline stock and fuel prices spike: turbulence. The same money across 15 stocks in different sectors, one of them halves, and your portfolio is down about 3%.",
+ t:[["Diversification","Spreading money across different stocks, sectors or asset types."],["Sector","A group of similar businesses: banks, IT, pharma, autos."],["Concentration risk","The danger of having too much riding on one thing."]]},
+
+/* ---------- HOW IS ---------- */
+{r:2,q:"How does short selling make money?",
+ o:["You sell first at a higher price and buy back later at a lower price","You hold the share for a very short time","You buy in very small quantities","You sell only half of your shares"],
+ h:"Normal trading is buy low, sell high. Flip the order.",
+ w:"Short selling is betting that a price will fall. You sell shares you do not own, then buy them back cheaper and keep the gap. The catch: a share can only fall to zero, but it can rise without limit, so a short gone wrong can hurt badly.",
+ e:"Sell 100 shares at ₹500. Buy them back at ₹460. Profit ₹4,000. If the stock goes to ₹560 instead, you lose ₹6,000 and learn a new respect for stop-losses.",
+ t:[["Short selling","Selling first and buying back later, to profit from a fall."],["Square off","Closing a position: buying back what you sold, or selling what you bought."],["Short squeeze","Price rises, short sellers rush to buy back, and their buying pushes the price even higher."]]},
+{r:2,q:"How does a stop-loss work?",
+ o:["It is an order that exits your trade automatically when price hits a level you chose","Your broker refunds losses beyond that level","It stops the stock from falling any further","It is an insurance policy issued by SEBI"],
+ h:"You decide the maximum pain before you enter.",
+ w:"A stop-loss is your pre-decided exit. You choose it when you are calm, so it can act when you are not. Without one, the plan usually becomes ‘it will come back’, and hope is not a strategy.",
+ e:"Buy at ₹200 with a stop-loss at ₹190. Your planned loss is about ₹10 a share. If bad news makes the stock open at ₹180, you exit near ₹180. That gap is called slippage.",
+ t:[["Stop-loss","An order that closes your position at a set price to limit the loss."],["Slippage","The difference between the price you expected and the price you actually got."],["Gap down","When a stock opens well below the previous close, skipping the prices in between."]]},
+{r:2,q:"How is the P/E ratio calculated?",
+ o:["Share price divided by earnings per share","Profit divided by number of employees","Share price multiplied by earnings","Share price divided by dividend"],
+ h:"P is Price. E is Earnings. The slash is doing the maths.",
+ w:"P/E tells you how many rupees you pay for every ₹1 the company earns in a year. A high P/E means buyers expect big growth. It is not automatically bad, but it leaves very little room for disappointment.",
+ e:"Price ₹500, earnings per share ₹25. P/E is 20. You are paying ₹20 for each ₹1 of yearly profit, hoping that ₹1 grows fast.",
+ t:[["EPS","Earnings per share. Total profit divided by total shares."],["P/E ratio","Price ÷ EPS. A quick read on how expensive a stock is relative to its profit."],["Valuation","The judgement of whether a price is cheap or expensive for what you get."]]},
+{r:2,q:"How does leverage work in trading?",
+ o:["You control a position bigger than your own money, so both gains and losses get multiplied","The broker gives you free money for trading","It reduces risk by spreading your money","It multiplies profits only, never losses"],
+ h:"A lever lifts more than you can alone. In both directions.",
+ w:"Leverage is trading with borrowed power. It feels like a superpower on a winning day and like a trapdoor on a losing one, because a small move in the stock becomes a big move in your account.",
+ e:"Your money: ₹20,000. With 5x leverage you hold ₹1,00,000 of stock. The stock moves 2%, which is ₹2,000, or 10% of your capital. A 20% fall and your ₹20,000 is gone.",
+ t:[["Leverage","Using borrowed funds to take a position larger than your own capital."],["Margin","The money you must put up to take a leveraged position."],["Margin call","The broker asking for more money, or closing your trade, because losses ate your margin."]]},
+{r:2,q:"How does the buyer of a call option make money?",
+ o:["When the price rises above the strike by more than the premium paid, before expiry","When the price stays exactly where it is","By collecting the premium every day","When the price falls sharply"],
+ h:"A call is a paid ticket that only wins if the price goes up enough, in time.",
+ w:"A call option gives you the right to buy at a fixed price. You pay a premium for that right. So being right about direction is not enough. The move must be big enough and fast enough to beat what you paid.",
+ e:"You buy a 25,000 call for ₹100. At expiry Nifty is 25,300: the call is worth ₹300, you gain ₹200. Nifty at 25,050: worth ₹50, you lose ₹50 despite being ‘right’. Below 25,000: zero.",
+ t:[["Call option","The right, not the duty, to buy at a fixed price before expiry. A bet on a rise."],["Put option","The right to sell at a fixed price. A bet on a fall."],["Strike price","The fixed price written into the option."],["Premium","The price you pay to buy the option."]]},
+{r:2,q:"How does a SIP reduce the risk of bad timing?",
+ o:["A fixed amount each month buys more units when prices are low and fewer when they are high","It guarantees your money cannot fall","The fund manager refunds any losses","SIPs invest only on days the market rises"],
+ h:"Same rupees every month, different number of units.",
+ w:"Nobody can reliably pick the bottom. A SIP stops you from trying. By investing the same amount on schedule, falling markets automatically become a sale for you. It lowers your average cost. It does not remove risk.",
+ e:"₹5,000 a month. Month one at ₹50 buys 100 units. Month two at ₹40 buys 125 units. You hold 225 units for ₹10,000, an average of ₹44.4, lower than the ₹45 simple average.",
+ t:[["SIP","Systematic Investment Plan. Investing a fixed amount at regular intervals."],["NAV","Net Asset Value. The price of one unit of a mutual fund."],["Rupee cost averaging","Buying on a schedule so your average cost smooths out over highs and lows."]]},
+{r:2,q:"How does the bid-ask spread cost you money?",
+ o:["You buy at the higher ask and sell at the lower bid, so the gap is a hidden cost","It is a tax collected by the government","It is the brokerage fee","It only applies to very large investors"],
+ h:"Buy and instantly sell the same share. Are you back to zero?",
+ w:"Every stock shows two prices: what buyers will pay and what sellers want. You always get the worse side of both. In busy stocks the gap is tiny. In sleepy small caps and far-off options it can be painful.",
+ e:"Bid ₹99, ask ₹101. You buy at ₹101 and sell immediately at ₹99. You are down ₹2 and the price never even moved.",
+ t:[["Spread","The gap between the best bid and the best ask."],["Bid","The highest price a buyer is currently willing to pay."],["Ask","The lowest price a seller is currently willing to accept."],["Liquidity","How easily you can buy or sell without moving the price."]]},
+
+/* ---------- WHAT IF ---------- */
+{r:3,q:"What if the US central bank raises interest rates sharply?",
+ o:["Global money tends to move back to the US, so foreign investors may sell markets like India","Nothing. India is not connected to the US","Indian FD rates fall the same day","Indian companies get delisted in America"],
+ h:"If the safest place on earth starts paying more, where does money go?",
+ w:"Big global funds compare everything with safe US bonds. When those pay more, risky markets look less tempting, money flows back to dollars, and both Indian shares and the rupee can feel the pressure.",
+ e:"A fund manager can earn 5% in US bonds without lifting a finger. To stay in India she now wants a lot more than 5%. If she does not see it, she sells.",
+ t:[["US Fed","The Federal Reserve, America’s central bank. Its rate decisions move money worldwide."],["Emerging market","A fast-growing but riskier economy, such as India, Brazil or Indonesia."],["Capital outflow","Investment money leaving a country."]]},
+{r:3,q:"What if a company you hold announces a 1:1 bonus issue?",
+ o:["Your shares double and the price roughly halves, so your total value stays about the same","Your wealth doubles overnight","You receive the bonus as cash in your bank","You must pay for the extra shares"],
+ h:"Cut a pizza into 8 slices instead of 4. How much pizza is there?",
+ w:"A bonus issue gives you extra shares for free, but the company itself has not become more valuable. The price adjusts down to match. More slices, same pizza. It can make the share easier to trade, and it feels nice, and that is about it.",
+ e:"Before: 100 shares × ₹1,000 = ₹1,00,000. After a 1:1 bonus: 200 shares × about ₹500 = ₹1,00,000.",
+ t:[["Bonus issue","Free extra shares given to existing shareholders in a fixed ratio."],["Stock split","One share is divided into several smaller ones. Same effect on your total value."],["Record date","You must hold the shares by this date to receive the bonus or dividend."]]},
+{r:3,q:"What if you buy an option and it expires out of the money?",
+ o:["It becomes worthless and you lose the entire premium you paid","You get your premium back","It automatically rolls into next month","It gets converted into shares"],
+ h:"An expired movie ticket.",
+ w:"An option is a ticket with a date on it. If the price has not crossed your strike by expiry, the ticket is worth zero. The good news: for a buyer, the premium is the most you can lose. The bad news: you can lose all of it, often.",
+ e:"You buy a 25,500 call at ₹80. On expiry Nifty closes at 25,400. The option is worth ₹0. If one lot is 75 units, that is ₹6,000 gone.",
+ t:[["Out of the money (OTM)","An option that would be worthless if it expired right now."],["In the money (ITM)","An option that already has real value at the current price."],["Expiry","The date the option contract ends."]]},
+{r:3,q:"What if a stock you hold hits its lower circuit and you want to sell?",
+ o:["Your sell order waits in a queue, and with no buyers you may be stuck","The exchange buys the shares from you","Your broker is required to buy them","The price resets to yesterday’s level tomorrow"],
+ h:"To sell, you need one thing that is missing at lower circuit.",
+ w:"A sale needs a buyer. At lower circuit everyone wants out and nobody wants in. Your order joins a long queue and may not execute for days. This is the real risk in tiny, thinly traded stocks: the exit door can be locked.",
+ e:"A hyped penny stock hits 5% lower circuit ten days in a row. It is down about 40% and you have not been able to sell a single share.",
+ t:[["Lower circuit","The minimum price for the day. Only sellers left, no buyers."],["Illiquid","Hard to buy or sell because very few people trade it."],["Operator","Someone who manipulates the price of a small stock for their own profit."]]},
+{r:3,q:"What if you keep averaging down on a falling stock?",
+ o:["Your average price falls, but more of your money is now tied to a company that may be broken","It guarantees the stock will recover","Your broker gives a discount on every new purchase","The price rises because you bought more"],
+ h:"A lower average is nice. What else got bigger?",
+ w:"Averaging down in a strong company during a general market fall can work well. Doing it in a weak company is throwing good money after bad. The stock does not know your buying price and does not care.",
+ e:"Buy 100 at ₹100, 100 at ₹80, 100 at ₹60. Average ₹80, looking clever. The stock goes to ₹40. Now three times the money is sitting at a 50% loss.",
+ t:[["Averaging down","Buying more as the price falls to reduce your average cost."],["Falling knife","A stock dropping fast. Try to catch it and you may get cut."],["Sunk cost","Money already spent. It should not decide what you do next, but it usually does."]]},
+{r:3,q:"What if inflation rises sharply?",
+ o:["The RBI is likely to raise rates, costs go up and spending power shrinks, which usually pressures stocks","All stocks rise by the same percentage automatically","Money in your bank becomes more valuable","Nothing changes for the market"],
+ h:"When the biscuit packet shrinks and the price does not.",
+ w:"Inflation means your rupee buys less. Companies pay more for materials and wages, customers cut back, and the central bank raises rates to cool things. Each of those is a headwind for share prices.",
+ e:"Your FD pays 7% and inflation is 6%. Your real return is about 1%. You did not get richer, you got slightly less poor.",
+ t:[["Inflation","The general rise in prices over time."],["CPI","Consumer Price Index. The standard measure of inflation for households."],["Real return","Your return minus inflation. The number that actually matters."]]},
+{r:3,q:"What if a company’s promoters pledge a large part of their shares?",
+ o:["It is a warning sign: if the price falls, lenders can sell those shares and push it down further","It is a great sign that promoters have promised never to sell","The shares are locked forever","The dividend doubles"],
+ h:"Pledge means collateral. Collateral for what?",
+ w:"Pledging means the owners have borrowed money against their own shares. If the price falls, the lender can demand more collateral or dump the shares in the market, which makes the price fall faster. A spiral nobody wants to be inside.",
+ e:"A promoter borrows against shares worth ₹1,000 crore. The stock falls 30%. The lender sells to protect itself, and that selling drags the price down again.",
+ t:[["Promoter","The founders or controlling owners of a company."],["Pledging","Using shares as collateral to take a loan."],["Promoter holding","The percentage of the company the promoters own. A falling number deserves a question."]]},
+
+/* ---------- WHY IT HAPPENS ---------- */
+{r:4,q:"Why do most retail traders lose money in futures and options?",
+ o:["Leverage, costs, time decay and overtrading stack the odds against them","The exchange is rigged against anyone with small capital","They trade on the wrong days of the week","They do not use enough indicators"],
+ h:"It is not one villain. It is four small ones working together.",
+ w:"SEBI’s own studies have found that roughly nine out of ten individual F&O traders lose money. Leverage magnifies mistakes, charges eat small wins, bought options melt daily, and frequent trading multiplies all three.",
+ e:"Ten trades. Six wins of ₹1,000 and four losses of ₹2,500. A 60% win rate and still ₹4,000 down, before brokerage and taxes take their share.",
+ t:[["F&O","Futures and options. Contracts whose value comes from a stock or index."],["Risk-reward ratio","How much you risk for how much you hope to gain on a trade."],["Overtrading","Taking too many trades, usually out of boredom, revenge or excitement."]]},
+{r:4,q:"Why does an option lose value even when the market does not move?",
+ o:["Time decay: every passing day leaves less time for a big move","Brokers deduct a daily holding fee","The exchange lowers prices to discourage buyers","It is a display error that corrects itself"],
+ h:"Ice cream on a hot afternoon.",
+ w:"Part of an option’s price is pure hope: the chance that something big happens before expiry. Each day that passes quietly, some of that hope evaporates. Sellers love this. Buyers watch their premium melt like ice cream in May.",
+ e:"Monday: a call costs ₹100. Wednesday: Nifty is exactly where it was and the call is ₹60. Nothing happened, and that was the problem.",
+ t:[["Time decay (theta)","The daily loss in an option’s value as expiry approaches."],["Time value","The part of the premium you pay for the possibility of a future move."],["Intrinsic value","The part of the premium that is real value at the current price."]]},
+{r:4,q:"Why does a ‘sure-shot’ tip stock from a stranger so often crash after you buy?",
+ o:["It is a pump and dump: operators buy cheap, hype it up and sell to the latecomers","Pure coincidence, every time","Your phone is being tracked by the market","SEBI punishes people who follow tips"],
+ h:"If it were really sure-shot, why tell 50,000 strangers?",
+ w:"Operators quietly load up on a tiny stock, then flood groups and feeds with multibagger stories. Excited buyers push the price up, and the operators sell to them at the top. When the hype stops, so do the buyers.",
+ e:"A ₹10 stock runs to ₹40 on forwarded messages. Operators sell at ₹40, to you. A month later it is ₹12 and the group has been renamed.",
+ t:[["Pump and dump","Artificially hyping a stock to sell it at inflated prices."],["Operator","Someone who manipulates the price of a small stock for their own profit."],["Multibagger","A stock that multiplies several times. Real ones exist, and are rarely announced by forwards."]]},
+{r:4,q:"Why do so many people end up buying at the top and selling at the bottom?",
+ o:["Greed and fear of missing out peak at the highs, and panic peaks at the lows","Brokers force clients to buy when prices are high","Price charts are delayed by one day","Tops and bottoms are announced in advance"],
+ h:"When does a stock feel safest to buy? When does it feel scariest to hold?",
+ w:"A stock feels safest after it has already gone up a lot, and scariest after it has already fallen a lot. So emotions push people to do the exact opposite of buy low, sell high. A written plan is the cheapest cure.",
+ e:"Your neighbour doubles his money. You buy at the peak. It drops 20%, you cannot sleep, you sell. It recovers the following month, without you.",
+ t:[["FOMO","Fear of missing out. Buying because everyone else seems to be winning."],["Panic selling","Dumping shares out of fear rather than reasoning."],["Herd mentality","Following the crowd because it feels safer than thinking alone."]]},
+{r:4,q:"Why does volatility jump around big events like the Budget, elections or results?",
+ o:["Nobody knows the outcome, so prices swing more and option premiums become expensive","The exchange speeds up trading on event days","There are more market holidays around events","Brokers switch off stop-losses on those days"],
+ h:"Uncertainty has a price.",
+ w:"Before a big event, the market is pricing two or three very different futures at once. That uncertainty shows up as bigger swings and fatter option premiums. Once the result is out, the uncertainty dies and premiums can collapse within minutes.",
+ e:"India VIX climbs before election results. You buy a call, the market rises as you predicted, and the call still loses value because the fear premium vanished. That is an IV crush.",
+ t:[["Volatility","How much and how fast prices move."],["India VIX","The ‘fear gauge’. It shows how much movement traders expect in the Nifty."],["IV crush","A sharp drop in option premiums after an event, as uncertainty disappears."]]},
+{r:4,q:"Why does compounding reward people who start early?",
+ o:["Returns start earning their own returns, so growth snowballs with time","Older accounts are paid a higher rate","Early investors receive bonus shares from SEBI","Brokerage falls every year you stay invested"],
+ h:"A snowball rolling down a long hill.",
+ w:"In the early years compounding looks boring. Then the returns on your returns become bigger than your original money, and the curve bends upward. Time does more of the work than talent. This is an illustration of the maths, not a promised return.",
+ e:"₹1 lakh growing at 12% a year becomes about ₹3.1 lakh in 10 years, ₹9.6 lakh in 20 and ₹30 lakh in 30. The last ten years add more than the first twenty.",
+ t:[["Compounding","Earning returns on your earlier returns as well as on your original money."],["CAGR","Compound annual growth rate. The smooth yearly rate that links start value to end value."],["Rule of 72","Divide 72 by the yearly return to estimate years to double. At 12%, about 6 years."]]},
+{r:4,q:"Why do markets sometimes rise on bad economic news?",
+ o:["Traders bet that weak data will push the central bank to cut interest rates","Traders misread the numbers","Bad news is hidden from the public for a week","Exchanges add points to the index to keep people calm"],
+ h:"The market is always looking at the next step, not this one.",
+ w:"Markets look ahead. Weak data today can mean cheaper loans tomorrow, and cheaper loans are good for share prices. So you get the strange headline: economy slows, market celebrates. It works until the news is bad enough to scare people about profits.",
+ e:"Growth numbers disappoint. Within an hour traders are pricing in a rate cut, and bank and real estate stocks rally. Bad news became good news.",
+ t:[["Forward-looking","Prices reflect what people expect to happen, not what just happened."],["Rate cut","The central bank lowering interest rates to support growth."],["Sentiment","The overall mood of the market: optimistic, fearful or confused."]]},
+
+/* ---------- ADDED SET: each carries its own level d (0 beginner, 1 trader, 2 pro) ---------- */
+{r:0,d:1,q:"What is an ETF?",
+ o:["A fund that tracks an index or asset and trades on the exchange like a share","A fixed deposit offered by the exchange","A tax you pay on every trade","A type of trading app"],
+ h:"Exchange Traded Fund. Read the three words slowly.",
+ w:"An ETF is a whole basket you can buy with one click. A Nifty ETF holds the Nifty companies in the same proportion, so you get the market without picking stocks, usually at a very low cost. It will never beat the index, and it will never embarrass you either.",
+ e:"Nifty rises 10% in a year. A Nifty ETF gives you roughly 10%, minus a small fee. You bought 50 companies for the price of one unit.",
+ t:[["ETF","Exchange Traded Fund. A fund that tracks an index or asset and trades like a share."],["Index fund","The same idea, but bought from the fund house at the day’s NAV instead of on the exchange."],["Expense ratio","The yearly fee a fund charges, as a percentage of your money."],["Tracking error","How far a fund’s return drifts from the index it copies."]]},
+{r:0,d:1,q:"What is the face value of a share?",
+ o:["A nominal value fixed in the company’s books, unrelated to the market price","The price at which the share traded yesterday","The lowest price the share can ever fall to","The price printed on your contract note"],
+ h:"It is an accounting label, not a price tag.",
+ w:"Face value is a number in the company’s books, often ₹1, ₹2 or ₹10. It matters when dividends are announced as a percentage and when shares are split. The market price is what buyers actually pay, and it can be thousands of times bigger.",
+ e:"Face value ₹10, market price ₹2,000. The company declares a 100% dividend. That is 100% of ₹10, so ₹10 a share, not ₹2,000. Many celebrations have been cancelled over this.",
+ t:[["Face value","The nominal value of a share in the company’s books."],["Market price","What the share actually trades for on the exchange right now."],["Stock split","One share is divided into several smaller ones. Same effect on your total value."]]},
+{r:0,d:1,q:"What is free float?",
+ o:["The shares actually available for the public to trade, excluding promoter and locked-in holdings","Shares given away free in a bonus issue","Money lying idle in your trading account","Shares that have no daily price limit"],
+ h:"Not every share of a company is up for sale.",
+ w:"Promoters and strategic holders sit on their shares. Free float is what is left for everyone else to trade. A small float means few shares to go around, so the price jumps and crashes more easily. Major indices also weight companies by free float.",
+ e:"A company has 10 crore shares and promoters hold 7.5 crore. Free float is 2.5 crore shares, or 25%. One large buyer can move that stock a lot.",
+ t:[["Free float","Shares that are available for public trading."],["Promoter holding","The percentage of the company the promoters own. A falling number deserves a question."],["Free-float market cap","Market cap counted only on the freely traded shares. Used to weight indices."]]},
+{r:0,d:2,q:"What is open interest?",
+ o:["The number of derivative contracts that are still open and not yet closed","The interest your broker charges on margin","The number of people watching a stock","The total quantity traded during the day"],
+ h:"Volume counts today’s action. This counts what is still alive.",
+ w:"Volume tells you how many contracts changed hands today. Open interest tells you how many are still outstanding. Price rising with open interest rising suggests fresh money is coming in. Price rising with open interest falling often means shorts are simply running for the exit.",
+ e:"A new buyer and a new seller create one contract: open interest +1. The buyer later sells it to someone else: volume rises, open interest stays the same. When a holder and a seller both close out, open interest falls by 1.",
+ t:[["Open interest","Total derivative contracts that are open at the end of the day."],["Volume","How many shares or contracts were traded in a period."],["Derivative","A contract whose value comes from something else, such as a stock or an index."],["Long unwinding","Buyers closing their positions. Price and open interest fall together."]]},
+{r:0,d:2,q:"What is the beta of a stock?",
+ o:["How much the stock tends to move compared with the overall market","The test version of a trading app","The profit a company makes per share","The discount offered in an IPO"],
+ h:"The market moves 1%. How dramatic is this stock about it?",
+ w:"A beta of 1 means the stock moves roughly in step with the market. Above 1, it exaggerates everything the market does. Below 1, it is the calm cousin. High beta feels wonderful in a rally and terrible in a fall.",
+ e:"The market falls 2%. A stock with beta 1.5 tends to fall around 3%. One with beta 0.6 tends to fall around 1.2%. Tendencies, not promises.",
+ t:[["Beta","A measure of how sensitive a stock is to market moves."],["High-beta stock","One that swings more than the market in both directions."],["Defensive stock","A steadier business, such as consumer staples, that usually falls less in bad times."],["Systematic risk","Market-wide risk that diversification cannot remove."]]},
+{r:0,d:2,q:"What is return on equity (ROE)?",
+ o:["Net profit divided by shareholders’ equity: the profit earned on each rupee of owners’ money","Revenue divided by the number of employees","The return you make on listing day","The exchange rate between the rupee and the dollar"],
+ h:"Owners put money in. How hard is that money working?",
+ w:"ROE shows how well a company turns its owners’ money into profit. A consistently high ROE points to an efficient business. One warning: heavy borrowing can pump up ROE, so always look at debt alongside it.",
+ e:"Shareholders’ equity ₹1,000 crore, net profit ₹200 crore. ROE is 20%. A similar company earning ₹80 crore on the same equity has 8%, barely ahead of a fixed deposit.",
+ t:[["ROE","Return on equity. Net profit ÷ shareholders’ equity."],["Shareholders’ equity","What belongs to the owners: assets minus liabilities."],["Net profit","What is left after all costs, interest and taxes."]]},
+{r:0,d:2,q:"What is the delta of an option?",
+ o:["How much the option’s premium changes when the underlying moves by ₹1","The gap between the bid and the ask","The number of days left to expiry","The brokerage charged per lot"],
+ h:"It is the option’s speedometer.",
+ w:"Delta tells you how fast the premium moves with the stock or index. An at-the-money call has a delta near 0.5, so it gains about 50 paise for every ₹1 rise. Far out-of-the-money options have tiny deltas, which is why Nifty moves 100 points and your cheap lottery call barely blinks.",
+ e:"Call delta 0.5 and Nifty rises 100 points: the premium rises about ₹50. A far OTM call with delta 0.1 gains only about ₹10 on the same move.",
+ t:[["Delta","Change in option premium for a ₹1 change in the underlying."],["At the money","An option whose strike is close to the current price."],["Option Greeks","Delta, theta, gamma and vega. Measures of what moves an option’s price."],["Underlying","The stock or index that the option is based on."]]},
+
+{r:1,d:0,q:"Why do companies list on the stock market?",
+ o:["To raise money from the public for growth and to let early investors sell their stake","Because the law requires every company to list","To avoid paying taxes","So that employees get discounts on products"],
+ h:"What does a growing business always need more of?",
+ w:"A business needs money to build factories, hire people and expand. It can borrow, or it can sell a part of itself to the public. Listing also gives founders and early backers a market where they can finally sell some shares. In return, the company must publish its numbers every quarter for everyone to judge.",
+ e:"A restaurant chain wants 100 new outlets and needs ₹500 crore. Instead of a giant loan, it sells 20% of the company to the public and uses that money.",
+ t:[["Listed company","A company whose shares trade on a stock exchange."],["Capital","Money a business uses to run and grow."],["Disclosure","Information a listed company must make public, such as quarterly results."]]},
+{r:1,d:2,q:"Why does a weaker rupee usually help Indian IT companies?",
+ o:["They earn in dollars, so each dollar converts into more rupees","Their employees are paid in dollars","Imports become cheaper for them","The RBI pays exporters a bonus"],
+ h:"Revenue in dollars, salaries in rupees.",
+ w:"IT exporters bill clients abroad in dollars and pay most of their costs in rupees. When the rupee weakens, the same dollar revenue becomes more rupees, and profit improves without any extra work. Importers such as oil companies and airlines feel the opposite effect.",
+ e:"Revenue of 1 million dollars. At ₹80 to the dollar that is ₹8 crore. At ₹84 it is ₹8.4 crore. An extra ₹40 lakh without winning a single new client.",
+ t:[["Exporter","A business that sells abroad and earns in foreign currency."],["Currency depreciation","A fall in the value of a currency against others."],["Importer","A business that buys from abroad. A weak rupee raises its costs."]]},
+{r:1,d:2,q:"Why do bond prices fall when interest rates rise?",
+ o:["New bonds pay more, so older lower-paying bonds must get cheaper to attract buyers","The government taxes older bonds more heavily","Bonds expire when rates change","Banks stop accepting old bonds"],
+ h:"Would you pay full price for a 6% bond when the shop next door sells 8%?",
+ w:"A bond’s interest payment is fixed when it is issued. If new bonds start paying more, nobody wants the old one at full price. Its price falls until the buyer’s effective return matches the new rate. Price and yield sit on a see-saw.",
+ e:"You hold a bond paying 6%. New bonds pay 8%. To sell yours, you must cut the price until the buyer earns roughly 8% on what they pay.",
+ t:[["Coupon","The fixed interest a bond pays on its face value."],["Yield","The return a buyer actually earns at the current bond price."],["Interest-rate risk","The risk that existing bonds lose value when rates go up."]]},
+{r:1,d:2,q:"Why is the futures price of a stock usually a little higher than its spot price?",
+ o:["Cost of carry: it includes the interest cost of holding the position until expiry","Futures traders are always more bullish","The exchange adds its fee into the futures price","A futures contract contains extra shares"],
+ h:"Buying futures means paying later. Money has a time value.",
+ w:"With futures you control the stock without paying the full amount today. That unpaid money can earn interest elsewhere, so the seller wants compensation, and it shows up as a slightly higher futures price. Expected dividends pull the other way. On expiry day the gap shrinks to zero.",
+ e:"Spot ₹1,000, one month to expiry, interest about 8% a year. A fair futures price is roughly ₹1,007. If it trades at ₹1,020, arbitrageurs sell futures and buy the stock.",
+ t:[["Spot price","The price for buying the share right now in the cash market."],["Cost of carry","The cost of holding a position until expiry, mainly interest."],["Premium and discount","Futures above spot is a premium. Below spot is a discount."],["Arbitrage","Locking in a low-risk profit from a price gap between two markets."]]},
+{r:1,d:2,q:"Why is heavy debt dangerous for a company when sales slow down?",
+ o:["Interest must be paid whether business is good or bad, so a small fall in sales can wipe out profit","Lenders take over the company the moment sales fall","Debt automatically doubles in a slowdown","Companies with debt are not allowed to pay salaries"],
+ h:"Which bill does not shrink when customers disappear?",
+ w:"Interest is a fixed cost. In good times debt boosts returns for shareholders. In bad times the interest bill stays the same while profit shrinks, so the fall in earnings is far steeper than the fall in sales. Debt is leverage, and leverage cuts both ways.",
+ e:"Operating profit ₹100 crore, interest ₹60 crore: ₹40 crore is left. Operating profit drops 30% to ₹70 crore: only ₹10 crore is left. A 30% dip became a 75% collapse.",
+ t:[["Debt-to-equity","Borrowed money compared with owners’ money. Higher means riskier."],["Interest coverage","Operating profit ÷ interest. How comfortably the company can pay its lenders."],["Financial leverage","Using debt to magnify returns, and losses."]]},
+
+{r:2,d:0,q:"How do you actually make money from owning shares?",
+ o:["The price rises and you sell higher, and some companies also pay dividends","The company pays you a fixed monthly salary","The exchange pays interest on your holdings","Your broker shares its commission with you"],
+ h:"There are two taps. One drips, one can gush.",
+ w:"Shares pay you in two ways. The price can go up, and you keep the difference when you sell. And some companies hand over part of their profit as dividends. Nothing is fixed or guaranteed in either, which is exactly why shares can beat a fixed deposit and can also lose to one.",
+ e:"Buy 10 shares at ₹500. A year later they are ₹600 and the company paid ₹10 a share. Your gain is ₹1,000 on price plus ₹100 in dividends.",
+ t:[["Capital gain","Profit from selling something for more than you paid."],["Dividend","Profit shared with shareholders, usually in cash per share."],["Unrealised gain","A profit on paper that you have not yet booked by selling."]]},
+{r:2,d:0,q:"How is a limit order different from a market order?",
+ o:["A limit order executes only at your price or better; a market order executes at once at the best available price","A limit order is only for big investors","A market order is free and a limit order is charged","A limit order works only after the market closes"],
+ h:"One says ‘buy it now’. The other says ‘buy it at my price or not at all’.",
+ w:"A market order cares about speed: get me in now, whatever the price. A limit order cares about price: fill me at this rate or leave it. Market orders always execute but can surprise you in thinly traded stocks. Limit orders protect your price but may never fill.",
+ e:"A stock is at ₹100. Market order: bought instantly, maybe at ₹100.40. Limit buy at ₹99: nothing happens unless a seller agrees to ₹99.",
+ t:[["Market order","Buy or sell immediately at the best price available."],["Limit order","Buy or sell only at a price you set, or better."],["Order book","The live list of all pending buy and sell orders for a stock."]]},
+{r:2,d:2,q:"How does an option seller make money?",
+ o:["They collect the premium upfront and keep it if the option expires worthless","The exchange pays them a fee for providing options","They profit only when the market moves a lot","They earn interest on the buyer’s margin"],
+ h:"Think of an insurance company.",
+ w:"The seller is the insurance company of the options world: collect the premium and hope nothing dramatic happens. Most options expire worthless, so sellers win often. But each win is small and capped, and one violent move can erase months of them. It is like picking up coins in front of a road roller.",
+ e:"Sell a 25,500 call for ₹80. Nifty expires at 25,400: you keep the ₹80. Nifty expires at 26,000: the call is worth ₹500 and you are down ₹420 a unit.",
+ t:[["Option writer","Another name for the option seller."],["Margin","The money you must put up to take a leveraged position."],["Naked option","An option sold with no hedge against a big move."]]},
+{r:2,d:2,q:"How does buying a put option protect a portfolio?",
+ o:["The put gains value when the market falls, offsetting part of the portfolio’s loss","It prevents your shares from being sold","It guarantees your stocks will rise","It converts your shares into cash automatically"],
+ h:"You insure a car. You can insure a portfolio.",
+ w:"A put rises in value when prices fall. Hold shares and a put together, and the put’s gain cushions the fall in your shares. If the market rises instead, the put expires and you lose the premium, exactly like an insurance premium in a year with no accident.",
+ e:"Portfolio ₹10 lakh. You spend ₹15,000 on index puts. Market falls 10%: shares lose about ₹1 lakh and the puts might gain around ₹70,000. Market rises: you lose the ₹15,000 and sleep well anyway.",
+ t:[["Hedge","A position taken to reduce the risk of another position."],["Put option","The right to sell at a fixed price. A bet on a fall."],["Protective put","Owning shares and buying a put on them as insurance."]]},
+{r:2,d:2,q:"How does position sizing keep a trader alive?",
+ o:["You fix the maximum loss per trade first, then work out the quantity from your stop-loss distance","You always buy the same number of shares","You put more money into trades you feel confident about","You split every order into two halves"],
+ h:"Decide the loss before you decide the quantity.",
+ w:"Most blown-up accounts did not die from bad analysis. They died from one oversized trade. Position sizing reverses the usual order of thinking: first fix how much you can afford to lose, then let the stop-loss distance tell you how many shares to buy.",
+ e:"Capital ₹2,00,000 and a 1% risk limit: ₹2,000 per trade. Stop-loss is ₹10 away. Quantity = 2,000 ÷ 10 = 200 shares. Ten losses in a row still leave about 90% of your capital.",
+ t:[["Position sizing","Choosing the quantity of a trade based on how much you are willing to lose."],["Risk per trade","The share of capital you allow one trade to lose, often 1% to 2%."],["Drawdown","The fall in your account from its highest point."]]},
+
+{r:3,d:0,q:"What if a company keeps making losses year after year?",
+ o:["Its share price usually falls over time, and shareholders can lose most or all of their money","The government repays the shareholders","The share price stays fixed until profits return","Shareholders must pay the losses from their own pocket"],
+ h:"A share is a slice of a business. What is a slice of a sinking business worth?",
+ w:"A share is only worth something because the business behind it earns money, or is expected to. Keep losing money and the company burns cash, borrows more, and may eventually shut down. One comfort: you can lose only what you invested. Nobody sends shareholders the company’s bills.",
+ e:"A ₹200 stock reports losses for five years. It drifts to ₹20, then gets suspended. The ‘cheap at ₹20’ buyers learn that cheap can get cheaper.",
+ t:[["Loss-making company","A business that spends more than it earns."],["Limited liability","A shareholder can lose only the money invested, nothing more."],["Delisting","Removal of a share from the exchange, after which trading it becomes very hard."]]},
+{r:3,d:0,q:"What if big news comes out at night when the market is closed?",
+ o:["The stock can open next morning at a very different price from yesterday’s close","Nothing. Prices can only change slowly during market hours","The exchange opens at night for one hour","Yesterday’s closing price is guaranteed for the first hour"],
+ h:"The news does not wait for 9:15.",
+ w:"Buyers and sellers digest the news overnight and place their orders before the bell. The opening price reflects all of it at once, so the stock can jump or drop straight past the prices in between. Your stop-loss cannot save you from a price that never traded.",
+ e:"A stock closes at ₹500. At 8 pm the company reports a fraud. Next morning it opens at ₹425. Nobody got a chance to sell at ₹490, ₹470 or ₹450.",
+ t:[["Gap up","When a stock opens well above the previous close."],["Gap down","When a stock opens well below the previous close, skipping the prices in between."],["Pre-open session","The short window before regular trading in which the opening price is worked out."],["Overnight risk","The risk of holding a position while the market is shut."]]},
+{r:3,d:0,q:"What if your stock is down 40% but you have not sold it?",
+ o:["Your wealth has really fallen. It is an unrealised loss, and selling only makes it final","It is not a loss at all until you sell","The broker restores the price if you wait a year","You must sell within 30 days"],
+ h:"What would someone pay you for those shares today?",
+ w:"‘It is not a loss until I sell’ is the most expensive sentence in the market. Your shares are worth what a buyer will pay today, not what you paid. Holding on can be the right call if the business is sound. It should be a decision, not a hiding place.",
+ e:"Bought at ₹100, now ₹60. To get back to ₹100 the stock must rise 67%, not 40%. Falls and recoveries are not symmetrical.",
+ t:[["Unrealised loss","A loss on paper, on something you still hold."],["Realised loss","A loss that is locked in because you sold."],["Break-even","The price at which you would have neither profit nor loss."]]},
+{r:3,d:2,q:"What if you sell a call option without owning the stock, and the stock rockets?",
+ o:["Your loss keeps growing as the price rises, with no upper limit, and the broker demands more margin","Your loss is limited to the premium you received","The exchange cancels the contract","You pay a fixed penalty equal to the strike price"],
+ h:"How high can a share price go?",
+ w:"The seller of a call has promised to deliver at the strike price, however high the market goes. There is no ceiling on a share price, so there is no ceiling on the loss. The reward was a small premium. This lopsided deal is why brokers ask for large margins from option sellers.",
+ e:"Sell a 1,000 call for ₹20. Surprise takeover news and the stock opens at ₹1,300. The call is worth ₹300. You are down ₹280 a share for a ₹20 reward.",
+ t:[["Naked call","A call sold without owning the stock or any hedge."],["Covered call","A call sold against shares you already own, which caps the risk."],["Margin call","The broker asking for more money, or closing your trade, because losses ate your margin."],["Tail risk","The small chance of a very large, very painful move."]]},
+{r:3,d:2,q:"What if a company announces a buyback of its own shares?",
+ o:["Fewer shares remain, so earnings per share rise, which often supports the price","All shareholders are forced to sell","It means the company is shutting down","Every shareholder’s holding doubles"],
+ h:"Same profit, fewer slices.",
+ w:"In a buyback the company uses its cash to purchase and cancel its own shares. The same profit is now divided among fewer shares, so each share earns more. It is often read as management saying the stock is cheap. Sceptics ask whether the company had nothing better to do with the cash.",
+ e:"Profit ₹100 crore on 10 crore shares: EPS ₹10. The company buys back 1 crore shares. Now 9 crore shares: EPS ₹11.1, without earning a rupee more.",
+ t:[["Buyback","A company purchasing its own shares from shareholders."],["EPS","Earnings per share. Total profit divided by total shares."],["Shares outstanding","The total number of a company’s shares held by all investors."]]},
+
+{r:4,d:0,q:"Why is a big win early on often dangerous for a new trader?",
+ o:["It creates overconfidence, so they bet bigger and drop their rules just before luck runs out","Brokers raise charges for winners","Winning accounts are audited by the exchange","Profits are frozen for a year"],
+ h:"Was it skill, or was the whole market going up that week?",
+ w:"A lucky first win teaches the wrong lesson: this is easy. The next trade is bigger, the stop-loss is skipped, and the market collects its fee with interest. In a rising market everyone looks like a genius. The test is what happens after the first real loss.",
+ e:"First trade: ₹5,000 profit in a day. Second trade: four times the size, no stop-loss. Result: ₹30,000 loss and a new interest in mutual funds.",
+ t:[["Beginner’s luck","Early wins that come from chance, not skill."],["Overconfidence","Trusting your own judgement more than the evidence supports."],["Risk management","The rules that limit how much any one mistake can cost."]]},
+{r:4,d:1,q:"Why do traders hold losing trades for months but sell winners within minutes?",
+ o:["Losses hurt more than gains please, so they avoid booking a loss and rush to lock in a small profit","Brokers block the sale of losing stocks","Winning stocks have shorter trading hours","Exchanges reward quick profit booking"],
+ h:"Which feels stronger: finding ₹1,000 or losing ₹1,000?",
+ w:"Booking a loss means admitting a mistake, so the mind postpones it. Booking a profit feels good, so the mind hurries. The result is small wins and large losses, the exact opposite of what makes money. The old rule says cut your losses and let your profits run.",
+ e:"Up ₹2,000 on one trade: sold in ten minutes. Down ₹8,000 on another: suddenly a ‘long-term view’. Do this for a year and the account holds only losers.",
+ t:[["Loss aversion","The tendency to feel a loss far more sharply than an equal gain."],["Disposition effect","Selling winners too early and holding losers too long."],["Let profits run","Staying in a winning trade while it keeps working."]]},
+{r:4,d:1,q:"Why does revenge trading after a loss usually make things worse?",
+ o:["Decisions are driven by anger, so position sizes grow and the usual rules get skipped","The exchange charges double after a loss","Stocks remember who lost money on them","Brokers slow down your orders after a loss"],
+ h:"The market does not know it owes you anything.",
+ w:"After a loss the goal quietly changes from making a good trade to getting the money back right now. That means bigger size, weaker setups and no patience. The market has no memory of your loss and no plan to refund it.",
+ e:"Morning loss: ₹3,000. Next trade is double size ‘to recover’. That loses ₹7,000. By 3 pm the day is down ₹25,000 and it started with a ₹3,000 problem.",
+ t:[["Revenge trading","Trading aggressively to win back a loss quickly."],["Trading plan","Written rules for entry, exit and size, made when you are calm."],["Daily loss limit","A fixed amount after which you stop trading for the day."]]},
+{r:4,d:1,q:"Why do small-cap stocks fall much harder than large caps in a crash?",
+ o:["Few buyers and thin trading mean that a little selling moves the price a lot","Small companies are banned from trading during crashes","Large caps are protected by the government","Small caps are exempt from circuit limits"],
+ h:"A narrow door and a crowd trying to leave.",
+ w:"In a panic everyone wants to sell and few want to buy. In a large company there are always some buyers. In a small one the buyers vanish, so each seller must accept a lower price than the last. Money also runs towards bigger, safer names when fear rises.",
+ e:"Large cap: lakhs of shares trade every minute, and a ₹1 crore sell order barely shows. Small cap: the same order can equal the whole day’s volume and knock the price down 5%.",
+ t:[["Small cap","A small company by market value. Higher growth potential, sharper falls."],["Liquidity","How easily you can buy or sell without moving the price."],["Impact cost","The price you lose because your own order moved the market."],["Flight to safety","Money moving from risky assets to safer ones during fear."]]},
+{r:4,d:2,q:"Why can a heavily shorted stock shoot up violently on a small piece of good news?",
+ o:["Short sellers rush to buy back to cut their losses, and that buying pushes the price even higher","The exchange removes the upper limit for such stocks","The company pays short sellers to buy","Good news is counted twice for shorted stocks"],
+ h:"To close a short, what must the short seller do?",
+ w:"Every short seller is a future buyer, because they must buy back to exit. When the price starts rising, their losses grow, and they scramble to cover. That buying lifts the price further, which hurts the remaining shorts, who then also buy. A chain reaction with no brakes.",
+ e:"A stock with huge short positions rises 5% on decent results. Shorts start covering, and it ends the week up 40% with no further news.",
+ t:[["Short squeeze","Price rises, short sellers rush to buy back, and their buying pushes the price even higher."],["Short interest","How much of a stock is currently sold short."],["Short covering","Buying back shares to close a short position."]]}
+];
+/* Levels for the original 35 questions, in file order. */
+var D0=[0,0,0,0,0,0,1, 0,1,1,1,1,0,0, 1,0,1,1,2,0,1, 2,1,1,1,1,0,2, 1,2,0,0,2,0,2];
+Q.forEach(function(q,i){if(q.d==null)q.d=D0[i];});
+var LEVELS=[
+  {name:"Beginner",blurb:"Plain basics for someone opening their first account."},
+  {name:"Trader",blurb:"Cause and effect, valuation, orders and the common traps."},
+  {name:"Pro",blurb:"Derivatives, bonds, currency and risk maths."},
+  {name:"Mixed",blurb:"Anything from all three levels."}
+];
+var level=0;
+try{var sv=Number(localStorage.getItem("wwtbat-level"));if(sv>=0&&sv<=3)level=sv;}catch(e){}
+function inLevel(q,lv){return !q.m&&(lv===3||q.d===lv);}
+
+/* ---------- TERM DRILL: one term, four angles (what is it, why it matters, how it works, what if) ---------- */
+var ANGLES=[["What is it","The meaning, in plain words"],["Why it matters","The reason anyone cares"],["How it works","The mechanics, often with numbers"],["What if","What happens when things change"]];
+var TERMS=[
+{term:"Stop-loss",def:"An order that closes your position at a set price to limit the loss.",qs:[
+ {q:"Which of these is a stop-loss?",o:["A sell order at ₹190, placed in advance on a stock you bought at ₹200","A promise from your broker to refund losses","The lowest price a stock can touch in a day","A rule that stops trading after 3 pm"],h:"It is an order, and you place it yourself.",w:"A stop-loss is simply an instruction you give in advance: if the price reaches this level, get me out. Nobody refunds anything. It only limits how much one bad trade can cost.",e:"Bought at ₹200, stop at ₹190. If the trade fails, the damage is about ₹10 a share, and you decided that number yourself."},
+ {q:"Why do experienced traders fix the stop-loss before entering a trade?",o:["The decision is made calmly, before money and emotion get involved","The exchange rejects orders that do not have one","It guarantees a profit","It lowers the brokerage"],h:"When do you think more clearly: before the trade or in the middle of a loss?",w:"Once you are in a losing trade, your brain starts negotiating. It will come back. Just a little more. A stop-loss chosen in advance is your calm self protecting you from your panicking self.",e:"Trader A decides the exit before buying and loses ₹2,000. Trader B decides ‘later’, and later turns out to be ₹14,000."},
+ {q:"You buy 300 shares at ₹300 and will accept a loss of ₹4,500 at most. Where does the stop-loss go?",o:["₹285","₹255","₹295.50","₹300"],h:"Divide the rupee loss you accept by the number of shares.",w:"₹4,500 ÷ 300 shares = ₹15 a share. ₹300 − ₹15 = ₹285. The stop-loss price comes out of your risk limit, not out of a feeling about the chart.",e:"Want a wider stop at ₹270 with the same ₹4,500 risk? Then buy 150 shares, not 300."},
+ {q:"What if you keep moving your stop-loss lower each time the price gets close to it?",o:["You no longer have a stop-loss, only a growing loss with a moving excuse","Your risk goes down each time","The broker averages your price for you","The stock recovers faster"],h:"A boundary that moves whenever it is tested is not a boundary.",w:"A stop-loss works only if it is final. Shifting it down is the same as having none, with the added pain of watching it happen in slow motion.",e:"Stop at ₹190, then ₹180, then ₹165. The planned ₹10 loss is now ₹35 a share and the trade has been renamed an investment."}]},
+{term:"Leverage",def:"Using borrowed funds to take a position larger than your own capital.",qs:[
+ {q:"Which situation is leverage?",o:["Holding ₹5 lakh of stock with only ₹1 lakh of your own money","Buying five different stocks","Holding a stock for five years","Buying a stock at its 52-week low"],h:"Whose money is the other ₹4 lakh?",w:"Leverage means your position is bigger than your own capital. The difference is funded by the broker, or built into products like futures and options.",e:"₹1 lakh of yours controlling ₹5 lakh of stock is 5x leverage."},
+ {q:"Why do brokers offer leverage at all?",o:["Bigger positions mean more trading, and so more brokerage and interest for them","To protect clients from losses","Because leverage costs them less than cash","Because small accounts are not allowed to trade without it"],h:"Follow the money.",w:"Leverage lets clients trade larger sizes, and larger sizes generate more revenue for the broker. It is a product being sold, not a favour. Use it only when the maths works for you.",e:"On ₹1 lakh you might trade ₹1 lakh. With 5x you trade ₹5 lakh, and the broker earns on all five."},
+ {q:"With 5x leverage, a 1% move in the stock changes your own capital by about how much?",o:["5%","1%","0.2%","50%"],h:"Multiply.",w:"Leverage multiplies the move: 1% × 5 = 5% on your capital, up or down. The stock has no idea you borrowed.",e:"₹1 lakh capital, ₹5 lakh position. A 1% fall is ₹5,000, which is 5% of your money."},
+ {q:"What if your leveraged position falls and your margin runs short?",o:["The broker asks for more money or closes the position, often at the worst moment","The broker waits patiently until the price recovers","The loss is shared equally with the broker","The exchange cancels the trade"],h:"The broker lent you money. Lenders protect themselves first.",w:"This is a margin call. If you cannot add funds, the broker sells your position to recover its money. That forced sale usually happens near the day’s low, because that is exactly when margins run out.",e:"Your position is squared off at ₹92. By closing, the stock is back at ₹100. You were right about the stock and still lost."}]},
+{term:"P/E ratio",def:"Price ÷ EPS. A quick read on how expensive a stock is relative to its profit.",qs:[
+ {q:"A stock has a P/E of 25. What does that mean?",o:["Buyers are paying ₹25 for every ₹1 of yearly profit per share","The stock will rise 25% this year","The company has 25 years of profits saved","The dividend is 25%"],h:"Price divided by earnings.",w:"P/E is the price tag on ₹1 of profit. At 25, you are paying 25 years’ worth of today’s earnings, because you expect those earnings to grow.",e:"EPS ₹40, price ₹1,000. P/E = 25."},
+ {q:"Why can two good companies in the same sector trade at P/E 15 and P/E 60?",o:["The market expects much faster profit growth from the second one","The second one has more shares","The first one is older","The exchange assigns P/E by company size"],h:"What are buyers paying extra for?",w:"A high P/E is the market paying in advance for future growth. If that growth arrives, the price was fair. If it does not, the P/E shrinks and the share price shrinks with it.",e:"Company A grows profit 8% a year, company B 35%. Buyers will pay far more per rupee of B’s current profit."},
+ {q:"Share price ₹900. Last year’s profit ₹300 crore. Total shares 10 crore. What is the P/E?",o:["30","3","90","300"],h:"First find earnings per share.",w:"EPS = ₹300 crore ÷ 10 crore shares = ₹30. P/E = ₹900 ÷ ₹30 = 30.",e:"If profit doubles and the price stays the same, P/E drops to 15. The stock got cheaper without the price moving."},
+ {q:"What if a stock with a P/E of 80 reports profit growth of only 5%?",o:["The price can fall hard, because the high P/E was paying for big growth","Nothing. The P/E is fixed by the exchange","The stock becomes safer, so it rises","The dividend increases automatically"],h:"Expensive tickets need a great show.",w:"A very high P/E leaves no room for disappointment. When growth slows, buyers are no longer willing to pay 80 times earnings, and the price adjusts down even though the company is still profitable.",e:"EPS ₹10 at P/E 80 is ₹800. EPS grows to ₹10.50 but the market now pays P/E 50. Price: ₹525."}]},
+{term:"Dividend",def:"Profit shared with shareholders, usually in cash per share.",qs:[
+ {q:"Where does a dividend come from?",o:["From the company’s profits, by decision of its board","From the exchange’s fee income","From the government","From other shareholders"],h:"Who earned the money in the first place?",w:"A dividend is the company handing part of its profit to its owners. The board decides how much to pay and how much to keep for growth.",e:"Profit ₹100 crore. The board pays out ₹30 crore as dividends and reinvests ₹70 crore."},
+ {q:"Why do some fast-growing companies pay no dividend at all?",o:["They prefer to reinvest profit in growth that may be worth more to shareholders later","They always make losses","Growing companies are banned from paying dividends","Dividends are allowed only after 25 years"],h:"A rupee paid out is a rupee not invested.",w:"If a company can earn 25% by reinvesting its profit, shareholders are usually better off letting it do so. No dividend is not a bad sign in itself. It depends on what the money is doing instead.",e:"A young company opens 50 new stores with its profit instead of paying ₹2 a share. The share price reflects the growth."},
+ {q:"A stock closes at ₹400. The dividend is ₹8 and tomorrow is the ex-date. Other things equal, where does it open?",o:["About ₹392","About ₹408","Exactly ₹400","About ₹320"],h:"The cash is leaving the company.",w:"On the ex-date the share trades without the right to that dividend, so its price adjusts down by roughly the dividend amount. ₹400 − ₹8 = ₹392.",e:"You hold ₹392 of share plus ₹8 of dividend. Same ₹400. No free money was created."},
+ {q:"What if you buy a share on the ex-dividend date itself?",o:["You do not get this dividend. The seller does","You get double the dividend","You get half the dividend","You get it one week late"],h:"Ex means ‘without’.",w:"To receive the dividend you must own the share before the ex-date. Buy on the ex-date and you get the share at the adjusted price, without the dividend.",e:"Ex-date is Thursday. Buy on Wednesday: dividend is yours. Buy on Thursday: it is not."}]},
+{term:"Call option",def:"The right, not the duty, to buy at a fixed price before expiry. A bet on a rise.",qs:[
+ {q:"What does the buyer of a call option actually own?",o:["A right to buy at the strike price, with no obligation to use it","The shares themselves","A loan from the broker","An obligation to buy on expiry day"],h:"Right, not duty.",w:"A call is a paid reservation. You may buy at the strike price if it suits you. If it does not, you walk away and lose only what you paid for the reservation.",e:"A 500 call lets you buy at ₹500 even if the stock is at ₹560. If the stock is at ₹470, you simply ignore it."},
+ {q:"Why would someone buy a call instead of the stock itself?",o:["A small premium controls a large position, and the maximum loss is known in advance","Calls never expire","Calls pay dividends","Calls cannot lose money"],h:"Less money in, and a fixed worst case.",w:"A call gives exposure to a big move for a small outlay, and the buyer can never lose more than the premium. The price for that comfort is time: the option can expire worthless.",e:"100 shares at ₹500 cost ₹50,000. A call on them might cost ₹2,000. Same upside above the break-even, very different outlay."},
+ {q:"Call strike ₹500, premium ₹20. At what price at expiry does the buyer start to profit?",o:["Above ₹520","Above ₹500","Above ₹480","Above ₹540"],h:"Strike plus what you paid.",w:"Break-even = strike + premium = ₹500 + ₹20 = ₹520. Between ₹500 and ₹520 the option has some value, but less than you paid for it.",e:"At ₹515 the call is worth ₹15. You paid ₹20. Right direction, ₹5 loss."},
+ {q:"What if the stock rises strongly, but only after your call has expired?",o:["You get nothing. Being right late is the same as being wrong","The option pays out late","Your premium is refunded","The option is extended automatically"],h:"The ticket had a date on it.",w:"Options need you to be right about direction and about timing. After expiry the contract no longer exists, whatever the stock does next.",e:"Your call expires on Thursday at zero. On Monday the stock jumps 8%. That jump belongs to someone else."}]},
+{term:"Put option",def:"The right to sell at a fixed price. A bet on a fall.",qs:[
+ {q:"A put option becomes more valuable when…",o:["the price of the underlying falls","the price of the underlying rises","the price does not move","the market is closed"],h:"It is the right to sell at a fixed price.",w:"A put lets you sell at the strike price. The lower the market price goes, the more that right is worth.",e:"A 1,000 put with the stock at ₹900 lets you sell at ₹1,000 something that is trading at ₹900. That is worth ₹100."},
+ {q:"Why do long-term investors sometimes buy puts on stocks they love?",o:["As insurance: the put pays if the stock falls, and they keep their shares","To receive more dividends","To increase their voting rights","Because puts earn interest"],h:"You insure things you want to keep.",w:"A put gains when the stock falls, which cushions the loss on the shares. The investor stays invested and pays a premium for the protection, like insuring a house you have no plan to sell.",e:"Before results day, an investor holding 500 shares buys puts. A bad result hurts the shares and pays on the puts."},
+ {q:"Put strike ₹1,000, premium ₹40. The stock expires at ₹900. What is the buyer’s profit per share?",o:["₹60","₹100","₹140","₹40"],h:"Value at expiry, minus what you paid.",w:"The put is worth ₹1,000 − ₹900 = ₹100 at expiry. Subtract the ₹40 premium. Profit = ₹60 a share.",e:"If the stock had expired at ₹970, the put would be worth ₹30 and the buyer would be down ₹10."},
+ {q:"What if you buy a put and the stock goes up instead?",o:["The put loses value and may expire worthless. Your loss is limited to the premium","Your loss is unlimited","You are forced to buy the shares","Your premium doubles"],h:"The buyer’s worst case is always the same.",w:"An option buyer can lose only the premium. If the stock rises, the right to sell at a lower price is useless, and the put expires at zero.",e:"Paid ₹40 for the put. Stock rallies. Loss: ₹40 a share, and not a rupee more."}]},
+{term:"Short selling",def:"Selling first and buying back later, to profit from a fall.",qs:[
+ {q:"Which trader is short?",o:["One who sold 100 shares at ₹500 hoping to buy them back at ₹450","One who bought a small quantity","One who holds for only one day","One who is short of cash"],h:"Sell first, buy later.",w:"Being short means you have sold something you intend to buy back cheaper. Your profit is the fall in price. It is the mirror image of buying.",e:"Sell at ₹500, buy back at ₹450. Gain: ₹50 a share."},
+ {q:"Why is short selling considered riskier than buying?",o:["A share can fall only to zero, but it can rise without any limit","It is illegal","Brokerage is ten times higher","Short sellers pay double tax"],h:"Compare the worst case on each side.",w:"A buyer’s worst case is the stock going to zero: a 100% loss. A short seller’s worst case has no ceiling, because the price can keep rising.",e:"Short at ₹100. The stock goes to ₹400. Loss: ₹300 a share, three times the selling price."},
+ {q:"You short 300 shares at ₹200. The price rises to ₹212 and you exit. Result?",o:["A loss of ₹3,600","A profit of ₹3,600","A loss of ₹12","A loss of ₹63,600"],h:"You sold at 200 and bought back at 212.",w:"You bought back ₹12 higher than you sold. ₹12 × 300 shares = ₹3,600 lost.",e:"Had it fallen to ₹188 instead, the same trade would show a ₹3,600 profit."},
+ {q:"What if good news hits a stock that thousands of traders have shorted?",o:["They rush to buy back together and the price can spike. A short squeeze","Nothing unusual happens","The exchange compensates the short sellers","Their positions are converted to delivery"],h:"Every short seller must eventually buy.",w:"All those shorts need to buy to exit. When they do it at the same time, their buying drives the price up further, which forces more of them out.",e:"A heavily shorted stock rises 5% on results and finishes the week up 40% with no more news."}]},
+{term:"Liquidity",def:"How easily you can buy or sell without moving the price.",qs:[
+ {q:"Which stock is more liquid?",o:["One where lakhs of shares trade daily with a 5 paise gap between bid and ask","The one with the highest share price","The one with the highest dividend","The one with the fewest shareholders"],h:"Lots of trading, tiny gap.",w:"Liquidity is about how many buyers and sellers are present. High volume and a tight bid-ask gap mean you can get in and out at a fair price whenever you want.",e:"A big bank stock: thousands of orders every second. An obscure small cap: three orders an hour."},
+ {q:"Why should a small trader care about liquidity?",o:["In an illiquid stock you may not be able to exit at a fair price when you need to","Liquid stocks pay more dividends","Illiquid stocks are tax-free","It matters only to large funds"],h:"Getting in is easy. Getting out is the test.",w:"Profit on paper means nothing if nobody will buy from you at that price. In thin stocks the exit can cost several percent, or not exist at all on a bad day.",e:"Your screen shows ₹50. The best buyer is at ₹47 for only 200 shares. You hold 5,000."},
+ {q:"Bid ₹49.50, ask ₹50.50. You buy 1,000 shares and sell them straight back. Result before charges?",o:["A loss of ₹1,000","No profit, no loss","A profit of ₹1,000","A loss of ₹100"],h:"You buy at the ask and sell at the bid.",w:"Buy at ₹50.50, sell at ₹49.50. That is ₹1 lost per share. ₹1 × 1,000 = ₹1,000, and the price never moved.",e:"In a liquid stock with a 5 paise gap, the same round trip costs ₹50."},
+ {q:"What if you place a large market order in a thinly traded stock?",o:["Your own order pushes the price against you and you get a poor average price","The exchange spreads it over a week","You get a better price for buying in bulk","It is always rejected"],h:"You will eat through the order book.",w:"A market order takes whatever sellers are available. In a thin stock there are few at each price, so your order climbs the ladder and fills at worse and worse prices.",e:"You want 5,000 shares. Only 300 are on offer at ₹50, 500 at ₹51, the rest at ₹53 and above. Your average is nowhere near ₹50."}]},
+{term:"Volatility",def:"How much and how fast prices move.",qs:[
+ {q:"A highly volatile stock is one that…",o:["swings up and down by large amounts in short periods","always goes up","rarely trades","pays high dividends"],h:"Think of a roller coaster, not an escalator.",w:"Volatility measures the size of the swings, not their direction. A volatile stock can make you a lot or cost you a lot in the same week.",e:"Stock A moves 0.5% on a typical day. Stock B moves 4%. B is far more volatile."},
+ {q:"Why do option premiums get costlier when volatility rises?",o:["Bigger expected swings mean a higher chance the option ends up valuable","The exchange raises its fees","Fewer options are made available","Brokers add a surcharge"],h:"An option is a bet on a big move.",w:"The more a price is expected to swing, the more likely it reaches the strike. Sellers demand more for taking that risk, so premiums rise even if the price has not moved yet.",e:"Before the Budget, the same Nifty call can cost ₹180. In a quiet week it might cost ₹110."},
+ {q:"What does India VIX tell you?",o:["How much movement traders expect in the Nifty over the coming weeks","Which stocks to buy","Yesterday’s trading volume","The RBI’s interest rate"],h:"It is nicknamed the fear gauge.",w:"India VIX is calculated from Nifty option prices. A high reading means traders are paying up for protection and expect big swings. A low reading means calm, sometimes too calm.",e:"VIX jumps before election results and usually falls right after, whatever the outcome."},
+ {q:"What if you trade the same quantity in a volatile stock as in a calm one?",o:["Your rupee risk is far larger in the volatile one, so the size should be smaller","The risk is the same","The volatile one is safer","The broker adjusts the size for you"],h:"Same shares, bigger swings.",w:"Risk is quantity times movement. If a stock moves four times as much, the same quantity carries four times the risk. Sensible traders cut size as volatility rises.",e:"500 shares of a stock that moves ₹2 a day: ₹1,000 swings. 500 shares of one that moves ₹10 a day: ₹5,000 swings."}]},
+{term:"Market cap",def:"Share price × total shares. What the market says the whole company is worth.",qs:[
+ {q:"Share price ₹250. Total shares 4 crore. What is the market cap?",o:["₹1,000 crore","₹250 crore","₹100 crore","₹4,000 crore"],h:"Multiply price by number of shares.",w:"₹250 × 4 crore shares = ₹1,000 crore. That is what it would cost, in theory, to buy the entire company at today’s price.",e:"If the price rises to ₹300, the market cap becomes ₹1,200 crore."},
+ {q:"Why is a ₹20 stock not necessarily cheaper than a ₹2,000 stock?",o:["Price per share ignores how many shares exist. Only the whole company’s value can be compared with its profits","₹20 stocks are always overvalued","Brokerage is higher on low-priced stocks","The exchange rounds off low prices"],h:"A pizza cut into 100 slices has cheap slices.",w:"A low share price just means the company is cut into many pieces. Whether it is cheap depends on what you pay for the whole business compared with what it earns.",e:"₹20 × 500 crore shares = ₹10,000 crore. ₹2,000 × 1 crore shares = ₹2,000 crore. The ₹20 stock is the far bigger, pricier company."},
+ {q:"How does a company move from mid cap to large cap?",o:["Its market value grows until it ranks among the biggest listed companies","It applies to the exchange and pays a fee","It issues bonus shares","It completes 25 years of listing"],h:"The label follows the size.",w:"Large, mid and small cap are rankings by market value. As a company’s price and value grow, it climbs the ranking. Nobody applies for the label.",e:"A mid cap triples in value over five years and enters the top 100 companies by market cap. It is now a large cap."},
+ {q:"What if a company splits each share into 10?",o:["The price falls to about a tenth, shares become ten times, and market cap stays the same","Market cap becomes ten times","Market cap falls to a tenth","The company becomes a small cap"],h:"More slices, same pizza.",w:"A split changes the number of pieces and the price of each piece. The company’s total value does not change because of it.",e:"1 crore shares at ₹5,000 = ₹5,000 crore. After a 10-for-1 split: 10 crore shares at ₹500 = ₹5,000 crore."}]},
+{term:"SIP",def:"Systematic Investment Plan. Investing a fixed amount at regular intervals.",qs:[
+ {q:"Which of these is a SIP?",o:["₹3,000 going into the same mutual fund on the 5th of every month","Buying whichever stock is tipped each month","A fixed deposit renewed every year","A one-time investment of ₹3 lakh"],h:"Fixed amount, fixed schedule.",w:"A SIP is a habit turned into an instruction: the same amount, into the same fund, on the same date. It removes the question of when to invest.",e:"₹3,000 a month for 10 years is ₹3.6 lakh invested, in 120 small steps."},
+ {q:"Why does a falling market actually help someone in the middle of a long SIP?",o:["The same instalment buys more units at lower prices, pulling down the average cost","The fund pays a bonus in falling markets","SIPs pause automatically in a fall","The NAV is frozen during a fall"],h:"A sale is good news for a buyer.",w:"If you are still buying for years, lower prices are a discount. More units now means more to gain when prices recover. A fall hurts mostly at the end, when you are about to withdraw.",e:"₹5,000 buys 100 units at ₹50. In a crash at ₹35 it buys about 143 units."},
+ {q:"A ₹6,000 monthly SIP buys at NAV ₹60 in month one and NAV ₹40 in month two. What is your average cost per unit?",o:["₹48","₹50","₹45","₹52"],h:"Total money divided by total units.",w:"Month one: 6,000 ÷ 60 = 100 units. Month two: 6,000 ÷ 40 = 150 units. ₹12,000 ÷ 250 units = ₹48. Lower than the simple average of ₹50, because more units were bought at the lower price.",e:"With the NAV back at ₹50, you are already in profit: 250 × 50 = ₹12,500."},
+ {q:"What if you stop your SIP every time the market falls?",o:["You skip exactly the cheap units that make a SIP work","You save tax","Your returns improve","The fund charges a penalty"],h:"When are the units cheapest?",w:"Stopping in a fall means you buy only when prices are high. That turns rupee cost averaging upside down. The instalments that feel worst are usually the most valuable ones.",e:"Two investors run the same SIP. One pauses during every crash. After ten years the one who kept going holds noticeably more units."}]},
+{term:"Circuit limit",def:"The maximum a stock is allowed to rise or fall in a day.",qs:[
+ {q:"A stock closed at ₹200 and has a 10% circuit limit. What is today’s allowed range?",o:["₹180 to ₹220","₹190 to ₹210","₹100 to ₹300","₹200 to ₹220"],h:"10% of 200, both ways.",w:"10% of ₹200 is ₹20. The stock can trade between ₹180 and ₹220 today. Orders outside that band are not accepted.",e:"With a 5% limit, the same stock could only move between ₹190 and ₹210."},
+ {q:"Why are circuit limits on small stocks often tighter, such as 5%?",o:["Small stocks are easier to push around, so extreme moves are slowed down","Small stocks trade for fewer hours","Large investors asked for it","To reduce brokerage"],h:"Which is easier to manipulate: a giant or a tiny company?",w:"A small company’s price can be moved with little money. Tighter limits slow down sudden spikes and collapses and give investors time to react.",e:"A penny stock on a 5% band needs many days to double. Without a band, it could do it in a morning and trap everyone by lunch."},
+ {q:"How do you recognise a stock locked at upper circuit?",o:["Only buy orders are pending at the limit price, with no sellers","Only sell orders are pending","The day’s volume is the highest of the year","The price is shown in blue"],h:"Everyone wants in. Who is selling?",w:"At upper circuit, buyers are queued up at the maximum price and nobody is willing to sell. Lower circuit is the reverse: a queue of sellers and no buyers.",e:"The order book shows 12 lakh shares on the buy side and zero on the sell side. That is an upper circuit lock."},
+ {q:"What if a stock you want is locked at upper circuit every day?",o:["Your buy order waits in the queue and may never execute, and chasing it is how people get trapped near the top","The exchange allots shares by lottery","It is a guaranteed profit once you get in","Your broker can buy it for you off the market"],h:"When it finally lets you in, ask why sellers have suddenly appeared.",w:"A stock that only goes up and cannot be bought looks irresistible. The day your order finally fills is often the day the early holders start selling.",e:"Ten upper circuits in a row, your order fills on day eleven, and day twelve opens at lower circuit."}]}
+];
+TERMS.forEach(function(T,ti){T.qs.forEach(function(x,a){Q.push({m:1,tm:ti,a:a,q:x.q,o:x.o,h:x.h,w:x.w,e:x.e,t:[[T.term,T.def]]});});});
+
+/* ---------- CASE STUDIES: w is the working, e is the takeaway. r is the tier (0 easiest). ---------- */
+var TIERS=[["Cash trades","Buy, sell, count the rupees"],["Costs and averages","Charges, average price, bonus, P/E"],["Leverage and shorts","Borrowed power and selling first"],["Options at expiry","What the option is worth and what you made"],["Combined positions","Selling options, hedging, futures"]];
+var CASES=[
+{r:0,q:"You buy 50 shares at ₹200 and sell them at ₹230. What is your profit?",o:["₹1,500","₹30","₹11,500","₹3,000"],h:"Gain per share, times the number of shares.",w:"Gain per share = ₹230 − ₹200 = ₹30. Profit = ₹30 × 50 = ₹1,500. You invested ₹10,000, so the return is 15%.",e:"Always think in two numbers: rupees made and percent made. ₹1,500 sounds small, 15% does not.",t:[["Capital gain","Profit from selling something for more than you paid."]]},
+{r:0,q:"You buy 100 shares at ₹150. The price drops to ₹120 and you sell. What is your loss in percent?",o:["20%","25%","30%","12%"],h:"Loss divided by what you paid, not by what you sold at.",w:"Loss per share = ₹30. On a buying price of ₹150 that is 30 ÷ 150 = 20%. In rupees: ₹30 × 100 = ₹3,000.",e:"Percent loss is always measured on your buying price. Dividing by ₹120 gives 25%, which is the rise you now need to recover.",t:[["Realised loss","A loss that is locked in because you sold."]]},
+{r:0,q:"A stock falls from ₹100 to ₹50. By what percent must it rise to get back to ₹100?",o:["100%","50%","75%","150%"],h:"The starting point is now ₹50.",w:"From ₹50, a rise of ₹50 is needed. 50 ÷ 50 = 100%. A 50% fall needs a 100% gain to undo it.",e:"Losses and recoveries are not symmetrical. This is the whole case for cutting losses early: a 10% loss needs 11% to recover, a 50% loss needs 100%.",t:[["Drawdown","The fall in your account from its highest point."],["Break-even","The price at which you would have neither profit nor loss."]]},
+{r:0,q:"You hold 200 shares priced at ₹500. The company pays a dividend of ₹10 a share. What do you receive, and what is the yield?",o:["₹2,000, a yield of 2%","₹10, a yield of 10%","₹2,000, a yield of 20%","₹1,00,000, a yield of 2%"],h:"Cash = dividend × shares. Yield = dividend ÷ price.",w:"Cash = ₹10 × 200 = ₹2,000. Yield = ₹10 ÷ ₹500 = 2%.",e:"Dividend yield tells you the income on today’s price. A ₹10 dividend is generous on a ₹100 share and tiny on a ₹5,000 one.",t:[["Dividend yield","Yearly dividend divided by share price. ₹5 on a ₹250 share is 2%."]]},
+{r:1,q:"You buy 100 shares at ₹100, then 100 more at ₹80. The price is now ₹85. What is your position showing?",o:["A loss of ₹1,000","A profit of ₹500","A loss of ₹1,500","A profit of ₹1,000"],h:"Find the average price first.",w:"Average price = (100×100 + 100×80) ÷ 200 = ₹90. Current price ₹85 is ₹5 below average. ₹5 × 200 = ₹1,000 loss.",e:"The second lot is in profit and the first is in loss, but the account sees one position at ₹90. Averaging lowered your cost and doubled your exposure.",t:[["Averaging down","Buying more as the price falls to reduce your average cost."],["Average price","Total money paid divided by total shares held."]]},
+{r:1,q:"You buy 100 shares at ₹500 and sell at ₹505. Brokerage, taxes and other charges on both sides total ₹300. What is your net result?",o:["A profit of ₹200","A profit of ₹500","A profit of ₹800","A loss of ₹300"],h:"Gross profit minus charges.",w:"Gross profit = ₹5 × 100 = ₹500. Net = ₹500 − ₹300 = ₹200. Charges took 60% of the trade.",e:"Small targets and frequent trades hand most of the profit to costs. Know your break-even after charges before you place the order.",t:[["Brokerage and charges","What you pay to trade: brokerage, taxes and exchange fees."],["Net profit","What is left after all costs, interest and taxes."]]},
+{r:1,q:"You hold 50 shares at ₹1,200. After a 1:1 bonus the price adjusts to ₹600, then rises to ₹660. What is your holding worth?",o:["₹66,000","₹33,000","₹1,32,000","₹60,000"],h:"How many shares do you hold after the bonus?",w:"A 1:1 bonus doubles your shares: 50 becomes 100. 100 × ₹660 = ₹66,000. Before the bonus you had 50 × ₹1,200 = ₹60,000, so the gain is ₹6,000, or 10%.",e:"The bonus created no wealth. The 10% rise afterwards did. Do not compare ₹660 with ₹1,200 and panic.",t:[["Bonus issue","Free extra shares given to existing shareholders in a fixed ratio."]]},
+{r:1,q:"A stock trades at ₹800 with EPS of ₹40. Next year EPS rises to ₹50 and the market still pays the same P/E. What is the new price?",o:["₹1,000","₹810","₹850","₹1,600"],h:"Work out today’s P/E, then apply it to the new EPS.",w:"P/E today = ₹800 ÷ ₹40 = 20. New price = 20 × ₹50 = ₹1,000. A 25% rise in profit became a 25% rise in price.",e:"Price = EPS × P/E. A stock rises when profit grows, when the market pays a higher multiple, or both. It falls the same two ways.",t:[["P/E ratio","Price ÷ EPS. A quick read on how expensive a stock is relative to its profit."],["EPS","Earnings per share. Total profit divided by total shares."]]},
+{r:2,q:"You have ₹50,000 and use 4x leverage to hold ₹2,00,000 of stock. It rises 3%. What is the return on your own capital?",o:["12%","3%","7.5%","48%"],h:"Profit on the full position, divided by your own money.",w:"Profit = 3% of ₹2,00,000 = ₹6,000. On your ₹50,000 that is 6,000 ÷ 50,000 = 12%. Leverage of 4x turned 3% into 12%.",e:"The same sum works in reverse. A 3% fall is a 12% loss, and interest on the borrowed amount is extra.",t:[["Leverage","Using borrowed funds to take a position larger than your own capital."]]},
+{r:2,q:"You hold ₹2,00,000 of stock using ₹40,000 of your own money. How far must the stock fall to wipe out your capital?",o:["20%","5%","50%","100%"],h:"Your money is one fifth of the position.",w:"A loss of ₹40,000 on a ₹2,00,000 position is 40,000 ÷ 2,00,000 = 20%. At 5x leverage, a 20% fall is a 100% loss.",e:"Quick rule: capital is gone after a fall of 100 ÷ leverage. At 5x that is 20%, at 10x only 10%. The broker will close you out before that.",t:[["Margin call","The broker asking for more money, or closing your trade, because losses ate your margin."]]},
+{r:2,q:"You short 200 shares at ₹450 and buy them back at ₹430. Charges total ₹400. What is your net result?",o:["A profit of ₹3,600","A profit of ₹4,000","A loss of ₹4,000","A profit of ₹4,400"],h:"You sold high and bought low. Then subtract the costs.",w:"Gain per share = ₹450 − ₹430 = ₹20. Gross = ₹20 × 200 = ₹4,000. Net = ₹4,000 − ₹400 = ₹3,600.",e:"A short makes money when the buy-back price is below the selling price. Charges are subtracted, never added, whichever direction you trade.",t:[["Short selling","Selling first and buying back later, to profit from a fall."],["Square off","Closing a position: buying back what you sold, or selling what you bought."]]},
+{r:2,q:"In 10 trades you win 4, making ₹3,000 each, and lose 6, losing ₹1,000 each. What is the overall result?",o:["A profit of ₹6,000","A loss of ₹2,000","No profit, no loss","A profit of ₹12,000"],h:"Add up the wins, add up the losses.",w:"Wins = 4 × ₹3,000 = ₹12,000. Losses = 6 × ₹1,000 = ₹6,000. Net = ₹6,000 profit, with a win rate of only 40%.",e:"You do not need to be right most of the time. You need your average win to be bigger than your average loss.",t:[["Risk-reward ratio","How much you risk for how much you hope to gain on a trade."],["Win rate","The share of your trades that make money."]]},
+{r:3,q:"You buy one lot (75 units) of a Nifty 25,000 call at ₹120. At expiry Nifty is at 25,300. What is your profit?",o:["₹13,500","₹22,500","₹9,000","₹180"],h:"What the option is worth at expiry, minus the premium, times the lot.",w:"Value at expiry = 25,300 − 25,000 = ₹300. Profit per unit = ₹300 − ₹120 = ₹180. Profit = ₹180 × 75 = ₹13,500.",e:"₹22,500 is the trap answer: it forgets the premium you paid. The premium of ₹120 × 75 = ₹9,000 was your cost.",t:[["Call option","The right, not the duty, to buy at a fixed price before expiry. A bet on a rise."],["Lot size","The fixed number of units in one derivative contract."]]},
+{r:3,q:"You buy one lot (75 units) of a Nifty 25,000 call at ₹150. At expiry Nifty is at 25,100. What is your result?",o:["A loss of ₹3,750","A profit of ₹7,500","A loss of ₹11,250","No profit, no loss"],h:"The market went your way. Did it go far enough?",w:"Value at expiry = 25,100 − 25,000 = ₹100. You paid ₹150. Loss per unit = ₹50. Loss = ₹50 × 75 = ₹3,750.",e:"Right direction, still a loss. The break-even was 25,150. An option buyer needs the move to be bigger than the premium.",t:[["Premium","The price you pay to buy the option."],["Break-even","The price at which you would have neither profit nor loss."]]},
+{r:3,q:"You buy a put with strike ₹1,000 at a premium of ₹30. The lot is 250 shares. The stock expires at ₹920. What is your profit?",o:["₹12,500","₹20,000","₹7,500","₹2,500"],h:"A put is worth strike minus price at expiry.",w:"Value at expiry = ₹1,000 − ₹920 = ₹80. Profit per share = ₹80 − ₹30 = ₹50. Profit = ₹50 × 250 = ₹12,500.",e:"A put pays when the price falls below the strike by more than the premium. Its break-even here was ₹970.",t:[["Put option","The right to sell at a fixed price. A bet on a fall."],["Strike price","The fixed price written into the option."]]},
+{r:3,q:"You buy a Nifty 25,000 call for ₹120. At what Nifty level at expiry do you make neither a profit nor a loss?",o:["25,120","25,000","24,880","25,240"],h:"The option must be worth exactly what you paid.",w:"The call is worth (Nifty − 25,000) at expiry. For that to equal the ₹120 premium, Nifty must be at 25,000 + 120 = 25,120.",e:"For a call: break-even = strike + premium. For a put: strike − premium. Work this out before buying, then ask honestly whether the market can get there in time.",t:[["Break-even","The price at which you would have neither profit nor loss."]]},
+{r:3,q:"You bought a 500 call for ₹20 (lot of 400 shares). At expiry the stock is ₹560, so the call is worth ₹60. In effect you buy at ₹500 and sell at ₹560. What is your profit?",o:["₹16,000","₹24,000","₹8,000","₹40"],h:"Gain from 500 to 560, minus what the option cost, times 400.",w:"Gain from the strike = ₹560 − ₹500 = ₹60 a share. Less the ₹20 premium = ₹40 a share. Profit = ₹40 × 400 = ₹16,000 on an outlay of ₹8,000.",e:"That is a 200% return while the stock moved 12%. The same leverage works against you: at ₹500 or below, the entire ₹8,000 is gone.",t:[["In the money (ITM)","An option that already has real value at the current price."],["Intrinsic value","The part of the premium that is real value at the current price."]]},
+{r:4,q:"You sell one lot (75 units) of a Nifty 25,500 call at ₹80. Nifty expires at 25,900. What is your result?",o:["A loss of ₹24,000","A profit of ₹6,000","A loss of ₹30,000","A loss of ₹6,000"],h:"You received ₹80. What do you owe at expiry?",w:"The call is worth 25,900 − 25,500 = ₹400 at expiry, and you must pay that. You received ₹80. Loss per unit = ₹320. Loss = ₹320 × 75 = ₹24,000.",e:"The most you could have made was ₹80 × 75 = ₹6,000. The loss was four times that. Option selling wins small and often, and loses big and rarely.",t:[["Option writer","Another name for the option seller."],["Naked option","An option sold with no hedge against a big move."]]},
+{r:4,q:"You own 250 shares bought at ₹1,000 and buy a 1,000 put for ₹25 (lot 250) as protection. The stock falls to ₹880 at expiry. What is your total result?",o:["A loss of ₹6,250","A loss of ₹30,000","No profit, no loss","A loss of ₹23,750"],h:"Add the loss on the shares to the profit on the put.",w:"Shares: (880 − 1,000) × 250 = −₹30,000. Put: worth ₹120, cost ₹25, profit ₹95 × 250 = +₹23,750. Total = −₹6,250, which is exactly the premium paid (₹25 × 250).",e:"With the put, the worst case was capped at the cost of the insurance. Without it, the same fall would have cost ₹30,000.",t:[["Protective put","Owning shares and buying a put on them as insurance."],["Hedge","A position taken to reduce the risk of another position."]]},
+{r:4,q:"You buy one lot (75 units) of Nifty futures at 25,000, putting up ₹2,00,000 as margin. Nifty falls to 24,600. What have you lost?",o:["₹30,000, which is 15% of your margin","₹400, which is 0.2% of your margin","₹30,000, which is 1.6% of your margin","₹2,00,000, your whole margin"],h:"Points lost times lot size, then compare with the margin.",w:"Fall = 25,000 − 24,600 = 400 points. Loss = 400 × 75 = ₹30,000. Against ₹2,00,000 of margin that is 15%. The index itself fell only 1.6%.",e:"One lot controls 25,000 × 75 = ₹18.75 lakh of index with ₹2 lakh. That is more than 9x leverage, which is why a 1.6% move felt like 15%.",t:[["Futures contract","An agreement to buy or sell at a fixed price on a future date. Both sides are obliged."],["Mark to market","Daily settling of profit and loss on open futures positions."]]}
+];
+CASES.forEach(function(c){c.m=2;Q.push(c);});
+
+/* ---------- CHART READING: c is the chart spec. cl closes, o0 first open, w wick size, ov exact candles [o,h,l,c],
+   gp gap opens, v volume, ln level lines [price,label], ma moving-average length, mk marked candles, lb letters, st axis step. ---------- */
+var CTIERS=[["Reading a candle","Body, wick, colour, volume"],["Trend","Up, down or going nowhere"],["Support and resistance","Floors, ceilings and breakouts"],["Signals and indicators","Gaps, averages and candle shapes"],["Trades on the chart","Entries, stops, targets and traps"]];
+var CHARTS=[
+{r:0,q:"The marked candle is green. What does that tell you about that day?",
+ c:{o0:99,cl:[100,102,101,103,102,106,105,107],mk:[5]},
+ o:["The price closed higher than it opened","The company declared a profit that day","The stock hit its upper circuit","The day’s volume was above average"],
+ h:"Colour compares two prices of the same day.",
+ w:"A candle’s colour compares the close with the open. Green means the price finished the day higher than it started. Red means it finished lower. Colour says nothing about news, circuits or volume.",
+ e:"The marked day opened at ₹102 and closed at ₹106. Buyers won that session, so the candle is green.",
+ t:[["Candlestick","A bar showing a period’s open, high, low and close."],["Body","The thick part of a candle, between the open and the close."]]},
+{r:0,q:"The marked candle has a long line above its body. What happened that day?",
+ c:{o0:98,cl:[100,102,104,106,107,106,104],ov:{4:[106,115,105.5,107]},mk:[4]},
+ o:["Price shot up during the day, but sellers pushed it back down before the close","Price never went above the body","Trading was halted at the top","Buyers were in full control at the close"],
+ h:"The line shows where price went. The body shows where it stayed.",
+ w:"The thin line is called a wick or shadow. Its top is the day’s high. A long upper wick means price travelled far up and was rejected. Buyers tried, sellers answered.",
+ e:"The marked day went as high as ₹115 but closed at ₹107. Anyone who bought near the top was already losing by evening.",
+ t:[["Wick (shadow)","The thin line on a candle showing the high and the low."],["Rejection","Price reaching a level and being pushed away from it."]]},
+{r:0,q:"The bars at the bottom show volume. On which marked day was trading heaviest?",
+ c:{o0:49.5,w:0.5,cl:[50,51,50.5,52,55,54.5,55,54],v:[30,35,28,40,95,45,38,33],lb:{1:"A",3:"B",4:"C",6:"D"}},
+ o:["Day C","Day A","Day B","Day D"],
+ h:"Tallest bar wins.",
+ w:"Each volume bar shows how many shares changed hands that day. The tallest bar is the busiest day. Here it is day C, which is also the day of the biggest price jump.",
+ e:"A big move on big volume means many traders took part. The same move on thin volume is easier to reverse.",
+ t:[["Volume","How many shares or contracts were traded in a period."]]},
+{r:0,q:"Using the price scale on the right, what was the highest price touched on the marked day?",
+ c:{o0:99,cl:[100,101,103,104,110,109,111],ov:{4:[104,112,102,110]},mk:[4],st:2},
+ o:["About ₹112","About ₹110","About ₹104","About ₹102"],
+ h:"The high is the top of the thin line, not the top of the body.",
+ w:"Read the very top of the wick against the scale: about ₹112. On a green candle the top of the body is the close (₹110) and the bottom of the body is the open (₹104). The bottom of the lower wick is the day’s low (₹102).",
+ e:"Four prices live in every candle: open, high, low, close. Traders shorten it to OHLC.",
+ t:[["OHLC","Open, high, low, close. The four prices a candle records."]]},
+
+{r:1,q:"What is the trend in this chart?",
+ c:{o0:98,cl:[100,103,106,104,102,105,109,112,110,108,111,115,118,116,114,117,121,124]},
+ o:["Uptrend: each peak and each dip is higher than the one before","Downtrend: each peak and each dip is lower than the one before","Sideways: price is stuck between the same high and low","No trend can ever be read from a chart"],
+ h:"Compare each dip with the dip before it.",
+ w:"An uptrend is a staircase: higher highs and higher lows. The dips matter as much as the peaks. As long as each dip stops above the previous one, buyers are still in charge.",
+ e:"Dips at about ₹102, ₹108 and ₹114. Peaks at ₹106, ₹112, ₹118 and ₹124. Every step is higher.",
+ t:[["Uptrend","A series of higher highs and higher lows."],["Higher low","A dip that stops above the previous dip."]]},
+{r:1,q:"What is the trend in this chart?",
+ c:{o0:126,cl:[124,121,118,120,122,119,115,112,114,116,113,109,106,108,110,107,103,100]},
+ o:["Downtrend: each peak and each dip is lower than the one before","Uptrend: each peak and each dip is higher than the one before","Sideways: price is stuck between the same high and low","A breakout"],
+ h:"Do the bounces reach as high as the earlier bounces?",
+ w:"A downtrend is the staircase going down: lower highs and lower lows. Every bounce fails below the previous bounce. Buying each dip here would have meant catching a falling knife again and again.",
+ e:"Bounces to about ₹122, ₹116 and ₹110, each lower than the last. The old line fits: the trend is your friend until it ends.",
+ t:[["Downtrend","A series of lower highs and lower lows."],["Lower high","A bounce that fails below the previous bounce."]]},
+{r:1,q:"How would you describe this market?",
+ c:{o0:98,cl:[100,104,107,105,101,99,102,106,108,104,100,98,101,105,107,103,100,102]},
+ o:["Sideways: price keeps moving between roughly the same high and low","A strong uptrend","A strong downtrend","A market crash"],
+ h:"Where did it start and where is it now?",
+ w:"Price keeps turning near ₹108 and near ₹98 and ends up where it began. That is a range, or sideways market. Trend-following ideas do badly here, because there is no trend to follow.",
+ e:"Markets spend a lot of their time going nowhere. Much money is lost by traders insisting on a trend that is not there.",
+ t:[["Range-bound","Price moving between a steady high and low without trending."],["Consolidation","A pause where price moves sideways after a move."]]},
+
+{r:2,q:"Price has turned up from the dashed line three times. What is that level called?",
+ c:{o0:114,w:0.8,cl:[112,108,104,101,105,110,113,109,104,100.5,104,109,114,110,105,101,106,111,115],ln:[[100,""]]},
+ o:["Support: a price where buyers have repeatedly stepped in","Resistance: a price where sellers have repeatedly stepped in","The lower circuit set by the exchange","The face value of the share"],
+ h:"It is holding the price up, like a floor.",
+ w:"Support is a price zone where buying has shown up before. Traders remember it, so they buy there again, which helps it hold. It is a zone of memory, not a guarantee.",
+ e:"Three dips to about ₹100, three bounces. Many traders will place buy orders just above ₹100 and stop-losses just below it.",
+ t:[["Support","A price zone where buying has repeatedly stopped a fall."]]},
+{r:2,q:"Price has turned down from the dashed line three times. What is that level called?",
+ c:{o0:136,w:0.8,cl:[138,142,146,149,145,140,137,141,146,149.5,145,141,138,142,147,149,144,140],ln:[[150,""]]},
+ o:["Resistance: a price where sellers have repeatedly stepped in","Support: a price where buyers have repeatedly stepped in","The upper circuit set by the exchange","The issue price of the IPO"],
+ h:"It is stopping the price, like a ceiling.",
+ w:"Resistance is a price zone where selling has shown up before. People who bought there earlier and got stuck are often waiting to exit at their cost, which adds to the selling.",
+ e:"Three rallies to about ₹150, three failures. Until price closes clearly above ₹150, that ceiling is still there.",
+ t:[["Resistance","A price zone where selling has repeatedly stopped a rise."]]},
+{r:2,q:"Look at the last candle and its volume bar. What has happened?",
+ c:{o0:138,w:0.8,cl:[140,144,148,145,141,143,147,149,146,142,145,148,149,147,148,156],v:[40,42,45,38,36,35,41,44,37,33,36,40,42,38,41,110],ln:[[150,"Resistance"]]},
+ o:["A breakout: price closed above resistance on much higher volume","A breakdown below support","Nothing unusual. A normal day","The stock hit its lower circuit"],
+ h:"Where did it close, and how many people took part?",
+ w:"After many failures at ₹150, the last candle closed well above it, and the volume bar is more than double the usual. That combination is called a breakout. High volume suggests real buying, not a stray order.",
+ e:"Breakouts fail often, so many traders wait for the close above the level, or for price to hold above it the next day, before trusting it.",
+ t:[["Breakout","Price closing beyond a support or resistance level."],["Volume confirmation","A move backed by clearly higher volume than usual."]]},
+{r:2,q:"Price broke below its old support, climbed back up to it and was pushed down again. What is that level acting as now?",
+ c:{o0:112,w:0.7,cl:[110,106,102,105,109,106,101.5,105,108,104,100.5,96,92,94,97,99,96,92,89],ln:[[100,"Old support"]]},
+ o:["Resistance: a broken support often turns into a ceiling","Support, exactly as before","A circuit limit","Nothing. Old levels have no meaning"],
+ h:"People who bought at ₹100 are now sitting on losses.",
+ w:"Everyone who bought near ₹100 is underwater after the break. When price returns to ₹100 they sell to get out at cost. That selling turns the old floor into a ceiling. Traders call it role reversal.",
+ e:"The rally stopped just under ₹100 and the fall resumed. The same logic works the other way: broken resistance often becomes support.",
+ t:[["Breakdown","Price closing below a support level."],["Role reversal","Old support acting as resistance, or old resistance acting as support."]]},
+
+{r:3,q:"The smooth blue line is a 5-day moving average. What does each point on it show?",
+ c:{o0:98,cl:[100,102,101,104,106,105,108,107,110,113,111,114,116,115,118,121,119,122],ma:5},
+ o:["The average closing price of the last 5 days","The highest price of the last 5 days","The exchange’s official fair price","A forecast for the next 5 days"],
+ h:"Moving, because the window slides forward each day.",
+ w:"Add the last five closes and divide by five. Tomorrow, drop the oldest day and add the newest. The result is a smoother line that shows direction without the daily noise. It always lags, because it is built from past prices.",
+ e:"Price staying above a rising average is a simple picture of an uptrend. It describes what has happened. It does not predict.",
+ t:[["Moving average","The average price over the last N periods, recalculated each period."],["Lagging indicator","A tool that follows price rather than leading it."]]},
+{r:3,q:"Look at the empty space between the two marked candles. What is it called?",
+ c:{o0:99,cl:[100,101,100,102,101,110,111,110,112],gp:{5:108},mk:[4,5]},
+ o:["A gap up: the stock opened well above the previous day’s range","A circuit halt","A missing day of data","A stock split"],
+ h:"No trades happened at those prices.",
+ w:"Something changed overnight, and the next morning buyers were willing to pay far more. The stock opened above the previous day’s high, leaving a zone where no trade took place. That is a gap up.",
+ e:"Closed near ₹101, opened at ₹108. Anyone short overnight woke up to a loss their stop-loss could not prevent.",
+ t:[["Gap up","When a stock opens well above the previous close."],["Overnight risk","The risk of holding a position while the market is shut."]]},
+{r:3,q:"The marked candle has almost no body, with lines on both sides. What does it show?",
+ c:{o0:97,cl:[100,103,106,109,112,112.1,110,107],ov:{5:[112,115,109,112.1]},mk:[5]},
+ o:["Indecision: price moved both ways but closed almost where it opened","Strong buying all day","Strong selling all day","The stock did not trade that day"],
+ h:"Open and close are nearly the same price.",
+ w:"This shape is called a doji. Buyers pushed up, sellers pushed down, and the day ended in a draw. After a strong run it can be an early sign that the move is tiring. It is a question mark, not a signal on its own.",
+ e:"Here the rally paused at the doji and the next two days closed lower. It does not always go this way, so traders wait for the following candle.",
+ t:[["Doji","A candle whose open and close are almost equal."],["Confirmation","Waiting for the next candle to agree before acting."]]},
+{r:3,q:"After a fall, the marked candle has a small body and a long line below it. What happened that day?",
+ c:{o0:123,cl:[120,117,114,111,108,108.5,111,114],ov:{5:[108,109,101,108.5]},mk:[5]},
+ o:["Sellers drove the price far down, but buyers pulled it back up by the close","Buyers drove the price far up, but sellers pulled it back down","The price did not move all day","The stock was locked at lower circuit"],
+ h:"Look at how far down it went and where it ended.",
+ w:"The price fell to about ₹101 during the day and still closed near ₹108.5. Sellers had control and lost it. This shape after a decline is called a hammer, and it hints that buyers are waking up.",
+ e:"The next two candles are green here. A hammer is a hint, not a promise. Many traders keep their stop-loss just below the hammer’s low.",
+ t:[["Hammer","A small body with a long lower wick, appearing after a fall."]]},
+{r:3,q:"Price keeps making new highs while the volume bars keep shrinking. What does that suggest?",
+ c:{o0:98,cl:[100,103,102,105,104,107,109,108,111,113],v:[90,84,76,70,62,55,47,40,34,28]},
+ o:["Fewer buyers are taking part, so the rally may be losing strength","The rally is getting stronger","The stock is about to be delisted","Volume has nothing to do with price"],
+ h:"Who is still buying up here?",
+ w:"A healthy rally attracts more participants as it goes. When price rises on less and less volume, fewer people are willing to buy at higher prices. The move can continue, but it is running on fumes.",
+ e:"Price and volume disagreeing like this is called a divergence. It is a warning to tighten stops, not an order to sell.",
+ t:[["Divergence","Price and an indicator, such as volume, moving in opposite directions."]]},
+
+{r:4,q:"The chart shows a planned trade: entry ₹200, stop-loss ₹190, target ₹230. What is the risk-reward ratio?",
+ c:{o0:190,cl:[192,195,198,196,199,201,200],ln:[[230,"Target 230"],[200,"Entry 200"],[190,"Stop-loss 190"]],st:10},
+ o:["1:3. Risking ₹10 to make ₹30","3:1. Risking ₹30 to make ₹10","1:1. Risk and reward are equal","1:23"],
+ h:"Distance to the stop versus distance to the target.",
+ w:"Risk = entry − stop = ₹200 − ₹190 = ₹10. Reward = target − entry = ₹230 − ₹200 = ₹30. Ratio 1:3.",
+ e:"At 1:3 you can be wrong two times out of three and still not lose money. Work this out before the trade, not after.",
+ t:[["Risk-reward ratio","How much you risk for how much you hope to gain on a trade."],["Target","The price at which you plan to book profit."]]},
+{r:4,q:"You bought at ₹100 with a stop-loss at ₹95, but did not honour it. Price is now ₹88. How much extra are you losing per share by ignoring the stop?",
+ c:{o0:97,cl:[98,100,101,99,97,95,93,91,89,88],ln:[[100,"Entry 100"],[95,"Stop-loss 95"]],st:5},
+ o:["₹7 more: a ₹12 loss instead of ₹5","₹5 more","₹12 more","Nothing extra. A loss is a loss"],
+ h:"Planned loss, actual loss, and the difference.",
+ w:"Planned loss = ₹100 − ₹95 = ₹5. Actual loss now = ₹100 − ₹88 = ₹12. Ignoring the stop has cost ₹7 a share extra, and the trade is still open.",
+ e:"On 500 shares that is ₹3,500 of extra loss for the comfort of not clicking ‘sell’ at ₹95.",
+ t:[["Stop-loss","An order that closes your position at a set price to limit the loss."]]},
+{r:4,q:"The marked candle closed above resistance, but the next candles fell straight back below it. What is this called?",
+ c:{o0:140,w:0.8,cl:[142,146,148,145,143,147,149,146,148,153,149,145,142],ln:[[150,"Resistance"]],mk:[9]},
+ o:["A false breakout, also known as a bull trap","A confirmed breakout","A stock split","A short squeeze"],
+ h:"Buyers were invited in, and then the door closed.",
+ w:"Price poked above ₹150, pulled in breakout buyers, and immediately reversed. Those buyers are now trapped above the market. This is why many traders want volume and a second day of strength before trusting a breakout.",
+ e:"Bought the breakout at ₹153, and three days later the price is ₹142. A stop-loss just under ₹150 would have limited the damage.",
+ t:[["False breakout","A move beyond a level that quickly reverses."],["Bull trap","A false breakout upward that traps buyers."]]},
+{r:4,q:"Price hit the same high twice, then fell below the low between the two peaks. What pattern is this?",
+ c:{o0:116,w:0.8,cl:[120,126,132,138,144,149,145,140,136,140,145,149.5,146,141,136,132,128],ln:[[150,"Peak level"],[135,"Low between peaks"]]},
+ o:["A double top: buyers failed twice at the same level","A double bottom","An uptrend continuing","A gap up"],
+ h:"It looks like the letter M.",
+ w:"Two attempts at about ₹150, two failures. When price then breaks the low between the peaks, at about ₹135, the pattern is complete. It is read as demand running out at that height.",
+ e:"Like every pattern it fails sometimes. Traders treat the break of the middle low as the trigger, not the second peak itself.",
+ t:[["Double top","Two peaks at a similar level followed by a break of the low between them."],["Neckline","The low between the two peaks. Its break completes the pattern."]]},
+{r:2,q:"The solid line joins the rising dips. What is it?",
+ c:{o0:97,w:0.8,cl:[100,104,108,105,103,107,112,110,107,111,116,114,111,115,120,118,115,119,124],tl:[[2,100.3,18,116.3]]},
+ o:["An uptrend line: a rising support that every dip has respected so far","A moving average of closing prices","A resistance line that price cannot cross","The exchange’s circuit limit"],
+ h:"Support does not have to be flat.",
+ w:"Join two or more rising dips with a straight line and extend it. That is an uptrend line. It works like a sloping floor: as long as dips stop on it, the trend is intact. Unlike a moving average, a trader draws it by hand.",
+ e:"Dips near ₹103, ₹107, ₹111 and ₹115 all sit on the same line. The more times a line is touched and holds, the more traders watch it.",
+ t:[["Trendline","A straight line joining a series of lows in an uptrend, or highs in a downtrend."]]},
+{r:2,q:"The two marked candles closed below the rising trendline. What does that warn?",
+ c:{o0:97,w:0.8,cl:[100,104,108,105,103,107,112,110,107,111,116,114,111,115,119,116,112,108],tl:[[2,100.3,17,115.3]],mk:[16,17]},
+ o:["The uptrend may be weakening: buyers no longer defended the rising dips","The uptrend has become stronger","Nothing. Trendlines are only decoration","The stock is about to hit its upper circuit"],
+ h:"The floor that held four times just gave way.",
+ w:"For weeks every dip found buyers at the line. This time it did not. A close below a well-tested trendline is an early warning that the trend is tiring. It is a warning, not proof, so many traders wait to see whether price can climb back above.",
+ e:"A trader who trailed the stop-loss just under the line was taken out near ₹113, with most of the earlier gain kept.",
+ t:[["Trendline break","A close beyond a trendline, hinting that the trend may be changing."],["Trailing stop","A stop-loss that is moved up as the price rises."]]},
+{r:3,q:"The lower panel is the RSI. It has moved above 70 on the latest candles. How is that usually read?",
+ c:{o0:99,cl:[100,101,100,102,101,103,102,104,107,110,113,117,116,120,124],rsi:6},
+ o:["Overbought: the rise has been fast and may pause or pull back, though strong trends can stay there","Oversold: the fall has been overdone","A guaranteed signal to sell everything","Volume is 70% above normal"],
+ h:"RSI measures how one-sided the recent moves have been.",
+ w:"RSI runs from 0 to 100 and compares recent gains with recent losses. Above 70 means almost all recent days were up. That is called overbought. It tells you the move is stretched. It does not tell you when it will stop.",
+ e:"In a strong bull run RSI can sit above 70 for weeks. Selling just because of the number has cost many traders the best part of a trend.",
+ t:[["RSI","Relative Strength Index. A 0 to 100 gauge of how strong recent gains are against recent losses."],["Overbought","Price has risen fast and far, by the indicator’s measure."]]},
+{r:3,q:"The lower panel is the RSI. It has dropped below 30 on the latest candles. How is that usually read?",
+ c:{o0:126,cl:[125,124,125,123,124,122,123,121,118,115,112,108,109,105,101],rsi:6},
+ o:["Oversold: the fall has been fast and may pause or bounce, though weak stocks can stay there","Overbought: the rise has been overdone","A guaranteed signal to buy","Only 30% of shares are being traded"],
+ h:"Almost every recent day was a down day.",
+ w:"Below 30 means recent losses heavily outweigh recent gains. That is called oversold. It suggests selling is stretched and a bounce is possible. A falling stock with bad news can stay oversold for a long time.",
+ e:"‘It is oversold, so it must go up’ is how people buy a stock at ₹101 on its way to ₹70. The indicator describes speed, not value.",
+ t:[["Oversold","Price has fallen fast and far, by the indicator’s measure."],["RSI","Relative Strength Index. A 0 to 100 gauge of how strong recent gains are against recent losses."]]},
+{r:4,q:"Three peaks, the middle one highest, and then a close below the line joining the dips. What pattern is this?",
+ c:{o0:108,w:0.8,cl:[112,118,124,130,126,122,128,134,140,134,128,122,127,131,126,121,117,114],ln:[[122,"Neckline"]]},
+ o:["Head and shoulders: often read as an uptrend turning down","A double bottom","A bull flag","A breakout to new highs"],
+ h:"Left shoulder, head, right shoulder.",
+ w:"The third rally could not even reach the second one. That lower peak shows buyers losing strength. When price then closes below the neckline, the pattern is complete and is read as the trend turning down.",
+ e:"Peaks at ₹130, ₹140 and ₹131, neckline at ₹122. Traders treat the neckline break as the trigger, not the shoulder itself. Like every pattern, it fails sometimes.",
+ t:[["Head and shoulders","Three peaks with the middle one highest, followed by a break of the neckline."],["Reversal pattern","A shape that suggests the current trend may be ending."]]},
+{r:4,q:"A sharp rise, a small downward drift on low volume between the two lines, then a jump to a new high. What is the middle part called?",
+ c:{o0:100,w:0.8,cl:[100,101,100,106,112,118,124,123,121,122,120,119,121,119,126,131],v:[30,28,29,80,85,90,88,45,40,38,35,33,34,32,82,90],tl:[[7,125.5,13,121.5],[7,120.5,13,116.5]]},
+ o:["A flag: a short pause before the earlier move continues","A double top","A head and shoulders","A trend reversal"],
+ h:"A pole, and something hanging from it.",
+ w:"After a fast run, early buyers book some profit and price drifts down gently on low volume. Nobody is rushing to sell. When buyers return with volume, the move resumes. The run-up is the pole and the drift is the flag.",
+ e:"Volume tells the story here: tall bars on the way up, short bars during the drift, tall bars again on the breakout.",
+ t:[["Flag","A small, low-volume drift against the trend after a sharp move."],["Continuation pattern","A shape that suggests the current trend will resume."]]},
+{r:4,q:"Price hit the same low twice, then rose above the high between the two lows. What pattern is this?",
+ c:{o0:134,w:0.8,cl:[130,124,118,112,106,101,105,110,114,110,105,100.5,104,109,114,118,122],ln:[[115,"High between lows"],[100,"Low level"]]},
+ o:["A double bottom: sellers failed twice at the same level","A double top","A downtrend continuing","A gap down"],
+ h:"It looks like the letter W.",
+ w:"Two attempts to push below about ₹100, two failures. When price then clears the high between the lows, at about ₹115, the pattern is complete. It is read as selling pressure running out.",
+ e:"It is the mirror image of a double top. The trigger is the break above the middle high, not the second low itself.",
+ t:[["Double bottom","Two lows at a similar level followed by a break of the high between them."]]}
+];
+CHARTS.forEach(function(c){c.m=3;Q.push(c);});
+
+function rnd(i,s){var x=Math.sin(i*12.9898+s*78.233)*43758.5453;return x-Math.floor(x);}
+function candles(c){
+  var w=c.w==null?1:c.w;
+  return c.cl.map(function(cl,i){
+    if(c.ov&&c.ov[i])return c.ov[i];
+    var o=i?c.cl[i-1]:c.o0;if(c.gp&&c.gp[i]!=null)o=c.gp[i];
+    return [o,Math.max(o,cl)+w*(0.2+0.8*rnd(i,1)),Math.min(o,cl)-w*(0.2+0.8*rnd(i,2)),cl];
+  });
+}
+function niceStep(x){var p=Math.pow(10,Math.floor(Math.log(x)/Math.LN10)),f=x/p;return (f<1.5?1:f<3.5?2:f<7.5?5:10)*p;}
+function chartSVG(c){
+  var K=candles(c),n=K.length,W=600,H=c.v?280:c.rsi?316:236,pt=16,pb=c.v?86:c.rsi?110:14,L=8,R=52,lo=Infinity,hi=-Infinity,s="",i;
+  K.forEach(function(k){lo=Math.min(lo,k[2]);hi=Math.max(hi,k[1]);});
+  (c.ln||[]).forEach(function(l){lo=Math.min(lo,l[0]);hi=Math.max(hi,l[0]);});
+  (c.tl||[]).forEach(function(t){lo=Math.min(lo,t[1],t[3]);hi=Math.max(hi,t[1],t[3]);});
+  var pad=(hi-lo)*0.08;lo-=pad;hi+=pad;
+  var step=(W-L-R)/n,bw=Math.min(22,step*0.62);
+  function y(v){return pt+(hi-v)/(hi-lo)*(H-pt-pb);}
+  function x(j){return L+step*(j+0.5);}
+  function f(v){return v.toFixed(1);}
+  var st=c.st||niceStep((hi-lo)/4);
+  for(var v=Math.ceil(lo/st)*st;v<=hi;v+=st){
+    s+='<line class="gr" x1="'+L+'" x2="'+(W-R)+'" y1="'+f(y(v))+'" y2="'+f(y(v))+'"/><text class="ax" x="'+(W-R+6)+'" y="'+f(y(v)+4)+'">'+Math.round(v)+'</text>';
+  }
+  (c.mk||[]).forEach(function(j){
+    s+='<rect class="mk" x="'+f(x(j)-step/2)+'" y="2" width="'+f(step)+'" height="'+(H-pb+4)+'"/>';
+    s+='<path class="ar" d="M'+f(x(j)-6)+' 4h12l-6 9z"/>';
+  });
+  K.forEach(function(k,j){
+    var up=k[3]>=k[0],top=y(Math.max(k[0],k[3])),bh=Math.max(1.6,Math.abs(y(k[0])-y(k[3])));
+    s+='<g class="'+(up?"cu":"cd")+'"><line x1="'+f(x(j))+'" x2="'+f(x(j))+'" y1="'+f(y(k[1]))+'" y2="'+f(y(k[2]))+'"/><rect x="'+f(x(j)-bw/2)+'" y="'+f(top)+'" width="'+f(bw)+'" height="'+f(bh)+'"/></g>';
+  });
+  if(c.ma){
+    var pts=[];for(i=c.ma-1;i<n;i++){var sum=0;for(var j2=i-c.ma+1;j2<=i;j2++)sum+=K[j2][3];pts.push(f(x(i))+","+f(y(sum/c.ma)));}
+    s+='<polyline class="ma" points="'+pts.join(" ")+'"/>';
+  }
+  (c.ln||[]).forEach(function(l){
+    s+='<line class="lv" x1="'+L+'" x2="'+(W-R)+'" y1="'+f(y(l[0]))+'" y2="'+f(y(l[0]))+'"/>';
+    if(l[1])s+='<text class="ll" x="'+(L+4)+'" y="'+f(y(l[0])-5)+'">'+l[1]+'</text>';
+  });
+  (c.tl||[]).forEach(function(t){s+='<line class="tl" x1="'+f(x(t[0]))+'" y1="'+f(y(t[1]))+'" x2="'+f(x(t[2]))+'" y2="'+f(y(t[3]))+'"/>';});
+  if(c.rsi){
+    var rt=H-96,rb=H-12,rp=[];
+    var ry=function(v){return rb-(v/100)*(rb-rt);};
+    s+='<line class="gr" x1="'+L+'" x2="'+(W-R)+'" y1="'+rt+'" y2="'+rt+'"/><line class="gr" x1="'+L+'" x2="'+(W-R)+'" y1="'+rb+'" y2="'+rb+'"/>';
+    [70,30].forEach(function(lv){s+='<line class="lv" x1="'+L+'" x2="'+(W-R)+'" y1="'+f(ry(lv))+'" y2="'+f(ry(lv))+'"/><text class="ax" x="'+(W-R+6)+'" y="'+f(ry(lv)+4)+'">'+lv+'</text>';});
+    for(i=c.rsi;i<n;i++){var g=0,l=0;for(var j3=i-c.rsi+1;j3<=i;j3++){var df=K[j3][3]-K[j3-1][3];if(df>0)g+=df;else l-=df;}rp.push(f(x(i))+","+f(ry(g+l?100*g/(g+l):50)));}
+    s+='<polyline class="ma" points="'+rp.join(" ")+'"/><text class="ll" x="'+(L+4)+'" y="'+(rt+14)+'">RSI</text>';
+  }
+  if(c.v){
+    var vm=Math.max.apply(null,c.v),base=H-26;
+    c.v.forEach(function(vv,j){var h=vv/vm*50;s+='<rect class="'+(K[j][3]>=K[j][0]?"cu":"cd")+' vb" x="'+f(x(j)-bw/2)+'" y="'+f(base-h)+'" width="'+f(bw)+'" height="'+f(h)+'"/>';});
+    s+='<line class="gr" x1="'+L+'" x2="'+(W-R)+'" y1="'+base+'" y2="'+base+'"/><text class="ax" x="'+(W-R+6)+'" y="'+(base-2)+'">Vol</text>';
+  }
+  if(c.lb)for(var key in c.lb)s+='<text class="lt" x="'+f(x(Number(key)))+'" y="'+(H-8)+'">'+c.lb[key]+'</text>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Candlestick price chart for this question">'+s+'</svg>';
+}
+
+var MODES=[
+  {name:"Classic rounds",blurb:"Five rounds from What is to Why it happens, at the level you choose."},
+  {name:"Term drill",blurb:"One term at a time, seen from several sides: what it is, why it matters, how it works, what if."},
+  {name:"Case studies",blurb:"Trades with real numbers. Work out the profit or loss, then check the full working."},
+  {name:"Chart reading",blurb:"A candlestick chart with every question. Read the candle, the trend, the level or the trade."}
+];
+var mode=0;
+try{var sm=Number(localStorage.getItem("wwtbat-mode"));if(sm>=0&&sm<=3)mode=sm;}catch(e){}
+function bk(m,lv){return m===0?lv:(m===1?"drill":m===2?"case":"chart");}
+function bestLabel(m,lv){return m===0?LEVELS[lv].name:MODES[m].name;}
+
+var RANKS = [
+  [-1e9,"Margin called","The broker has closed your positions and is typing a polite message. Every legend has this chapter. Read the explanations again and come back."],
+  [1,"Tip-group victim","You are trading on confidence, and confidence is not a strategy. The good part: every wrong answer above is now a lesson you got for free."],
+  [100000,"Chai-stall analyst","Strong opinions, mixed results. You know the words. A few more rounds and you will know the reasons too."],
+  [175000,"Disciplined trader","You understand cause and effect and you keep your capital safe. This is the level where people stop losing money for silly reasons."],
+  [250000,"Dalal Street shark","Sharp. You read the market’s logic quickly and rarely get fooled. One or two slips kept you from a perfect book."],
+  [325000,"Market wizard","Fifteen out of fifteen. Either you have done your homework for years or you wrote this quiz."]
+];
+
+var SET={edition:"paper",timer:0,life:true};
+try{var ss=JSON.parse(localStorage.getItem("wwtbat-settings")||"{}");if(ss.edition==="night")SET.edition="night";if([0,10,20,30].indexOf(ss.timer)>=0)SET.timer=ss.timer;if(ss.life===false)SET.life=false;}catch(e){}
+function applyEdition(){var r=document.documentElement;if(SET.edition==="night")r.setAttribute("data-edition","night");else r.removeAttribute("data-edition");}
+function saveSet(){try{localStorage.setItem("wwtbat-settings",JSON.stringify(SET));}catch(e){}applyEdition();}
+var GLYPH=["?","A\u2013Z","\u20B9\u00B1",""],SHORT=["Classic","Term drill","Case studies","Chart reading"];
+var CANDLE_ICON='<svg viewBox="0 0 48 40" aria-hidden="true"><g class="iu"><line x1="8" x2="8" y1="14" y2="38"/><rect x="4" y="20" width="8" height="12"/></g><g class="id"><line x1="24" x2="24" y1="8" y2="30"/><rect x="20" y="12" width="8" height="12"/></g><g class="iu"><line x1="40" x2="40" y1="2" y2="24"/><rect x="36" y="5" width="8" height="14"/></g></svg>';
+var S, stage = document.getElementById("stage");
+function inr(n){return (n<0?"−":"")+"₹"+Math.abs(n).toLocaleString("en-IN");}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function best(lv,v){var k="wwtbat-best-"+lv;try{if(v!=null)localStorage.setItem(k,String(v));return Number(localStorage.getItem(k))||0;}catch(e){return 0;}}
+
+function fresh(){return {level:level,mode:mode,screen:"start",left:0,confirmQuit:false,deck:[],info:[],perms:[],i:0,cap:START,picked:null,log:[],hintUsed:false,hedgeUsed:false,showHint:false,hidden:[],terms:[]};}
+function newGame(){
+  S=fresh();
+  function add(k,info){S.deck.push(k);S.info.push(info);S.perms.push(shuffle([0,1,2,3]));}
+  function pool(test){var ids=[];Q.forEach(function(q,k){if(test(q))ids.push(k);});return shuffle(ids);}
+  if(mode===1){
+    shuffle(TERMS.map(function(_,i){return i;})).slice(0,5).forEach(function(ti,n){
+      pool(function(q){return q.m===1&&q.tm===ti;}).slice(0,PER_ROUND).sort(function(a,b){return Q[a].a-Q[b].a;}).forEach(function(k){
+        add(k,{tag:"Term "+(n+1)+" of 5: "+TERMS[ti].term,sub:ANGLES[Q[k].a][0],stake:ROUNDS[n].stake});
+      });
+    });
+  }else if(mode===2||mode===3){
+    var cm=mode;
+    (cm===2?TIERS:CTIERS).forEach(function(T,r){
+      pool(function(q){return q.m===cm&&q.r===r;}).slice(0,PER_ROUND).forEach(function(k){
+        add(k,{tag:(cm===2?"Case file: ":"Chart: ")+T[0],sub:cm===2?"Work it out":"Read the chart",stake:ROUNDS[r].stake});
+      });
+    });
+  }else{
+    ROUNDS.forEach(function(R,r){
+      pool(function(q){return q.r===r&&inLevel(q,level);}).slice(0,PER_ROUND).forEach(function(k){
+        add(k,{tag:"Round "+(r+1)+": "+R.name,sub:LEVELS[level].name+" level",stake:R.stake});
+      });
+    });
+  }
+  S.left=SET.timer;S.screen="play";render();stage.scrollIntoView({block:"nearest"});
+}
+
+function drawBoard(){
+  var cap=document.getElementById("cap");
+  cap.textContent=inr(S.cap);
+  cap.className=S.cap>START?"up":S.cap<START?"down":"";
+  var svg=document.getElementById("chart"),W=300,H=74,max=325000,min=0,n=15,slot=W/n;
+  function y(v){return H-4-(Math.max(min,Math.min(max,v))-min)/(max-min)*(H-8);}
+  var s='<line x1="0" x2="'+W+'" y1="'+y(START)+'" y2="'+y(START)+'" style="stroke:var(--ink)" stroke-width="1" stroke-dasharray="3 3" opacity=".45"/>';
+  var c=START;
+  for(var k=0;k<n;k++){
+    var x=k*slot+slot*0.2,w=slot*0.6;
+    if(k<S.log.length){
+      var d=S.log[k],o=c;c+=d;var top=Math.min(y(o),y(c)),h=Math.max(2,Math.abs(y(o)-y(c))),col=d>0?"var(--up)":"var(--down)";
+      s+='<line x1="'+(x+w/2)+'" x2="'+(x+w/2)+'" y1="'+(top-3)+'" y2="'+(top+h+3)+'" style="stroke:'+col+'" stroke-width="1.5"/>';
+      s+='<rect x="'+x+'" y="'+top+'" width="'+w+'" height="'+h+'" style="fill:'+col+'"/>';
+    }else{
+      s+='<rect x="'+x+'" y="'+(H-3)+'" width="'+w+'" height="2" style="fill:var(--ink)" opacity=".25"/>';
+    }
+  }
+  svg.innerHTML=s;
+  var meta=document.getElementById("meta");meta.textContent="";
+  function m(label,val){var sp=el("span");sp.appendChild(document.createTextNode(label+" "));sp.appendChild(el("b",null,val));meta.appendChild(sp);}
+  if(S.screen==="start"||S.screen==="settings"){m("Questions per game","15");m("Question bank",String(Q.length));m("Timer",SET.timer?SET.timer+" sec":"off");}
+  else{
+    var right=S.log.filter(function(d){return d>0;}).length;
+    m("Mode",MODES[S.mode].name);m("Question",Math.min(S.i+1,15)+" of 15");m("Correct",right+" of "+S.log.length);m("P&L",(S.cap-START>0?"+":"")+inr(S.cap-START));
+  }
+}
+
+function render(){
+  drawBoard();stage.textContent="";
+  if(S.screen==="start")return startScreen();
+  if(S.screen==="settings")return settingsScreen();
+  if(S.screen==="end")return endScreen();
+  playScreen();
+}
+
+function goMenu(){S=fresh();render();stage.scrollIntoView({block:"nearest"});}
+function navBar(){
+  var nav=el("div","nav"),inGame=S.screen==="play"&&S.log.length>0&&!(S.picked!==null&&(S.i===S.deck.length-1||S.cap<=0));
+  if(S.confirmQuit){
+    nav.appendChild(el("span",null,"Leave this game? Your progress will be lost."));
+    var y=el("button","link","Yes, leave");y.type="button";y.id="quit-yes";y.onclick=goMenu;
+    var n=el("button","link","Keep playing");n.type="button";n.id="quit-no";n.onclick=function(){S.confirmQuit=false;render();};
+    nav.appendChild(y);nav.appendChild(n);
+  }else{
+    var b=el("button","link","← Main menu");b.type="button";b.id="back-btn";
+    b.onclick=function(){if(inGame){S.confirmQuit=true;render();}else goMenu();};
+    nav.appendChild(b);
+  }
+  return nav;
+}
+function rulesGrid(){
+  var ru=el("div","rules");
+  [["Right answer","The stake is added to your capital."],["Wrong answer","The same stake is deducted. Hit zero and the broker squares you off."],["Research report","One per game. Shows a hint for the question."],["Hedge","One per game. Removes two wrong options."],["Stakes","They rise through the game, from ₹5,000 on the first three questions to ₹25,000 on the last three."],["After every answer","A plain explanation, an example and a jargon buster."]].forEach(function(x){
+    var d=el("div");d.appendChild(el("h3",null,x[0]));d.appendChild(el("p",null,x[1]));ru.appendChild(d);
+  });
+  return ru;
+}
+function startScreen(){
+  var wrap=el("section","menu"),hd=el("div","menuhead");
+  var k=el("div","kicker");k.appendChild(el("span","tag","Main menu"));k.appendChild(el("span",null,Q.length+" questions in four sections"));hd.appendChild(k);
+  hd.appendChild(el("h2",null,"Pick your section. Every game is 15 questions and ₹1,00,000 of pretend money."));
+  wrap.appendChild(hd);
+  var cards=el("div","cards");
+  MODES.forEach(function(M,i){
+    var c=el("article","card"+(i===0?" wide":"")),main=el("div","cmain");
+    var top=el("div","ctop");top.appendChild(el("span","sec","Section "+"ABCD"[i]));
+    var g=el("span","glyph");if(i===3)g.innerHTML=CANDLE_ICON;else g.textContent=GLYPH[i];top.appendChild(g);main.appendChild(top);
+    main.appendChild(el("h3","ct",M.name));main.appendChild(el("p",null,M.blurb));
+    var n=Q.filter(function(q){return (q.m||0)===i;}).length,b=best(bk(i,level));
+    var meta=el("div","cmeta");meta.appendChild(el("span",null,n+" questions"));
+    meta.appendChild(el("span",null,b?"Best "+inr(b)+(i===0?" at "+LEVELS[level].name:""):"Not played yet"+(i===0?" at "+LEVELS[level].name:"")));
+    main.appendChild(meta);
+    var pb=el("button","go","Play "+SHORT[i]);pb.type="button";pb.id="play-"+i;
+    pb.onclick=function(){mode=i;try{localStorage.setItem("wwtbat-mode",String(i));}catch(e){}newGame();};
+    main.appendChild(pb);c.appendChild(main);
+    if(i===0)c.appendChild(levelPicker());
+    cards.appendChild(c);
+  });
+  wrap.appendChild(cards);
+  var ft=el("div","menufoot");
+  var sb=el("button","go ghost","Settings");sb.type="button";sb.id="settings-btn";sb.onclick=function(){S.screen="settings";render();stage.scrollIntoView({block:"nearest"});};ft.appendChild(sb);
+  var how=el("details","how");how.id="how";how.appendChild(el("summary",null,"How the game works"));how.appendChild(rulesGrid());ft.appendChild(how);
+  wrap.appendChild(ft);
+  stage.appendChild(wrap);
+}
+function settingsScreen(){
+  var sh=el("section","sheet");sh.appendChild(navBar());
+  var k=el("div","kicker");k.appendChild(el("span","tag","Settings"));k.appendChild(el("span",null,"Saved on this device"));sh.appendChild(k);
+  sh.appendChild(el("h2",null,"Set the rules of your trading floor."));
+  function row(id,title,desc,opts,cur,set){
+    var r=el("div","setrow"),d=el("div");d.appendChild(el("h3",null,title));d.appendChild(el("p",null,desc));r.appendChild(d);
+    var pk=el("div","pick");pk.setAttribute("role","group");pk.setAttribute("aria-label",title);
+    opts.forEach(function(o,i){
+      var b=el("button",null,o[1]);b.type="button";b.id=id+"-"+i;b.setAttribute("aria-pressed",String(o[0]===cur));
+      b.onclick=function(){set(o[0]);saveSet();render();var f=document.getElementById(id+"-"+i);if(f)f.focus();};
+      pk.appendChild(b);
+    });
+    r.appendChild(pk);sh.appendChild(r);
+  }
+  row("set-edition","Theme","Light is the MES default. Dark switches the accent to MES green.",[["paper","Light"],["night","Dark"]],SET.edition,function(v){SET.edition=v;});
+  row("set-timer","Question timer","Run out of time and the question counts as wrong. The clock applies from your next game.",[[0,"Off"],[30,"30 sec"],[20,"20 sec"],[10,"10 sec"]],SET.timer,function(v){SET.timer=v;});
+  row("set-life","Lifelines","Research report and Hedge, once each per game. Turn them off for a harder game.",[[true,"On"],[false,"Off"]],SET.life,function(v){SET.life=v;});
+  var r=el("div","setrow"),d=el("div");d.appendChild(el("h3",null,"Best scores"));
+  d.appendChild(el("p",null,S.resetDone?"Best scores cleared.":"Erase the best score saved for every section and level."));r.appendChild(d);
+  var pk=el("div","pick");
+  if(S.confirmReset){
+    var y=el("button",null,"Yes, erase");y.type="button";y.id="reset-yes";
+    y.onclick=function(){["0","1","2","3","drill","case","chart"].forEach(function(x){try{localStorage.removeItem("wwtbat-best-"+x);}catch(e){}});S.confirmReset=false;S.resetDone=true;render();};
+    var n=el("button",null,"Cancel");n.type="button";n.id="reset-no";n.onclick=function(){S.confirmReset=false;render();};
+    pk.appendChild(y);pk.appendChild(n);
+  }else{
+    var rb=el("button",null,"Reset best scores");rb.type="button";rb.id="reset-btn";rb.onclick=function(){S.confirmReset=true;S.resetDone=false;render();};pk.appendChild(rb);
+  }
+  r.appendChild(pk);sh.appendChild(r);
+  stage.appendChild(sh);
+}
+
+function levelPicker(){
+  var box=el("div","levels");box.appendChild(el("h3",null,"Difficulty"));
+  var seg=el("div","seg");seg.setAttribute("role","group");seg.setAttribute("aria-label","Difficulty");
+  LEVELS.forEach(function(L,i){
+    var n=Q.filter(function(q){return inLevel(q,i);}).length;
+    var b=el("button",null,L.name);b.type="button";b.id="level-"+i;b.setAttribute("aria-pressed",String(i===level));
+    b.appendChild(el("small",null,n+" questions"));
+    b.onclick=function(){level=i;try{localStorage.setItem("wwtbat-level",String(i));}catch(e){}
+      if(S.screen==="start")S.level=i;render();var f=document.getElementById("level-"+i);if(f)f.focus();};
+    seg.appendChild(b);
+  });
+  box.appendChild(seg);box.appendChild(el("p",null,LEVELS[level].blurb));
+  return box;
+}
+function playScreen(){
+  var q=Q[S.deck[S.i]],I=S.info[S.i],perm=S.perms[S.i],done=S.picked!==null;
+  var sh=el("section","sheet");sh.appendChild(navBar());
+  var k=el("div","kicker");k.appendChild(el("span","tag",I.tag));k.appendChild(el("span",null,I.sub+" \u00B7 at stake ±"+inr(I.stake)));sh.appendChild(k);
+  sh.appendChild(el("h2",null,q.q));
+  if(q.c){var cb=el("figure","chartbox");cb.innerHTML=chartSVG(q.c);cb.appendChild(el("figcaption",null,"Made-up example chart. Green closed up, red closed down."));sh.appendChild(cb);}
+  var opts=el("div","opts");
+  perm.forEach(function(oi,pos){
+    var b=el("button","opt");b.type="button";b.id="opt-"+pos;
+    b.appendChild(el("i",null,"ABCD"[pos]));b.appendChild(el("span",null,q.o[oi]));
+    if(S.hidden.indexOf(oi)>=0&&!done){b.classList.add("gone");b.disabled=true;}
+    if(done){b.disabled=true;if(oi===0)b.classList.add("right");else if(oi===S.picked)b.classList.add("wrong");}
+    else if(!b.disabled)b.onclick=function(){answer(oi);};
+    opts.appendChild(b);
+  });
+  sh.appendChild(opts);
+
+  if(!done){
+    var tools=el("div","tools");
+    var h=el("button","tool","Research report (hint)");h.type="button";h.id="tool-hint";h.disabled=S.hintUsed;
+    h.onclick=function(){S.hintUsed=true;S.showHint=true;render();};
+    var g=el("button","tool","Hedge (remove 2 wrong)");g.type="button";g.id="tool-hedge";g.disabled=S.hedgeUsed;
+    g.onclick=function(){S.hedgeUsed=true;S.hidden=shuffle([1,2,3]).slice(0,2);render();};
+    if(SET.life){tools.appendChild(h);tools.appendChild(g);}
+    if(SET.timer){var tm=el("span","timer"+(S.left<=5?" low":""),"Time "+S.left+"s");tm.id="timer";tools.appendChild(tm);}
+    tools.appendChild(el("span","keys","Keys: A B C D"));
+    sh.appendChild(tools);
+    if(S.showHint)sh.appendChild(el("p","hint","Research desk says: "+q.h));
+  }else{
+    var ok=S.picked===0,d=S.log[S.i];
+    var v=el("div","verdict "+(ok?"up":"down"));
+    v.appendChild(document.createTextNode(ok?pick(WIN):(S.picked===-1?"Time up.":pick(LOSE))));
+    v.appendChild(el("span",null,(d>0?"+":"")+inr(d)));
+    sh.appendChild(v);
+    var L=el("div","learn");
+    var a=el("div","full");a.appendChild(el("h3",null,q.m===2?"The working":"Why"));a.appendChild(el("p",null,q.w));L.appendChild(a);
+    var e=el("div","full eg");e.appendChild(el("h3",null,q.m===2?"The takeaway":"For example"));e.appendChild(el("p",null,q.e));L.appendChild(e);
+    var j=el("div","full");j.appendChild(el("h3",null,"Jargon buster"));j.appendChild(termList(q.t));L.appendChild(j);
+    sh.appendChild(L);
+    var last=S.i===S.deck.length-1||S.cap<=0;
+    var nb=el("button","go",last?"See the closing bell":"Next question");nb.type="button";nb.id="next-btn";
+    nb.onclick=function(){
+      if(last){S.screen="end";if(S.cap>best(bk(S.mode,S.level)))best(bk(S.mode,S.level),S.cap);}
+      else{S.i++;S.picked=null;S.showHint=false;S.hidden=[];S.left=SET.timer;}
+      render();stage.scrollIntoView({block:"start"});
+    };
+    sh.appendChild(nb);
+  }
+  stage.appendChild(sh);
+}
+var WIN=["Profit booked.","Green candle.","Bang on.","The market agrees with you."],LOSE=["Stop-loss hit.","Red candle.","The market disagrees.","Tuition fee paid."];
+function pick(a){return a[(S.i+S.deck[0])%a.length];}
+function termList(t){
+  var dl=el("dl");
+  t.forEach(function(x){var d=el("div");d.appendChild(el("dt",null,x[0]));d.appendChild(el("dd",null,x[1]));dl.appendChild(d);});
+  return dl;
+}
+function answer(oi){
+  if(S.screen!=="play"||S.picked!==null)return;
+  var q=Q[S.deck[S.i]],stake=S.info[S.i].stake,d=oi===0?stake:-stake;
+  S.picked=oi;S.log.push(d);S.cap+=d;
+  q.t.forEach(function(x){if(!S.terms.some(function(y){return y[0]===x[0];}))S.terms.push(x);});
+  render();
+}
+
+function endScreen(){
+  var rank=RANKS[0];
+  if(S.cap>0)RANKS.forEach(function(r){if(r[0]>0&&S.cap>=r[0])rank=r;});
+  if(S.cap>0&&S.cap<100000)rank=RANKS[1];
+  var right=S.log.filter(function(d){return d>0;}).length;
+  var sh=el("section","sheet");
+  var k=el("div","kicker");k.appendChild(el("span","tag","Closing bell"));k.appendChild(el("span",null,S.cap<=0?"Trading halted early":"All 15 questions done"));sh.appendChild(k);
+  sh.appendChild(el("div","rank",rank[1]));
+  sh.appendChild(el("p",null,rank[2]));
+  var st=el("div","stats");
+  [["Final capital",inr(S.cap)],["Profit or loss",(S.cap-START>0?"+":"")+inr(S.cap-START)],["Correct answers",right+" of "+S.log.length],["Terms learnt",String(S.terms.length)],["Best in "+bestLabel(S.mode,S.level),inr(Math.max(best(bk(S.mode,S.level)),S.cap>0?S.cap:0))]].forEach(function(x){
+    var d=el("div");d.appendChild(document.createTextNode(x[0]));d.appendChild(el("b",null,x[1]));st.appendChild(d);
+  });
+  sh.appendChild(st);
+  var br=el("div","btnrow");
+  var b=el("button","go","Play again");b.type="button";b.id="again-btn";b.onclick=function(){mode=S.mode;level=S.level;newGame();};br.appendChild(b);
+  var mb=el("button","go ghost","Main menu");mb.type="button";mb.id="menu-btn";mb.onclick=goMenu;br.appendChild(mb);
+  sh.appendChild(br);
+  if(S.terms.length){
+    var g=el("div","learn");var f=el("div","full");
+    f.appendChild(el("h3",null,"Your glossary from this game"));
+    f.appendChild(termList(S.terms.slice().sort(function(a,b){return a[0].localeCompare(b[0]);})));
+    g.appendChild(f);sh.appendChild(g);
+  }
+  stage.appendChild(sh);
+}
+
+document.addEventListener("keydown",function(ev){
+  if(!S||S.screen!=="play"||ev.ctrlKey||ev.metaKey||ev.altKey)return;
+  var k=ev.key.toLowerCase(),pos="abcd".indexOf(k);
+  if(pos<0)pos="1234".indexOf(k);
+  if(pos>=0&&k.length===1&&S.picked===null){var b=document.getElementById("opt-"+pos);if(b&&!b.disabled)b.click();}
+});
+
+function start(data){
+  S=(data&&data.deck&&data.screen)?data:fresh();
+  if(S.screen!=="start"&&!(S.info&&S.info.length===S.deck.length))S=fresh();
+  if(S.level==null)S.level=level;if(S.mode==null)S.mode=mode;if(!(S.left>0))S.left=SET.timer;
+  render();
+}
+applyEdition();
+setInterval(function(){
+  if(!S||S.screen!=="play"||S.picked!==null||!SET.timer||S.confirmQuit)return;
+  S.left--;
+  var t=document.getElementById("timer");
+  if(t){t.textContent="Time "+Math.max(0,S.left)+"s";if(S.left<=5)t.classList.add("low");}
+  if(S.left<=0)answer(-1);
+},1000);
+var hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(function(){return S;});
+if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+</script>
+</body>
+</html>

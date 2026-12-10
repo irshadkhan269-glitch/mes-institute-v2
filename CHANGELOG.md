@@ -3,6 +3,17 @@
 ## Unreleased
 
 ### Added
+- **Who Wants to Be a Trader in the Trading Lab** (10 Dec 2026): a stock market quiz game with 157 questions in four
+  sections (Classic rounds with four difficulty levels, Term drill, Case studies, Chart reading), played with virtual
+  money, with an explanation, an example and a jargon buster after every answer.
+  - New information page `/trading-lab/who-wants-to-be-a-trader`, a card on the Trading Lab page, and links in the
+    Trading Lab menu, the footer and the sitemap.
+  - The game is one self-contained static page, `public/who-wants-to-be-a-trader.html` (plain HTML, CSS and
+    JavaScript, no build step, no account, no database). Best scores and settings are kept in the visitor's browser.
+    It uses the MES palette (red accent in light, green in dark) and has a link back to the Trading Lab.
+  - Its fonts (Space Grotesk, Inter, JetBrains Mono; SIL Open Font License) are served from `public/fonts/quiz/`,
+    because the site's Content-Security-Policy allows fonts from this site only.
+  - Education only: virtual money, made-up example charts, no recommendations.
 - **IPO Alerts tab** (1 Dec 2026): a new `/ipo` page in the main navigation and footer.
   - It lists open, upcoming, recently closed and recently listed IPOs from the Upstox IPO API, with mainboard and SME
     filters. Each IPO has a details page: price band, lot size, minimum amount, bidding window, subscription, timeline,

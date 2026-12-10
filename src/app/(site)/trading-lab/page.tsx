@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, BarChart3, BookOpenCheck, Gamepad2, LineChart, ShieldAlert, Target, Trophy, Wallet, Waypoints } from "lucide-react";
+import { ArrowUpRight, BarChart3, BookOpenCheck, Gamepad2, Lightbulb, LineChart, ShieldAlert, Target, Trophy, Wallet, Waypoints } from "lucide-react";
 import { PageHero, SectionHeading } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { Badge } from "@/components/ui/badge";
@@ -83,6 +83,24 @@ export default function TradingLabPage() {
             </span>
             <span className="inline-flex shrink-0 items-center gap-2 text-[14px] text-fg/85 group-hover:text-brand">
               Play TradeQuest <ArrowUpRight className="size-4" aria-hidden />
+            </span>
+          </Link>
+          <Link
+            href="/trading-lab/who-wants-to-be-a-trader"
+            className="panel group mt-4 flex flex-col gap-4 p-6 transition-colors hover:border-accent/40 md:flex-row md:items-center md:justify-between md:p-7"
+          >
+            <span className="flex items-start gap-4">
+              <Lightbulb className="mt-0.5 size-6 shrink-0 text-brand" aria-hidden />
+              <span>
+                <span className="block text-[17px] text-fg">Who Wants to Be a Trader</span>
+                <span className="mt-1 block text-[14px] leading-relaxed text-muted">
+                  A quiz game with 157 questions on how markets work: classic rounds, term drills, case studies with real numbers and chart reading.
+                  Played with virtual money, with an explanation after every answer.
+                </span>
+              </span>
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-2 text-[14px] text-fg/85 group-hover:text-brand">
+              Play the quiz <ArrowUpRight className="size-4" aria-hidden />
             </span>
           </Link>
         </div>
