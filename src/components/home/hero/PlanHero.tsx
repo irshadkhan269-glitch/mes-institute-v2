@@ -103,7 +103,7 @@ export function PlanHero() {
             </span>
             <span>
               <span className="block text-[20px] font-medium leading-tight md:text-[22px]">Explore Trading Lab</span>
-              <span className="mt-1 block text-[13.5px] text-muted">Practice chart, simulator, TradeQuest and the trader quiz</span>
+              <span className="mt-1 block text-[13.5px] text-muted">See what the Lab is and pick a game to start</span>
             </span>
           </span>
           <ArrowRight className="size-5 shrink-0 text-brand transition-transform duration-300 group-hover:translate-x-1" aria-hidden />

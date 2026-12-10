@@ -95,7 +95,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         q: "Is the Trading Lab connected to a real market?",
         a: "No. The Lab uses simulated price data generated for education. It does not show live prices, does not connect to any broker and never places real orders.",
-        links: [{ label: "Open the Lab", href: "/trading-lab" }],
+        links: [{ label: "Open the Lab", href: "/trading-lab/practice-lab" }],
       },
       {
         q: "Can I practise placing trades?",

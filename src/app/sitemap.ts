@@ -6,7 +6,7 @@ import { publicEnv } from "@/lib/env";
 export const revalidate = 3600;
 
 const STATIC = [
-  "", "/about", "/courses", "/student-academy", "/trading-lab", "/trading-lab/simulator", "/trading-lab/tradequest", "/trading-lab/who-wants-to-be-a-trader", "/brokers", "/brokers/compare", "/brokers/calculators", "/brokers/calculators/brokerage", "/brokers/calculators/mtf-interest", "/brokers/calculators/sip", "/ipo", "/live-classes", "/resources",
+  "", "/about", "/courses", "/student-academy", "/trading-lab", "/trading-lab/practice-lab", "/trading-lab/simulator", "/trading-lab/tradequest", "/trading-lab/who-wants-to-be-a-trader", "/brokers", "/brokers/compare", "/brokers/calculators", "/brokers/calculators/brokerage", "/brokers/calculators/mtf-interest", "/brokers/calculators/sip", "/ipo", "/live-classes", "/resources",
   "/stories", "/help", "/contact", "/legal", "/verify-certificate",
 ];
 

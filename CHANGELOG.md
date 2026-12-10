@@ -3,6 +3,13 @@
 ## Unreleased
 
 ### Changed
+- **Trading Lab overview page** (10 Dec 2026): `/trading-lab` is now an information page. It explains what the Lab
+  is and why practising through games matters, then shows a card for each tool (the quiz game, the Trading Practice
+  Lab, the Practice Simulator and TradeQuest) and a suggested order to use them in.
+  - The interactive chart, indicators and exercises moved from `/trading-lab` to `/trading-lab/practice-lab`. The
+    three link cards under the chart are gone (the overview page has them); a link back to the overview replaces them.
+  - Menu and footer: "Trading Lab" opens the overview and "Trading Practice Lab" opens the chart. The sitemap, the
+    homepage "Explore Practice Lab" link and the FAQ link point to the new chart address.
 - **Homepage hero button** (10 Dec 2026): the large "Play TradeQuest" button is now "Explore Trading Lab" and opens
   `/trading-lab`, where TradeQuest, the simulator and the quiz game are all listed. "Open Demat" stays the
   highlighted button. The TradeQuest section further down the homepage still links to TradeQuest.

@@ -59,7 +59,7 @@ export const STACKED_CARDS: StackedCardConfig[] = [
     description:
       "A demonstration terminal on simulated data. Place practice orders, watch positions move and learn the mechanics — without risking a rupee or touching a real market.",
     points: ["Simulated data", "Practice orders", "Zero real trades"],
-    cta: { label: "Explore Practice Lab", href: "/trading-lab" },
+    cta: { label: "Explore Practice Lab", href: "/trading-lab/practice-lab" },
     visual: "lab",
   },
   {
