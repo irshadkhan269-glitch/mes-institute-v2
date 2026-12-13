@@ -188,6 +188,18 @@ export function ClosingCta() {
         <div data-theme="dark" className="relative overflow-hidden rounded-[36px] border border-ink/[0.09] bg-[linear-gradient(135deg,var(--card-2)_0%,var(--card)_55%,var(--bg-deep)_100%)] px-6 py-16 md:px-16 md:py-24">
           <div aria-hidden className="grid-lines pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_85%_20%,black,transparent_60%)]" />
           <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full bg-accent/[0.12] blur-[90px]" />
+          {/* Neon rupee: a picture of green light on black, blended so only the light shows on the dark card. */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- decorative, blended artwork */}
+          <img
+            src="/media/rupee-neon.png"
+            alt=""
+            aria-hidden
+            width={1040}
+            height={1260}
+            loading="lazy"
+            decoding="async"
+            className="pointer-events-none absolute right-[2%] top-1/2 hidden h-[92%] w-auto -translate-y-1/2 select-none mix-blend-screen md:block lg:right-[6%]"
+          />
           <div className="relative max-w-2xl">
             <h2 id="cta-heading" className="display-2">
               Start with the fundamentals. <span className="text-muted">Build from there.</span>
