@@ -53,7 +53,7 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+    <header className="pointer-events-none fixed inset-x-0 top-[var(--ticker-h,0px)] z-50">
       <div className="container-x pointer-events-auto pt-3 md:pt-4">
         <div
           className={cn(

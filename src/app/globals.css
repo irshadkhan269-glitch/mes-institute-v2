@@ -568,3 +568,20 @@ body {
     stroke-dashoffset: 0;
   }
 }
+
+/* Price strip at the top of the site: one continuous leftward loop (the row is rendered twice). */
+@keyframes market-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.market-ticker-track {
+  animation: market-ticker 90s linear infinite;
+  will-change: transform;
+}
+.market-ticker:hover .market-ticker-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .market-ticker { overflow-x: auto; }
+  .market-ticker-track { animation: none; }
+}
